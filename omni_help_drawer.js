@@ -1222,15 +1222,18 @@
 
     /* OmniTools Lab Universal Tool Actions: Export CSV, Print, Copy */
     window.triggerUniversalExport = function(btn) {
-        if (typeof exportOmniCsv === 'function') { exportOmniCsv(); return; }
         if (typeof exportDatesCsv === 'function') { exportDatesCsv(); return; }
         if (typeof exportNutriCsv === 'function') { exportNutriCsv(); return; }
         if (typeof exportBatchCsv === 'function') { exportBatchCsv(); return; }
         if (typeof exportHygroCsv === 'function') { exportHygroCsv(); return; }
         if (typeof exportMortgageCsv === 'function') { exportMortgageCsv(); return; }
+        if (typeof exportPacCsv === 'function') { exportPacCsv(); return; }
+        if (typeof exportFireCsv === 'function') { exportFireCsv(); return; }
+        if (typeof exportMarginCsv === 'function') { exportMarginCsv(); return; }
         if (typeof exportSvg === 'function') { exportSvg(); return; }
         if (typeof exportCsvPlan === 'function') { exportCsvPlan(); return; }
         if (typeof exportCsvComparison === 'function') { exportCsvComparison(); return; }
+        if (typeof exportOmniCsv === 'function') { exportOmniCsv(); return; }
         
         // Fallback: extract table or input values to CSV
         const rows = [['Parametro', 'Valore']];
@@ -1274,6 +1277,8 @@
         }
 
         if (typeof copyResultsRampa === 'function') { copyResultsRampa(); showSuccess(); return; }
+        if (typeof copyResultsTetto === 'function') { copyResultsTetto(); showSuccess(); return; }
+        if (typeof copyMaterialsList === 'function') { copyMaterialsList(); showSuccess(); return; }
         if (typeof copyResults === 'function') { copyResults(); showSuccess(); return; }
         if (typeof copyNutritionSpecs === 'function') { copyNutritionSpecs(); showSuccess(); return; }
         if (typeof copyBatchSpec === 'function') { copyBatchSpec(); showSuccess(); return; }

@@ -1490,7 +1490,7 @@
 
         
         <!-- Hero Title Banner (No Print) -->
-        <div class="no-print text-center max-w-2xl mx-auto space-y-1">
+        <div class="no-print text-left max-w-3xl space-y-1">
             <h1 id="heroTitle" class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight leading-tight">
                 Print Resolution, Pixels &amp; DPI Calculator
             </h1>
@@ -2571,84 +2571,8 @@
                         title: "Are you a Mortgage Broker, Fintech Platform, or Independent Financial Advisor?",
                         desc: "Reach high-intent users and families with category exclusivity right as they calculate mortgages, early payoffs, compound interest, and savings goals."
                     }
-                },
-                es: {
-                    avail: "Posición Exclusiva Disponible",
-                    cta: "Postular mi Empresa",
-                    building: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIBUILDING",
-                        title: "¿Fabricas sistemas de construcción, tuberías, carpintería o equipos de obra?",
-                        desc: "Posiciona tu marca y fichas técnicas aquí y en las hojas técnicas A4 utilizadas a diario por Arquitectos, Aparejadores, Ingenieros y Constructoras."
-                    },
-                    graph: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIGRAPH",
-                        title: "¿Eres una Papelera, Imprenta Offset/Digital o Proveedor de Packaging?",
-                        desc: "Muestra tus papeles, perfiles de color o servicios de impresión directamente a Diseñadores Gráficos, Editoriales e Imprentas mientras calculan sus artes finales."
-                    },
-                    finance: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIFINANCE",
-                        title: "¿Eres un Bróker Hipotecario, Plataforma Fintech o Asesor Financiero Independiente?",
-                        desc: "Llega con exclusividad de categoría a usuarios y familias de alta intención mientras simulan hipotecas, amortizaciones anticipadas y planes de ahorro."
-                    }
-                },
-                fr: {
-                    avail: "Emplacement Exclusif Disponible",
-                    cta: "Devenir Partenaire",
-                    building: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIBUILDING",
-                        title: "Vous fabriquez des matériaux BTP, canalisations, profilés ou outillage de chantier ?",
-                        desc: "Affichez votre marque et vos fiches techniques ici et sur les rapports A4 imprimés chaque jour par les Architectes, Géomètres, Ingénieurs et Artisans."
-                    },
-                    graph: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIGRAPH",
-                        title: "Vous êtes Papetier, Imprimeur Offset/Numérique ou Fournisseur Packaging ?",
-                        desc: "Présentez vos papiers, profils ICC ou services d'impression aux Graphistes, Éditeurs et Studios Prépresse au moment précis où ils préparent leurs fichiers."
-                    },
-                    finance: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIFINANCE",
-                        title: "Vous êtes Courtier Immobilier, Fintech ou Conseiller en Gestion de Patrimoine ?",
-                        desc: "Touchez en exclusivité des utilisateurs à très forte intention lorsqu'ils calculent leurs mensualités de prêt, remboursements anticipés et plans d'épargne."
-                    }
-                },
-                de: {
-                    avail: "Exklusivplatz Verfügbar",
-                    cta: "Als Partner Bewerben",
-                    building: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIBUILDING",
-                        title: "Hersteller von Bausystemen, Rohren, Profilen oder Baustellentechnik?",
-                        desc: "Platzieren Sie Ihre Marke direkt im Arbeitsfluss und auf den A4-Datenblättern von Architekten, Bauingenieuren, Planern und Handwerksbetrieben."
-                    },
-                    graph: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIGRAPH",
-                        title: "Papierfabrik, Offset-/Digitaldruckerei oder Verpackungshersteller?",
-                        desc: "Präsentieren Sie Ihre Papiersorten und Druckservices direkt Grafikdesignern, Verlagen und Druckvorstufen-Profis bei der Produktionsplanung."
-                    },
-                    finance: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIFINANCE",
-                        title: "Hypothekenmakler, Fintech-Plattform oder Unabhängige Finanzberatung?",
-                        desc: "Erreichen Sie kaufbereite Nutzer mit Kategorie-Exklusivität genau dann, wenn sie Baufinanzierungen, Sondertilgungen und Sparpläne berechnen."
-                    }
-                },
-                pt: {
-                    avail: "Posição Exclusiva Disponível",
-                    cta: "Candidatar Empresa",
-                    building: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIBUILDING",
-                        title: "Fabrica materiais de construção, tubagens, perfis ou equipamentos de obra?",
-                        desc: "Posicione a sua marca aqui e nas fichas técnicas A4 impressas diariamente por Arquitetos, Engenheiros Civis, Projetistas e Empreiteiros."
-                    },
-                    graph: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIGRAPH",
-                        title: "É uma Fábrica de Papel, Gráfica Offset/Digital ou Fornecedor de Embalagens?",
-                        desc: "Mostre os seus papéis e serviços de impressão diretamente a Designers Gráficos, Editoras e Gráficas enquanto preparam os ficheiros de produção."
-                    },
-                    finance: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIFINANCE",
-                        title: "É Intermediário de Crédito, Plataforma Fintech ou Consultor Financeiro?",
-                        desc: "Alcance com exclusividade utilizadores e famílias de alta intenção enquanto simulam prestações de crédito habitação, amortizações e planos de poupança."
-                    }
                 }
-            };
+    };
             const spBox = document.getElementById("omniSponsorBanner");
             if (spBox) {
                 const divKey = spBox.getAttribute("data-sponsor-division") || "building";
@@ -3287,32 +3211,29 @@
             const t = TRANSLATIONS[currentLang];
 
             if (dpi >= minAcuityDpi * 0.9) {
-                // Ottima qualità
                 verdictBox.className = "p-3 sm:p-4 rounded-none border bg-emerald-50/80 border-emerald-200 text-slate-800 transition shadow-xs space-y-1.5";
-                verdictIcon.textContent = "️";
+                verdictIcon.innerHTML = '<svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
                 verdictTitle.className = "font-bold text-xs sm:text-sm text-emerald-900";
                 verdictTitle.textContent = t.status_opt_title;
                 verdictTag.className = "px-2 py-0.5 rounded-none text-[10px] font-black uppercase bg-emerald-200 text-emerald-900 tracking-wider";
                 verdictTag.textContent = t.status_opt_tag;
-                verdictDesc.textContent = `A una distanza di ${currentDist} cm l'occhio umano richiede almeno ${minAcuityDpi} DPI. Con ${dpi} DPI l'immagine risulta infinitamente definita, senza alcuna sgranatura o pixel visibile.`;
+                verdictDesc.textContent = `At a viewing distance of ${currentDist} cm, the human eye requires at least ${minAcuityDpi} DPI. At ${dpi} DPI the print looks razor-sharp with no visible pixelation.`;
             } else if (dpi >= minAcuityDpi * 0.55) {
-                // Qualità Accettabile
                 verdictBox.className = "p-3 sm:p-4 rounded-none border bg-amber-50/80 border-amber-200 text-slate-800 transition shadow-xs space-y-1.5";
-                verdictIcon.textContent = "️";
+                verdictIcon.innerHTML = '<svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
                 verdictTitle.className = "font-bold text-xs sm:text-sm text-amber-900";
                 verdictTitle.textContent = t.status_warn_title;
                 verdictTag.className = "px-2 py-0.5 rounded-none text-[10px] font-black uppercase bg-amber-200 text-amber-900 tracking-wider";
                 verdictTag.textContent = t.status_warn_tag;
-                verdictDesc.textContent = `A ${currentDist} cm la risoluzione è accettabile per stampa digitale commerciale o affissioni. Per una nitidezza fotografica da vicino servirebbero almeno ${minAcuityDpi} DPI.`;
+                verdictDesc.textContent = `At ${currentDist} cm, resolution is acceptable for commercial digital print or signage. For close-up photographic sharpness, at least ${minAcuityDpi} DPI is recommended.`;
             } else {
-                // Bassa Risoluzione
                 verdictBox.className = "p-3 sm:p-4 rounded-none border bg-rose-50/80 border-rose-200 text-slate-800 transition shadow-xs space-y-1.5";
-                verdictIcon.textContent = "";
+                verdictIcon.innerHTML = '<svg class="w-4 h-4 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
                 verdictTitle.className = "font-bold text-xs sm:text-sm text-rose-900";
                 verdictTitle.textContent = t.status_danger_title;
                 verdictTag.className = "px-2 py-0.5 rounded-none text-[10px] font-black uppercase bg-rose-200 text-rose-900 tracking-wider";
                 verdictTag.textContent = t.status_danger_tag;
-                verdictDesc.textContent = `Attenzione: a ${currentDist} cm l'occhio distingue dettagli fini (${minAcuityDpi} DPI necessari). I ${dpi} DPI attuali causeranno sgranature o pixel evidenti.`;
+                verdictDesc.textContent = `Warning: at ${currentDist} cm the eye resolves fine detail (${minAcuityDpi} DPI required). ${dpi} DPI will show pixelation or blur.`;
             }
 
             updateBlueprint(pxW, pxH, printW_cm, printH_cm, dpi, minAcuityDpi);
@@ -3371,7 +3292,7 @@
             s += `<text x="${centerX}" y="${centerY + 9}" fill="#38bdf8" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" text-anchor="middle">DPI</text>`;
 
             // Visual eye observer distance badge at bottom
-            s += `<text x="${startX + (drawW / 2)}" y="${startY + drawH + 18}" fill="#94a3b8" font-size="9" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" text-anchor="middle">️ Visione a ${currentDist} cm • Acuità visiva minima: ${minDpi} DPI</text>`;
+            s += `<text x="${startX + (drawW / 2)}" y="${startY + drawH + 18}" fill="#94a3b8" font-size="9" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" text-anchor="middle">Viewing at ${currentDist} cm • Min Visual Acuity: ${minDpi} DPI</text>`;
 
             svg.innerHTML = s;
         }
@@ -3383,16 +3304,15 @@
             const dim = document.getElementById('valPrintDim').textContent;
             const mp = document.getElementById('valMegapixels').textContent;
 
-            const text = `Larghezza: ${pxW} px | Altezza: ${pxH} px | Risoluzione: ${dpi} DPI | Formato Stampa: ${dim} | Risoluzione Sensore: ${mp} (OmniTools RisoluzioneFacile)`;
+            const text = `Width: ${pxW} px | Height: ${pxH} px | Resolution: ${dpi} DPI | Print Size: ${dim} | Sensor: ${mp} (OmniTools Lab)`;
             navigator.clipboard.writeText(text).then(() => {
                 const btn = document.getElementById('copySpecsBtn');
-                const orig = btn.innerHTML;
-                btn.innerHTML = `<span></span> <span>${TRANSLATIONS[currentLang].copied_text}</span>`;
-                btn.classList.add('bg-emerald-700');
-                setTimeout(() => {
-                    btn.innerHTML = orig;
-                    btn.classList.remove('bg-emerald-700');
-                }, 2500);
+                if (btn) {
+                    const span = btn.querySelector('span') || btn;
+                    const orig = span.textContent;
+                    span.textContent = 'Copied!';
+                    setTimeout(() => { span.textContent = orig; }, 2000);
+                }
             });
         }
 
@@ -3611,30 +3531,6 @@ Generato su: ${url}`).then(() => {
             shareTitle: "Copy link with pre-filled parameters",
             copied: "Copied!",
             disclaimer: "<strong>IMPORTANT LEGAL NOTICE (US COMPLIANCE DISCLAIMER):</strong> This online calculator is provided for preliminary estimating, planning, and educational reference only. Local building codes, financial regulations, tax laws, and industry standards vary by state and jurisdiction. This software does not constitute licensed legal, financial, engineering, or architectural advice. Always verify final figures, technical specifications, and calculations with a licensed professional (PE, CPA, or licensed contractor) prior to commercial execution or signing binding contracts. OmniTools Lab expressly disclaims all warranties, express or implied, and accepts no liability for errors, omissions, or financial/construction decisions resulting from the use of this software."
-        },
-        es: {
-            shareBtn: "Enlace Cálculo",
-            shareTitle: "Copiar enlace con parámetros prellenados",
-            copied: "¡Copiado!",
-            disclaimer: "<strong>AVISO LEGAL / DISCLAIMER:</strong> Cálculo puramente indicativo con fines informativos y de estimación preliminar. No constituye proyecto ejecutivo, informe técnico, certificación ni asesoramiento profesional (de ingeniería, arquitectura o financiero). Antes de cualquier ejecución en obra, impresión industrial o decisión vinculante, es obligatoria la verificación por parte de un técnico o profesional habilitado según la normativa vigente. OmniTools Lab declina toda responsabilidad por uso indebido sin validación técnica."
-        },
-        fr: {
-            shareBtn: "Lien Calcul",
-            shareTitle: "Copier le lien avec paramètres pré-remplis",
-            copied: "Copié !",
-            disclaimer: "<strong>MENTION LÉGALE / DISCLAIMER :</strong> Calcul purement indicatif à titre informatif et d'estimation préliminaire. Ne constitue pas un projet d'exécution, un rapport technique, une certification ni un conseil professionnel (ingénierie, architecture ou finance). Avant toute exécution sur chantier, impression industrielle ou décision contraignante, la vérification par un technicien ou professionnel habilité conformément aux réglementations en vigueur est obligatoire. OmniTools Lab décline toute responsabilité en cas d'utilisation inappropriée sans validation technique."
-        },
-        de: {
-            shareBtn: "Rechen-Link",
-            shareTitle: "Link mit vorausgefüllten Parametern kopieren",
-            copied: "Kopiert!",
-            disclaimer: "<strong>RECHTLICHER HINWEIS / DISCLAIMER:</strong> Berechnung dient ausschließlich zu Informations- und vorläufigen Schätzzwecken. Sie stellt keine Ausführungsplanung, keinen technischen Bericht, keine Zertifizierung und keine professionelle Beratung (Ingenieur-, Architektur- oder Finanzberatung) dar. Vor jeder Bauausführung, industriellen Druckproduktion oder verbindlichen Entscheidung ist eine Prüfung durch einen zugelassenen Fachmann gemäß den geltenden Vorschriften zwingend erforderlich. OmniTools Lab übernimmt keine Haftung für unsachgemäße Verwendung ohne technische Prüfung."
-        },
-        pt: {
-            shareBtn: "Link Cálculo",
-            shareTitle: "Copiar link com parâmetros preenchidos",
-            copied: "Copiado!",
-            disclaimer: "<strong>AVISO LEGAL / DISCLAIMER:</strong> Cálculo puramente indicativo para fins informativos e de estimativa preliminar. Não constitui projeto executivo, relatório técnico, certificação nem aconselhamento profissional (engenharia, arquitetura ou finanças). Antes de qualquer execução em obra, impressão industrial ou decisão vinculativa, é obrigatória a verificação por um técnico ou profissional habilitado segundo a legislação vigente. O OmniTools Lab declina qualquer responsabilidade por uso indevido sem validação técnica."
         }
     };
     window.omniExtraLang = function(lang) {

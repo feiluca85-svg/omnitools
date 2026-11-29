@@ -1330,7 +1330,7 @@ input[type="range"] {
             <div class="relative flex items-center min-w-0">
                 <button type="button" id="mobileHeaderToolMenuBtn" onclick="toggleHeaderToolMenu(event)" class="flex items-center gap-2 px-1.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer select-none border border-transparent hover:border-slate-300 dark:hover:border-slate-700" style="border-radius: 0px;" title="Cambia calcolatore suite">
                     <div class="w-6 h-6 bg-orange-600 flex items-center justify-center text-white shrink-0 p-1 shadow-2xs" style="border-radius: 0px;">
-                        <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     </div>
                     <span class="text-[14px] font-black text-slate-900 dark:text-slate-100 tracking-tight leading-none truncate">ShelfLife Export</span>
                     <svg id="mobileHeaderToolMenuChevron" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1564,7 +1564,7 @@ input[type="range"] {
             <div class="flex items-center gap-2.5 min-w-0">
 
                 <div class="w-8 h-8 bg-orange-600 flex items-center justify-center text-white shrink-0 p-1.5 shadow-2xs" style="border-radius: 0px;">
-                    <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 </div>
 
                 <span class="text-[16px] font-bold text-[#0F172A] dark:text-slate-100 truncate tracking-tight">ShelfLife Export</span>
@@ -2714,12 +2714,13 @@ function calculate() {
             if (sel.CA) rows.push([prodName, 'Canada (CFIA)', 'YYYY AL MM DD', document.getElementById('resCanada').textContent, lot]);
             if (sel.GCC) rows.push([prodName, 'Medio Oriente (GCC • GSO 9)', 'DD/MM/YYYY (<3m) o MM/YYYY (>=3m)', document.getElementById('resGCC').textContent, lot]);
             if (sel.JP) rows.push([prodName, 'Giappone (CAA/JAS)', 'AAAA.MM.GG', document.getElementById('resJP')?.textContent || '', lot]);
-            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = 'omnitools_shelflife_export.csv';
             a.click();
+            URL.revokeObjectURL(a.href);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -3286,84 +3287,8 @@ const NAV_TRANSLATIONS = {
         dock_back: 'Dock back',
         detached_tag: 'Detached Window',
         resize_hint: 'Resize window by dragging borders'
-    },
-    es: {
-        tab_home: 'Home Hub',
-        desk_title: 'Herramientas de Escritorio',
-        desk_memo: 'OmniMemo (Post-it)',
-        desk_calc: 'OmniCalc (Calculadora)',
-        desk_clock: 'OmniClock (Reloj)',
-        new_tool_btn: 'Nueva Herramienta',
-        choose_calc: 'Elegir Calculadora',
-        tool_count: '17 Herramientas',
-        tool_count_long: '17 Herramientas',
-        cat_building: 'OmniBuilding (6)',
-        cat_graph: 'OmniGraph (6)',
-        cat_finance: 'OmniFinance (6)',
-        btn_print: 'Imprimir',
-        btn_install: 'Instalar',
-        dock_back: 'Reanclar',
-        detached_tag: 'Ventana Desacoplada',
-        resize_hint: 'Cambiar tamaño arrastrando los bordes'
-    },
-    fr: {
-        tab_home: 'Home Hub',
-        desk_title: 'Outils de Bureau',
-        desk_memo: 'OmniMemo (Post-it)',
-        desk_calc: 'OmniCalc (Calculatrice)',
-        desk_clock: 'OmniClock (Horloge)',
-        new_tool_btn: 'Nouvel Outil',
-        choose_calc: 'Choisir le Calculateur',
-        tool_count: '17 Outils',
-        tool_count_long: '17 Outils',
-        cat_building: 'OmniBuilding (6)',
-        cat_graph: 'OmniGraph (6)',
-        cat_finance: 'OmniFinance (6)',
-        btn_print: 'Imprimer',
-        btn_install: 'Installer',
-        dock_back: 'Réancrer',
-        detached_tag: 'Fenêtre Détachée',
-        resize_hint: 'Redimensionner la fenêtre en étirant les bords'
-    },
-    de: {
-        tab_home: 'Home Hub',
-        desk_title: 'Schreibtisch-Tools',
-        desk_memo: 'OmniMemo (Post-it)',
-        desk_calc: 'OmniCalc (Rechner)',
-        desk_clock: 'OmniClock (Uhr)',
-        new_tool_btn: 'Neues Tool',
-        choose_calc: 'Rechner Wählen',
-        tool_count: '19 Tools',
-        tool_count_long: '19 Tools',
-        cat_building: 'OmniBuilding (6)',
-        cat_graph: 'OmniGraph (6)',
-        cat_finance: 'OmniFinance (6)',
-        btn_print: 'Drucken',
-        btn_install: 'Installieren',
-        dock_back: 'Wieder andocken',
-        detached_tag: 'Abgetrenntes Fenster',
-        resize_hint: 'Fenstergröße an den Kanten ziehen'
-    },
-    pt: {
-        tab_home: 'Home Hub',
-        desk_title: 'Ferramentas de Secretária',
-        desk_memo: 'OmniMemo (Post-it)',
-        desk_calc: 'OmniCalc (Calculadora)',
-        desk_clock: 'OmniClock (Relógio)',
-        new_tool_btn: 'Nova Ferramenta',
-        choose_calc: 'Escolher Calculadora',
-        tool_count: '17 Ferramentas',
-        tool_count_long: '17 Ferramentas',
-        cat_building: 'OmniBuilding (6)',
-        cat_graph: 'OmniGraph (6)',
-        cat_finance: 'OmniFinance (6)',
-        btn_print: 'Imprimir',
-        btn_install: 'Instalar',
-        dock_back: 'Reancorar',
-        detached_tag: 'Janela Desacoplada',
-        resize_hint: 'Redimensione a janela arrastando as bordas'
     }
-};
+    };
 
 const NAV_TOOL_NAMES_I18N = {
     rampe: { it: 'RampaFacile', en: 'RampEasy', es: 'RampaFácil', fr: 'RampeFacile', de: 'RampeLeicht', pt: 'RampaFácil' },
@@ -4081,84 +4006,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         title: "Are you a Mortgage Broker, Fintech Platform, or Independent Financial Advisor?",
                         desc: "Reach high-intent users and families with category exclusivity right as they calculate mortgages, early payoffs, compound interest, and savings goals."
                     }
-                },
-                es: {
-                    avail: "Posición Exclusiva Disponible",
-                    cta: "Postular mi Empresa",
-                    building: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIBUILDING",
-                        title: "¿Fabricas sistemas de construcción, tuberías, carpintería o equipos de obra?",
-                        desc: "Posiciona tu marca y fichas técnicas aquí y en las hojas técnicas A4 utilizadas a diario por Arquitectos, Aparejadores, Ingenieros y Constructoras."
-                    },
-                    graph: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIGRAPH",
-                        title: "¿Eres una Papelera, Imprenta Offset/Digital o Proveedor de Packaging?",
-                        desc: "Muestra tus papeles, perfiles de color o servicios de impresión directamente a Diseñadores Gráficos, Editoriales e Imprentas mientras calculan sus artes finales."
-                    },
-                    finance: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIFINANCE",
-                        title: "¿Eres un Bróker Hipotecario, Plataforma Fintech o Asesor Financiero Independiente?",
-                        desc: "Llega con exclusividad de categoría a usuarios y familias de alta intención mientras simulan hipotecas, amortizaciones anticipadas y planes de ahorro."
-                    }
-                },
-                fr: {
-                    avail: "Emplacement Exclusif Disponible",
-                    cta: "Devenir Partenaire",
-                    building: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIBUILDING",
-                        title: "Vous fabriquez des matériaux BTP, canalisations, profilés ou outillage de chantier ?",
-                        desc: "Affichez votre marque et vos fiches techniques ici et sur les rapports A4 imprimés chaque jour par les Architectes, Géomètres, Ingénieurs et Artisans."
-                    },
-                    graph: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIGRAPH",
-                        title: "Vous êtes Papetier, Imprimeur Offset/Numérique ou Fournisseur Packaging ?",
-                        desc: "Présentez vos papiers, profils ICC ou services d'impression aux Graphistes, Éditeurs et Studios Prépresse au moment précis où ils préparent leurs fichiers."
-                    },
-                    finance: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIFINANCE",
-                        title: "Vous êtes Courtier Immobilier, Fintech ou Conseiller en Gestion de Patrimoine ?",
-                        desc: "Touchez en exclusivité des utilisateurs à très forte intention lorsqu'ils calculent leurs mensualités de prêt, remboursements anticipés et plans d'épargne."
-                    }
-                },
-                de: {
-                    avail: "Exklusivplatz Verfügbar",
-                    cta: "Als Partner Bewerben",
-                    building: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIBUILDING",
-                        title: "Hersteller von Bausystemen, Rohren, Profilen oder Baustellentechnik?",
-                        desc: "Platzieren Sie Ihre Marke direkt im Arbeitsfluss und auf den A4-Datenblättern von Architekten, Bauingenieuren, Planern und Handwerksbetrieben."
-                    },
-                    graph: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIGRAPH",
-                        title: "Papierfabrik, Offset-/Digitaldruckerei oder Verpackungshersteller?",
-                        desc: "Präsentieren Sie Ihre Papiersorten und Druckservices direkt Grafikdesignern, Verlagen und Druckvorstufen-Profis bei der Produktionsplanung."
-                    },
-                    finance: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIFINANCE",
-                        title: "Hypothekenmakler, Fintech-Plattform oder Unabhängige Finanzberatung?",
-                        desc: "Erreichen Sie kaufbereite Nutzer mit Kategorie-Exklusivität genau dann, wenn sie Baufinanzierungen, Sondertilgungen und Sparpläne berechnen."
-                    }
-                },
-                pt: {
-                    avail: "Posição Exclusiva Disponível",
-                    cta: "Candidatar Empresa",
-                    building: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIBUILDING",
-                        title: "Fabrica materiais de construção, tubagens, perfis ou equipamentos de obra?",
-                        desc: "Posicione a sua marca aqui e nas fichas técnicas A4 impressas diariamente por Arquitetos, Engenheiros Civis, Projetistas e Empreiteiros."
-                    },
-                    graph: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIGRAPH",
-                        title: "É uma Fábrica de Papel, Gráfica Offset/Digital ou Fornecedor de Embalagens?",
-                        desc: "Mostre os seus papéis e serviços de impressão diretamente a Designers Gráficos, Editoras e Gráficas enquanto preparam os ficheiros de produção."
-                    },
-                    finance: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIFINANCE",
-                        title: "É Intermediário de Crédito, Plataforma Fintech ou Consultor Financeiro?",
-                        desc: "Alcance com exclusividade utilizadores e famílias de alta intenção enquanto simulam prestações de crédito habitação, amortizações e planos de poupança."
-                    }
                 }
-            };
+    };
             const spBox = document.getElementById("omniSponsorBanner");
             if (spBox) {
                 const divKey = spBox.getAttribute("data-sponsor-division") || "building";
@@ -4624,30 +4473,6 @@ document.addEventListener('DOMContentLoaded', () => {
             shareTitle: "Copy link with pre-filled parameters",
             copied: "Copied!",
             disclaimer: "<strong>LEGAL NOTICE / DISCLAIMER:</strong> Calculation for informational and preliminary estimation purposes only. It does not constitute an executive design, technical report, certification, or professional advice (engineering, architectural, or financial). Prior to any on-site execution, industrial printing, or binding decision, verification by a qualified and licensed professional in accordance with applicable regulations is mandatory. OmniTools Lab disclaims all liability for improper use without technical validation."
-        },
-        es: {
-            shareBtn: "Enlace Cálculo",
-            shareTitle: "Copiar enlace con parámetros prellenados",
-            copied: "¡Copiado!",
-            disclaimer: "<strong>AVISO LEGAL / DISCLAIMER:</strong> Cálculo puramente indicativo con fines informativos y de estimación preliminar. No constituye proyecto ejecutivo, informe técnico, certificación ni asesoramiento profesional (de ingeniería, arquitectura o financiero). Antes de cualquier ejecución en obra, impresión industrial o decisión vinculante, es obligatoria la verificación por parte de un técnico o profesional habilitado según la normativa vigente. OmniTools Lab declina toda responsabilidad por uso indebido sin validación técnica."
-        },
-        fr: {
-            shareBtn: "Lien Calcul",
-            shareTitle: "Copier le lien avec paramètres pré-remplis",
-            copied: "Copié !",
-            disclaimer: "<strong>MENTION LÉGALE / DISCLAIMER :</strong> Calcul purement indicatif à titre informatif et d'estimation préliminaire. Ne constitue pas un projet d'exécution, un rapport technique, une certification ni un conseil professionnel (ingénierie, architecture ou finance). Avant toute exécution sur chantier, impression industrielle ou décision contraignante, la vérification par un technicien ou professionnel habilité conformément aux réglementations en vigueur est obligatoire. OmniTools Lab décline toute responsabilité en cas d'utilisation inappropriée sans validation technique."
-        },
-        de: {
-            shareBtn: "Rechen-Link",
-            shareTitle: "Link mit vorausgefüllten Parametern kopieren",
-            copied: "Kopiert!",
-            disclaimer: "<strong>RECHTLICHER HINWEIS / DISCLAIMER:</strong> Berechnung dient ausschließlich zu Informations- und vorläufigen Schätzzwecken. Sie stellt keine Ausführungsplanung, keinen technischen Bericht, keine Zertifizierung und keine professionelle Beratung (Ingenieur-, Architektur- oder Finanzberatung) dar. Vor jeder Bauausführung, industriellen Druckproduktion oder verbindlichen Entscheidung ist eine Prüfung durch einen zugelassenen Fachmann gemäß den geltenden Vorschriften zwingend erforderlich. OmniTools Lab übernimmt keine Haftung für unsachgemäße Verwendung ohne technische Prüfung."
-        },
-        pt: {
-            shareBtn: "Link Cálculo",
-            shareTitle: "Copiar link com parâmetros preenchidos",
-            copied: "Copiado!",
-            disclaimer: "<strong>AVISO LEGAL / DISCLAIMER:</strong> Cálculo puramente indicativo para fins informativos e de estimativa preliminar. Não constitui projeto executivo, relatório técnico, certificação nem aconselhamento profissional (engenharia, arquitetura ou finanças). Antes de qualquer execução em obra, impressão industrial ou decisão vinculativa, é obrigatória a verificação por um técnico ou profissional habilitado segundo a legislação vigente. O OmniTools Lab declina qualquer responsabilidade por uso indevido sem validação técnica."
         }
     };
     window.omniExtraLang = function(lang) {

@@ -2458,84 +2458,8 @@
                         title: "Are you a Mortgage Broker, Fintech Platform, or Independent Financial Advisor?",
                         desc: "Reach high-intent users and families with category exclusivity right as they calculate mortgages, early payoffs, compound interest, and savings goals."
                     }
-                },
-                es: {
-                    avail: "Posición Exclusiva Disponible",
-                    cta: "Postular mi Empresa",
-                    building: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIBUILDING",
-                        title: "¿Fabricas sistemas de construcción, tuberías, carpintería o equipos de obra?",
-                        desc: "Posiciona tu marca y fichas técnicas aquí y en las hojas técnicas A4 utilizadas a diario por Arquitectos, Aparejadores, Ingenieros y Constructoras."
-                    },
-                    graph: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIGRAPH",
-                        title: "¿Eres una Papelera, Imprenta Offset/Digital o Proveedor de Packaging?",
-                        desc: "Muestra tus papeles, perfiles de color o servicios de impresión directamente a Diseñadores Gráficos, Editoriales e Imprentas mientras calculan sus artes finales."
-                    },
-                    finance: {
-                        badge: "ESPACIO PATROCINADOR TÉCNICO • OMNIFINANCE",
-                        title: "¿Eres un Bróker Hipotecario, Plataforma Fintech o Asesor Financiero Independiente?",
-                        desc: "Llega con exclusividad de categoría a usuarios y familias de alta intención mientras simulan hipotecas, amortizaciones anticipadas y planes de ahorro."
-                    }
-                },
-                fr: {
-                    avail: "Emplacement Exclusif Disponible",
-                    cta: "Devenir Partenaire",
-                    building: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIBUILDING",
-                        title: "Vous fabriquez des matériaux BTP, canalisations, profilés ou outillage de chantier ?",
-                        desc: "Affichez votre marque et vos fiches techniques ici et sur les rapports A4 imprimés chaque jour par les Architectes, Géomètres, Ingénieurs et Artisans."
-                    },
-                    graph: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIGRAPH",
-                        title: "Vous êtes Papetier, Imprimeur Offset/Numérique ou Fournisseur Packaging ?",
-                        desc: "Présentez vos papiers, profils ICC ou services d'impression aux Graphistes, Éditeurs et Studios Prépresse au moment précis où ils préparent leurs fichiers."
-                    },
-                    finance: {
-                        badge: "ESPACE SPONSOR TECHNIQUE • OMNIFINANCE",
-                        title: "Vous êtes Courtier Immobilier, Fintech ou Conseiller en Gestion de Patrimoine ?",
-                        desc: "Touchez en exclusivité des utilisateurs à très forte intention lorsqu'ils calculent leurs mensualités de prêt, remboursements anticipés et plans d'épargne."
-                    }
-                },
-                de: {
-                    avail: "Exklusivplatz Verfügbar",
-                    cta: "Als Partner Bewerben",
-                    building: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIBUILDING",
-                        title: "Hersteller von Bausystemen, Rohren, Profilen oder Baustellentechnik?",
-                        desc: "Platzieren Sie Ihre Marke direkt im Arbeitsfluss und auf den A4-Datenblättern von Architekten, Bauingenieuren, Planern und Handwerksbetrieben."
-                    },
-                    graph: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIGRAPH",
-                        title: "Papierfabrik, Offset-/Digitaldruckerei oder Verpackungshersteller?",
-                        desc: "Präsentieren Sie Ihre Papiersorten und Druckservices direkt Grafikdesignern, Verlagen und Druckvorstufen-Profis bei der Produktionsplanung."
-                    },
-                    finance: {
-                        badge: "TECHNISCHER SPONSORPLATZ • OMNIFINANCE",
-                        title: "Hypothekenmakler, Fintech-Plattform oder Unabhängige Finanzberatung?",
-                        desc: "Erreichen Sie kaufbereite Nutzer mit Kategorie-Exklusivität genau dann, wenn sie Baufinanzierungen, Sondertilgungen und Sparpläne berechnen."
-                    }
-                },
-                pt: {
-                    avail: "Posição Exclusiva Disponível",
-                    cta: "Candidatar Empresa",
-                    building: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIBUILDING",
-                        title: "Fabrica materiais de construção, tubagens, perfis ou equipamentos de obra?",
-                        desc: "Posicione a sua marca aqui e nas fichas técnicas A4 impressas diariamente por Arquitetos, Engenheiros Civis, Projetistas e Empreiteiros."
-                    },
-                    graph: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIGRAPH",
-                        title: "É uma Fábrica de Papel, Gráfica Offset/Digital ou Fornecedor de Embalagens?",
-                        desc: "Mostre os seus papéis e serviços de impressão diretamente a Designers Gráficos, Editoras e Gráficas enquanto preparam os ficheiros de produção."
-                    },
-                    finance: {
-                        badge: "ESPAÇO PATROCINADOR TÉCNICO • OMNIFINANCE",
-                        title: "É Intermediário de Crédito, Plataforma Fintech ou Consultor Financeiro?",
-                        desc: "Alcance com exclusividade utilizadores e famílias de alta intenção enquanto simulam prestações de crédito habitação, amortizações e planos de poupança."
-                    }
                 }
-            };
+    };
             const spBox = document.getElementById("omniSponsorBanner");
             if (spBox) {
                 const divKey = spBox.getAttribute("data-sponsor-division") || "building";
@@ -2992,7 +2916,8 @@
             const grain = document.getElementById('grainDirection').value || 'long';
             const targetCopies = parseInt(document.getElementById('targetCopies').value) || 1000;
             const weightGsm = parseFloat(document.getElementById('paperWeight').value) || 350;
-            const wastePct = parseFloat(document.getElementById('wasteMargin').value) || 5;
+            const rawWaste = parseFloat(document.getElementById('wasteMargin').value);
+            const wastePct = isNaN(rawWaste) || rawWaste < 0 ? 0 : rawWaste;
 
             // Effective printable area on parent sheet
             // We assume gripper is on one of the dimensions (typically sheetH or sheetW)
@@ -3030,17 +2955,17 @@
             // Select optimal arrangement
             let bestArrangement = 'straight';
             let bestCount = count1;
-            let arrangementLabel = `Dritta (${cols1} × ${rows1})`;
+            let arrangementLabel = `Straight (${cols1} × ${rows1})`;
 
             if (count2 > bestCount) {
                 bestCount = count2;
                 bestArrangement = 'rotated';
-                arrangementLabel = `Ruotata 90° (${cols2} × ${rows2})`;
+                arrangementLabel = `Rotated 90° (${cols2} × ${rows2})`;
             }
             if (count3 > bestCount) {
                 bestCount = count3;
                 bestArrangement = 'mixed';
-                arrangementLabel = `Mista Ottimizzata (${count1} + ${count3 - count1})`;
+                arrangementLabel = `Mixed Optimized (${count1} + ${count3 - count1})`;
             }
 
             bestCount = Math.max(1, bestCount);
@@ -3074,9 +2999,9 @@
             document.getElementById('resYieldValue').textContent = bestCount;
             document.getElementById('resLayoutMode').textContent = arrangementLabel;
             document.getElementById('resWasteValue').textContent = wastePercent.toFixed(1);
-            document.getElementById('resUsableArea').textContent = `${usablePercent.toFixed(1)}% superficie utile`;
+            document.getElementById('resUsableArea').textContent = `${usablePercent.toFixed(1)}% usable area`;
             document.getElementById('resOrderSheetsValue').textContent = grossSheets;
-            document.getElementById('resTotalWeight').textContent = `Peso: ${totalKg.toFixed(2)} kg (${netSheets} netti)`;
+            document.getElementById('resTotalWeight').textContent = `Weight: ${totalKg.toFixed(2)} kg (${netSheets} net)`;
 
             // Grain Alert UI
             const grainBox = document.getElementById('grainAlertBox');
@@ -3086,16 +3011,16 @@
 
             if (isGrainOk) {
                 grainBox.className = 'p-3.5 rounded-none border transition-all bg-emerald-50 border-emerald-200 text-emerald-900 text-xs flex items-center gap-3';
-                grainTitle.textContent = 'Senso di Fibra Ottimale';
-                grainDesc.textContent = 'Le fibre di cellulosa scorrono parallele al lato di piega: pieghe pulite e nessun rischio di spaccatura.';
+                grainTitle.textContent = 'Optimal Grain Direction';
+                grainDesc.textContent = 'Paper fibers run parallel to the fold line: clean folds with zero cracking risk.';
                 grainBadge.className = 'px-2 py-0.5 rounded-none font-bold text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200';
-                grainBadge.textContent = 'Fibra Conforme';
+                grainBadge.textContent = 'Grain Compliant';
             } else {
                 grainBox.className = 'p-3.5 rounded-none border transition-all bg-amber-50 border-amber-200 text-amber-900 text-xs flex items-center gap-3';
-                grainTitle.textContent = 'Attenzione: Piega in Controfibra';
-                grainDesc.textContent = 'La disposizione massima orienta le pose perpendicolari alla fibra. È fortemente raccomandata la cordonatura meccanica per evitare spaccature.';
+                grainTitle.textContent = 'Warning: Cross-Grain Fold';
+                grainDesc.textContent = 'Maximum yield layout orients pieces perpendicular to grain. Mechanical creasing is strongly recommended.';
                 grainBadge.className = 'px-2 py-0.5 rounded-none font-bold text-[10px] bg-amber-50 text-amber-700 border border-amber-200';
-                grainBadge.textContent = '️ Possibile Controfibra';
+                grainBadge.textContent = 'Possible Cross-Grain';
             }
 
             // Raw display values from inputs
@@ -3329,15 +3254,23 @@
         }
     
         function copyResults() {
-            const title = document.querySelector('h1')?.textContent?.trim() || 'OmniTools Lab';
-            const url = window.location.href;
-            navigator.clipboard.writeText(` ${title}
-Generato su: ${url}`).then(() => {
+            const yld = document.getElementById('resYieldValue')?.textContent || '';
+            const mode = document.getElementById('resLayoutMode')?.textContent || '';
+            const waste = document.getElementById('resWasteValue')?.textContent || '';
+            const sheets = document.getElementById('resOrderSheetsValue')?.textContent || '';
+            const weight = document.getElementById('resTotalWeight')?.textContent || '';
+            const text = `PAPER CUTTING YIELD (OmniTools Lab):
+- Yield per Sheet: ${yld} pcs (${mode})
+- Waste: ${waste}%
+- Sheets to Order: ${sheets} (${weight})
+Generated at: ${window.location.href}`;
+            navigator.clipboard.writeText(text).then(() => {
                 const btn = document.getElementById('btnCopy');
                 if (btn) {
-                    const orig = btn.textContent;
-                    btn.textContent = 'Valori Copiati!';
-                    setTimeout(() => { btn.textContent = orig; }, 2000);
+                    const span = btn.querySelector('span') || btn;
+                    const orig = span.textContent;
+                    span.textContent = 'Copied!';
+                    setTimeout(() => { span.textContent = orig; }, 2000);
                 }
             });
         }
@@ -3450,30 +3383,6 @@ Generato su: ${url}`).then(() => {
             shareTitle: "Copy link with pre-filled parameters",
             copied: "Copied!",
             disclaimer: "<strong>IMPORTANT LEGAL NOTICE (US COMPLIANCE DISCLAIMER):</strong> This online calculator is provided for preliminary estimating, planning, and educational reference only. Local building codes, financial regulations, tax laws, and industry standards vary by state and jurisdiction. This software does not constitute licensed legal, financial, engineering, or architectural advice. Always verify final figures, technical specifications, and calculations with a licensed professional (PE, CPA, or licensed contractor) prior to commercial execution or signing binding contracts. OmniTools Lab expressly disclaims all warranties, express or implied, and accepts no liability for errors, omissions, or financial/construction decisions resulting from the use of this software."
-        },
-        es: {
-            shareBtn: "Enlace Cálculo",
-            shareTitle: "Copiar enlace con parámetros prellenados",
-            copied: "¡Copiado!",
-            disclaimer: "<strong>AVISO LEGAL / DISCLAIMER:</strong> Cálculo puramente indicativo con fines informativos y de estimación preliminar. No constituye proyecto ejecutivo, informe técnico, certificación ni asesoramiento profesional (de ingeniería, arquitectura o financiero). Antes de cualquier ejecución en obra, impresión industrial o decisión vinculante, es obligatoria la verificación por parte de un técnico o profesional habilitado según la normativa vigente. OmniTools Lab declina toda responsabilidad por uso indebido sin validación técnica."
-        },
-        fr: {
-            shareBtn: "Lien Calcul",
-            shareTitle: "Copier le lien avec paramètres pré-remplis",
-            copied: "Copié !",
-            disclaimer: "<strong>MENTION LÉGALE / DISCLAIMER :</strong> Calcul purement indicatif à titre informatif et d'estimation préliminaire. Ne constitue pas un projet d'exécution, un rapport technique, une certification ni un conseil professionnel (ingénierie, architecture ou finance). Avant toute exécution sur chantier, impression industrielle ou décision contraignante, la vérification par un technicien ou professionnel habilité conformément aux réglementations en vigueur est obligatoire. OmniTools Lab décline toute responsabilité en cas d'utilisation inappropriée sans validation technique."
-        },
-        de: {
-            shareBtn: "Rechen-Link",
-            shareTitle: "Link mit vorausgefüllten Parametern kopieren",
-            copied: "Kopiert!",
-            disclaimer: "<strong>RECHTLICHER HINWEIS / DISCLAIMER:</strong> Berechnung dient ausschließlich zu Informations- und vorläufigen Schätzzwecken. Sie stellt keine Ausführungsplanung, keinen technischen Bericht, keine Zertifizierung und keine professionelle Beratung (Ingenieur-, Architektur- oder Finanzberatung) dar. Vor jeder Bauausführung, industriellen Druckproduktion oder verbindlichen Entscheidung ist eine Prüfung durch einen zugelassenen Fachmann gemäß den geltenden Vorschriften zwingend erforderlich. OmniTools Lab übernimmt keine Haftung für unsachgemäße Verwendung ohne technische Prüfung."
-        },
-        pt: {
-            shareBtn: "Link Cálculo",
-            shareTitle: "Copiar link com parâmetros preenchidos",
-            copied: "Copiado!",
-            disclaimer: "<strong>AVISO LEGAL / DISCLAIMER:</strong> Cálculo puramente indicativo para fins informativos e de estimativa preliminar. Não constitui projeto executivo, relatório técnico, certificação nem aconselhamento profissional (engenharia, arquitetura ou finanças). Antes de qualquer execução em obra, impressão industrial ou decisão vinculativa, é obrigatória a verificação por um técnico ou profissional habilitado segundo a legislação vigente. O OmniTools Lab declina qualquer responsabilidade por uso indevido sem validação técnica."
         }
     };
     window.omniExtraLang = function(lang) {
