@@ -2388,22 +2388,23 @@ input[type="range"] {
                     <svg class="w-3.5 h-3.5 text-amber-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                     <span id="headerHelpText" class="text-[12px] font-semibold text-amber-950">Guida</span>
                 </button>
-                <div class="inline-flex items-center h-[36px] bg-[#F8FAFC] dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800" style="border-radius: 0px;">
-                    <div class="relative flex items-center px-2.5">
+                <div class="inline-flex items-center h-[34px] px-3 bg-[#F8FAFC] dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-800 gap-2.5" style="border-radius: 0px;">
+                    <div class="relative flex items-center cursor-pointer">
                         <svg width="15" height="15" style="width:15px;height:15px;min-width:15px;max-width:15px;" class="w-[15px] h-[15px] text-[#64748B] dark:text-slate-400 pointer-events-none shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
                             <path d="M2 12h20"/>
                         </svg>
-                        <select id="langSelect" data-lang-switcher class="appearance-none bg-transparent pl-1.5 pr-1 py-1 text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 focus:outline-none cursor-pointer" aria-label="Language Selector">
+                        <span id="langDisplayLabel" class="ml-1.5 text-[12px] font-bold text-[#0F172A] dark:text-slate-200 pointer-events-none tracking-wider select-none">EN</span>
+                        <select id="langSelect" data-lang-switcher class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Language Selector">
                             <option value="it">IT</option>
                             <option value="en" selected>EN</option>
                         </select>
                     </div>
 
-                    <span class="w-[1px] h-[18px] bg-[#CBD5E1] dark:bg-slate-700 shrink-0"></span>
+                    <span class="w-[1px] h-[16px] bg-[#CBD5E1] dark:bg-slate-700 shrink-0"></span>
 
-                    <button type="button" id="darkModeBtn" onclick="toggleDarkMode()" class="w-[34px] h-[34px] flex items-center justify-center hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors cursor-pointer text-[#475569] dark:text-slate-300" style="border-radius: 0px;" title="Cambia Tema Chiaro/Scuro" aria-label="Cambia Tema Chiaro/Scuro">
+                    <button type="button" id="darkModeBtn" onclick="toggleDarkMode()" class="w-[24px] h-[28px] flex items-center justify-center hover:bg-slate-200/80 dark:hover:bg-slate-800 transition-colors cursor-pointer text-[#475569] dark:text-slate-300" style="border-radius: 0px;" title="Toggle Dark/Light Theme" aria-label="Toggle Dark/Light Theme">
                         <svg class="w-[15px] h-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
                         </svg>
