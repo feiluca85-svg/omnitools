@@ -472,6 +472,26 @@
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;
@@ -1512,7 +1532,7 @@
                             <span class="text-slate-400 font-mono currLabel">/mese</span>
                         </div>
                         <div class="relative">
-                            <input type="number" id="monthlyExpenseInput" min="100" step="50" value="2000" oninput="calculateFire()"
+                            <input type="number" inputmode="decimal" id="monthlyExpenseInput" min="100" step="50" value="2000" oninput="calculateFire()"
                                 class="w-full bg-slate-50 border border-slate-200 rounded-none px-3.5 py-2.5 text-sm font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
                         </div>
                         <span class="text-[11px] text-slate-400 mt-1 block">Spese annuali previste: <strong id="annualExpenseDisplay" class="text-slate-700 font-mono">24.000 $/anno</strong></span>
@@ -1525,7 +1545,7 @@
                             <span class="text-slate-400 font-mono currSymbol">$</span>
                         </div>
                         <div class="relative">
-                            <input type="number" id="currentSavingsInput" min="0" step="1000" value="25000" oninput="calculateFire()"
+                            <input type="number" inputmode="decimal" id="currentSavingsInput" min="0" step="1000" value="25000" oninput="calculateFire()"
                                 class="w-full bg-slate-50 border border-slate-200 rounded-none px-3.5 py-2.5 text-sm font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
                         </div>
                     </div>
@@ -1537,7 +1557,7 @@
                             <span class="text-slate-400 font-mono currLabel">/mese</span>
                         </div>
                         <div class="relative">
-                            <input type="number" id="monthlySavingsInput" min="0" step="50" value="750" oninput="calculateFire()"
+                            <input type="number" inputmode="decimal" id="monthlySavingsInput" min="0" step="50" value="750" oninput="calculateFire()"
                                 class="w-full bg-slate-50 border border-slate-200 rounded-none px-3.5 py-2.5 text-sm font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
                         </div>
                     </div>
@@ -1549,7 +1569,7 @@
                             <span class="text-slate-400 font-mono">% / anno</span>
                         </div>
                         <div class="relative">
-                            <input type="number" id="returnRateInput" min="0" max="25" step="0.5" value="7.0" oninput="calculateFire()"
+                            <input type="number" inputmode="decimal" id="returnRateInput" min="0" max="25" step="0.5" value="7.0" oninput="calculateFire()"
                                 class="w-full bg-slate-50 border border-slate-200 rounded-none px-3.5 py-2.5 text-sm font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
                         </div>
                         <p class="text-[11px] text-slate-400 mt-1">Rendimento tipico azionario globale (es. MSCI World / S&P 500 post-inflazione: 6-8%).</p>
@@ -1562,7 +1582,7 @@
                             <span id="multiplierBadge" class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[11px] font-mono font-bold">25.0×</span>
                         </div>
                         <div class="relative">
-                            <input type="number" id="swrInput" min="1.0" max="10.0" step="0.25" value="4.0" oninput="calculateFire()"
+                            <input type="number" inputmode="decimal" id="swrInput" min="1.0" max="10.0" step="0.25" value="4.0" oninput="calculateFire()"
                                 class="w-full bg-slate-50 border border-slate-200 rounded-none px-3.5 py-2.5 text-sm font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
                         </div>
                         <p id="swrHint" class="text-[11px] text-slate-400 mt-1">4.0% = Regola classica Trinity Study. 3.5% = Approccio conservativo a lunghissimo termine.</p>

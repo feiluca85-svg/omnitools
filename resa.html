@@ -478,6 +478,26 @@
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;
@@ -1516,11 +1536,11 @@
                     <div id="sheetCustomBox" class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label id="lblSheetW" class="block text-[11px] font-bold text-slate-600 mb-0.5">Base Foglio (<span class="unitBadge">mm</span>)</label>
-                            <input type="number" id="sheetW" value="320" min="50" max="3000" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
+                            <input type="number" inputmode="decimal" id="sheetW" value="320" min="50" max="3000" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
                         </div>
                         <div>
                             <label id="lblSheetH" class="block text-[11px] font-bold text-slate-600 mb-0.5">Altezza Foglio (<span class="unitBadge">mm</span>)</label>
-                            <input type="number" id="sheetH" value="450" min="50" max="3000" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
+                            <input type="number" inputmode="decimal" id="sheetH" value="450" min="50" max="3000" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
                         </div>
                     </div>
 
@@ -1542,11 +1562,11 @@
                     <div id="cutCustomBox" class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label id="lblCutW" class="block text-[11px] font-bold text-slate-600 mb-0.5">Base Prodotto (<span class="unitBadge">mm</span>)</label>
-                            <input type="number" id="cutW" value="85" min="10" max="2000" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
+                            <input type="number" inputmode="decimal" id="cutW" value="85" min="10" max="2000" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
                         </div>
                         <div>
                             <label id="lblCutH" class="block text-[11px] font-bold text-slate-600 mb-0.5">Altezza Prodotto (<span class="unitBadge">mm</span>)</label>
-                            <input type="number" id="cutH" value="55" min="10" max="2000" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
+                            <input type="number" inputmode="decimal" id="cutH" value="55" min="10" max="2000" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
                         </div>
                     </div>
                 </div>
@@ -1560,11 +1580,11 @@
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label id="lblGripper" class="block text-[11px] font-bold text-slate-600 mb-0.5">Pinza Macchina (<span class="unitBadge">mm</span>)</label>
-                            <input type="number" id="gripperMargin" value="10" min="0" max="50" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
+                            <input type="number" inputmode="decimal" id="gripperMargin" value="10" min="0" max="50" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
                         </div>
                         <div>
                             <label id="lblBleed" class="block text-[11px] font-bold text-slate-600 mb-0.5">Refilo / Spazio Pose (<span class="unitBadge">mm</span>)</label>
-                            <input type="number" id="cutBleed" value="2" min="0" max="20" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
+                            <input type="number" inputmode="decimal" id="cutBleed" value="2" min="0" max="20" oninput="calculateYield()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono">
                         </div>
                     </div>
 
@@ -1581,15 +1601,15 @@
                     <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-100">
                         <div>
                             <label id="lblCopiesTarget" class="block text-[10px] font-bold text-slate-500 mb-0.5">Tiratura Copie</label>
-                            <input type="number" id="targetCopies" value="1000" min="1" step="100" oninput="calculateYield()" class="w-full p-1.5 bg-slate-50 border border-slate-200 rounded-none text-xs font-bold text-slate-900 font-mono">
+                            <input type="number" inputmode="decimal" id="targetCopies" value="1000" min="1" step="100" oninput="calculateYield()" class="w-full p-1.5 bg-slate-50 border border-slate-200 rounded-none text-xs font-bold text-slate-900 font-mono">
                         </div>
                         <div>
                             <label id="lblPaperWeight" class="block text-[10px] font-bold text-slate-500 mb-0.5">Grammatura (g/m²)</label>
-                            <input type="number" id="paperWeight" value="350" min="40" max="800" oninput="calculateYield()" class="w-full p-1.5 bg-slate-50 border border-slate-200 rounded-none text-xs font-bold text-slate-900 font-mono">
+                            <input type="number" inputmode="decimal" id="paperWeight" value="350" min="40" max="800" oninput="calculateYield()" class="w-full p-1.5 bg-slate-50 border border-slate-200 rounded-none text-xs font-bold text-slate-900 font-mono">
                         </div>
                         <div>
                             <label id="lblWasteMargin" class="block text-[10px] font-bold text-slate-500 mb-0.5">Avviamento %</label>
-                            <input type="number" id="wasteMargin" value="5" min="0" max="50" oninput="calculateYield()" class="w-full p-1.5 bg-slate-50 border border-slate-200 rounded-none text-xs font-bold text-slate-900 font-mono">
+                            <input type="number" inputmode="decimal" id="wasteMargin" value="5" min="0" max="50" oninput="calculateYield()" class="w-full p-1.5 bg-slate-50 border border-slate-200 rounded-none text-xs font-bold text-slate-900 font-mono">
                         </div>
                     </div>
                 </div>

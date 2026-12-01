@@ -446,6 +446,26 @@
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;

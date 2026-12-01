@@ -512,6 +512,26 @@
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;
@@ -1760,7 +1780,7 @@
                             <label class="text-[11px] font-bold text-slate-700 block">Massa Totale Impasto Desiderata (kg)</label>
                             <div class="flex items-center">
                                 <button type="button" onclick="stepVal('inpTargetDoughKg', -0.5, 0.1)" class="w-9 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
-                                <input type="number" id="inpTargetDoughKg" value="5.0" min="0.1" step="0.1" oninput="calculateBatchScaler()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
+                                <input type="number" inputmode="decimal" id="inpTargetDoughKg" value="5.0" min="0.1" step="0.1" oninput="calculateBatchScaler()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
                                 <button type="button" onclick="stepVal('inpTargetDoughKg', 0.5, 0.1)" class="w-9 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
                             </div>
                         </div>
@@ -1768,11 +1788,11 @@
                         <div id="targetPiecesBox" class="hidden grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-[11px] font-bold text-slate-700 block">Numero Pezzi (Pz)</label>
-                                <input type="number" id="inpNumPieces" value="10" min="1" step="1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpNumPieces" value="10" min="1" step="1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <label class="text-[11px] font-bold text-slate-700 block">Peso Crudo Singolo (g)</label>
-                                <input type="number" id="inpPieceWeightRaw" value="550" min="10" step="10" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpPieceWeightRaw" value="550" min="10" step="10" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
 
@@ -1788,7 +1808,7 @@
                             </div>
                             <div>
                                 <label class="text-[11px] font-bold text-slate-700 block">Quantità Disponibile (g)</label>
-                                <input type="number" id="inpLimitQtyGrams" value="1000" min="1" step="50" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpLimitQtyGrams" value="1000" min="1" step="50" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
 
@@ -1799,14 +1819,14 @@
                                     <label class="text-[10px] font-bold text-slate-600 block">Sfrido Macchina (%)</label>
                                     <span class="text-[9px] font-mono text-slate-400">1-3% tipico</span>
                                 </div>
-                                <input type="number" id="inpMachineWastePct" value="2.0" min="0" max="15" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpMachineWastePct" value="2.0" min="0" max="15" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <div class="flex justify-between items-center">
                                     <label class="text-[10px] font-bold text-slate-600 block">Calo Peso Cottura (%)</label>
                                     <span class="text-[9px] font-mono text-slate-400">12-20% tipico</span>
                                 </div>
-                                <input type="number" id="inpBakeLossPct" value="15.0" min="0" max="35" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpBakeLossPct" value="15.0" min="0" max="35" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
                     </div>
@@ -1829,11 +1849,11 @@
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="text-[10px] text-slate-500 block">Farina 1 (es. Tipo 0 / W 300) %</label>
-                                    <input type="number" id="inpFlour1Pct" value="70" min="0" max="100" step="5" oninput="syncFlourBlend(1)" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                    <input type="number" inputmode="decimal" id="inpFlour1Pct" value="70" min="0" max="100" step="5" oninput="syncFlourBlend(1)" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                                 </div>
                                 <div>
                                     <label class="text-[10px] text-slate-500 block">Farina 2 (es. Integrale / Farro) %</label>
-                                    <input type="number" id="inpFlour2Pct" value="30" min="0" max="100" step="5" oninput="syncFlourBlend(2)" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                    <input type="number" inputmode="decimal" id="inpFlour2Pct" value="30" min="0" max="100" step="5" oninput="syncFlourBlend(2)" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                                 </div>
                             </div>
                         </div>
@@ -1842,27 +1862,27 @@
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                             <div>
                                 <label class="text-[10px] font-bold text-blue-700 block truncate">Acqua (Idratazione %)</label>
-                                <input type="number" id="inpWaterPct" value="65.0" min="30" max="110" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-blue-200 bg-blue-50/30">
+                                <input type="number" inputmode="decimal" id="inpWaterPct" value="65.0" min="30" max="110" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-blue-200 bg-blue-50/30">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Sale (% su farina)</label>
-                                <input type="number" id="inpSaltPct" value="2.2" min="0" max="5" step="0.1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpSaltPct" value="2.2" min="0" max="5" step="0.1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-amber-700 block truncate">Lievito Fresco (%)</label>
-                                <input type="number" id="inpYeastPct" value="1.5" min="0.1" max="10" step="0.1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpYeastPct" value="1.5" min="0.1" max="10" step="0.1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Olio / Burro / Grassi (%)</label>
-                                <input type="number" id="inpFatPct" value="3.0" min="0" max="80" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpFatPct" value="3.0" min="0" max="80" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Zucchero / Malto (%)</label>
-                                <input type="number" id="inpSugarPct" value="1.0" min="0" max="50" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpSugarPct" value="1.0" min="0" max="50" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Inclusioni / Semi (%)</label>
-                                <input type="number" id="inpInclusionsPct" value="0.0" min="0" max="50" step="1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpInclusionsPct" value="0.0" min="0" max="50" step="1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                         </div>
 

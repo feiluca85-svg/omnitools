@@ -244,6 +244,36 @@
         // Safe fail
       }
     }, true); // Capture phase ensures events are intercepted reliably
+
+    // 4. TOOL INPUT INTERACTION (debounced, once per page load so fast mobile calculations register)
+    var calcTracked = false;
+    var calcTimer = null;
+    function onCalcInput(e) {
+      if (calcTracked) return;
+      try {
+        var el = e.target;
+        if (!el || !el.tagName) return;
+        var tag = el.tagName.toUpperCase();
+        if (tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') return;
+        var id = (el.id || '').toLowerCase();
+        if (id.indexOf('langselect') !== -1 || el.hasAttribute('data-lang-switcher')) return;
+        if (el.closest('#suggestModal, #omniChromeTabsBar, #omniMobileDualHeader, header')) return;
+        clearTimeout(calcTimer);
+        calcTimer = setTimeout(function () {
+          if (calcTracked) return;
+          calcTracked = true;
+          window.trackToolEvent({
+            category: 'tool_interaction',
+            action: 'tool_calculate_interact',
+            label: id || el.type || tag.toLowerCase()
+          });
+        }, 1500);
+      } catch (err) {
+        // Safe fail
+      }
+    }
+    document.addEventListener('input', onCalcInput, true);
+    document.addEventListener('change', onCalcInput, true);
   }
 
   // Initialize auto-tracker as soon as DOM is ready

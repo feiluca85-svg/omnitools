@@ -469,6 +469,26 @@
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;
@@ -1479,7 +1499,7 @@
                         <span id="badgeCurrentDebt" class="text-xs font-bold font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">150.000 $</span>
                     </div>
                     <div class="relative">
-                        <input type="number" id="inputCurrentDebt" value="150000" min="5000" max="2000000" step="5000" oninput="syncFromInput('CurrentDebt')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" inputmode="decimal" id="inputCurrentDebt" value="150000" min="5000" max="2000000" step="5000" oninput="syncFromInput('CurrentDebt')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <input type="range" id="rangeCurrentDebt" min="10000" max="500000" step="5000" value="150000" oninput="syncFromRange('CurrentDebt')" class="w-full mt-2 accent-emerald-600 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
@@ -1497,7 +1517,7 @@
                         <span id="badgeYearsLeft" class="text-xs font-bold font-mono text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">20 anni (240 rate)</span>
                     </div>
                     <div class="relative">
-                        <input type="number" id="inputYearsLeft" value="20" min="1" max="40" step="1" oninput="syncFromInput('YearsLeft')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" inputmode="decimal" id="inputYearsLeft" value="20" min="1" max="40" step="1" oninput="syncFromInput('YearsLeft')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <input type="range" id="rangeYearsLeft" min="1" max="35" step="1" value="20" oninput="syncFromRange('YearsLeft')" class="w-full mt-2 accent-emerald-600 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
@@ -1515,7 +1535,7 @@
                         <span id="badgeRate" class="text-xs font-bold font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">3.50 %</span>
                     </div>
                     <div class="relative">
-                        <input type="number" id="inputRate" value="3.50" min="0.1" max="15.0" step="0.05" oninput="syncFromInput('Rate')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <input type="number" inputmode="decimal" id="inputRate" value="3.50" min="0.1" max="15.0" step="0.05" oninput="syncFromInput('Rate')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <input type="range" id="rangeRate" min="0.5" max="8.0" step="0.05" value="3.50" oninput="syncFromRange('Rate')" class="w-full mt-2 accent-emerald-600 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
@@ -1535,7 +1555,7 @@
                         <span id="badgePrepay" class="text-xs font-black font-mono text-white bg-emerald-700 px-2 py-0.5 rounded shadow-2xs">20.000 $</span>
                     </div>
                     <div class="relative">
-                        <input type="number" id="inputPrepay" value="20000" min="1000" max="500000" step="1000" oninput="syncFromInput('Prepay')" class="w-full p-2.5 bg-white border-2 border-emerald-400 rounded-none font-black font-mono text-base text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <input type="number" inputmode="decimal" id="inputPrepay" value="20000" min="1000" max="500000" step="1000" oninput="syncFromInput('Prepay')" class="w-full p-2.5 bg-white border-2 border-emerald-400 rounded-none font-black font-mono text-base text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     </div>
                     <input type="range" id="rangePrepay" min="1000" max="100000" step="1000" value="20000" oninput="syncFromRange('Prepay')" class="w-full mt-2 accent-emerald-700 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">

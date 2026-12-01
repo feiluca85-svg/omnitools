@@ -505,6 +505,26 @@
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;
@@ -1533,7 +1553,7 @@
                                 <span class="text-slate-400 font-mono" id="stockLengthUnit">cm</span>
                             </div>
                             <div class="relative">
-                                <input type="number" id="stockLengthInput" min="10" step="any" value="200" oninput="calculateCutList()"
+                                <input type="number" inputmode="decimal" id="stockLengthInput" min="10" step="any" value="200" oninput="calculateCutList()"
                                     class="w-full bg-slate-50 border border-slate-200 rounded-none px-3.5 py-2.5 text-sm font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition">
                                 <span class="absolute right-3.5 top-2.5 text-slate-400 text-xs font-bold font-mono pointer-events-none" id="stockLengthBadge">cm</span>
                             </div>
@@ -1545,7 +1565,7 @@
                                 <span class="text-slate-400 font-mono" id="kerfUnit">mm</span>
                             </div>
                             <div class="relative">
-                                <input type="number" id="kerfInput" min="0" max="20" step="0.1" value="3.0" oninput="calculateCutList()"
+                                <input type="number" inputmode="decimal" id="kerfInput" min="0" max="20" step="0.1" value="3.0" oninput="calculateCutList()"
                                     class="w-full bg-slate-50 border border-slate-200 rounded-none px-3.5 py-2.5 text-sm font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition">
                                 <span class="absolute right-3.5 top-2.5 text-slate-400 text-xs font-bold font-mono pointer-events-none">mm</span>
                             </div>
@@ -3472,11 +3492,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 tr.className = 'hover:bg-slate-50 transition';
                 tr.innerHTML = `
                     <td class="py-2 pr-2">
-                        <input type="number" step="any" min="1" value="${cut.length}" onchange="updateCutRow(${idx}, 'length', this.value)"
+                        <input type="number" inputmode="decimal" step="any" min="1" value="${cut.length}" onchange="updateCutRow(${idx}, 'length', this.value)"
                             class="w-full bg-slate-50 border border-slate-200 rounded-none px-2 py-1 text-xs font-mono font-bold text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-500">
                     </td>
                     <td class="py-2 pr-2 w-20">
-                        <input type="number" step="1" min="1" value="${cut.qty}" onchange="updateCutRow(${idx}, 'qty', this.value)"
+                        <input type="number" inputmode="decimal" step="1" min="1" value="${cut.qty}" onchange="updateCutRow(${idx}, 'qty', this.value)"
                             class="w-full bg-slate-50 border border-slate-200 rounded-none px-2 py-1 text-xs font-mono font-bold text-slate-800 text-center focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-500">
                     </td>
                     <td class="py-2 pr-2">

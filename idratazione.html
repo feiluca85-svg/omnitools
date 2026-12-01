@@ -512,6 +512,26 @@
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;
@@ -1752,7 +1772,7 @@
                                 <label class="text-[11px] font-bold text-slate-700 block">Farina Pura Aggiunta (g)</label>
                                 <div class="flex items-center mt-1">
                                     <button type="button" onclick="stepVal('inpFlourGrams', -100, 100)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
-                                    <input type="number" id="inpFlourGrams" value="1000" min="100" step="50" oninput="calculateHygroBalance()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
+                                    <input type="number" inputmode="decimal" id="inpFlourGrams" value="1000" min="100" step="50" oninput="calculateHygroBalance()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
                                     <button type="button" onclick="stepVal('inpFlourGrams', 100, 100)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
                                 </div>
                             </div>
@@ -1760,7 +1780,7 @@
                                 <label class="text-[11px] font-bold text-blue-700 block">Acqua Libera Versata (g/ml)</label>
                                 <div class="flex items-center mt-1">
                                     <button type="button" onclick="stepVal('inpFreeWaterGrams', -25, 0)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
-                                    <input type="number" id="inpFreeWaterGrams" value="600" min="0" step="25" oninput="calculateHygroBalance()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
+                                    <input type="number" inputmode="decimal" id="inpFreeWaterGrams" value="600" min="0" step="25" oninput="calculateHygroBalance()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
                                     <button type="button" onclick="stepVal('inpFreeWaterGrams', 25, 0)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
                                 </div>
                             </div>
@@ -1779,27 +1799,27 @@
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Uova Intere (g) <span class="text-slate-400 font-normal">75% H2O</span></label>
-                                <input type="number" id="inpHydroEggs" value="100" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpHydroEggs" value="100" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Tuorli (g) <span class="text-slate-400 font-normal">50% H2O</span></label>
-                                <input type="number" id="inpHydroYolk" value="0" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpHydroYolk" value="0" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Burro (g) <span class="text-slate-400 font-normal">16% H2O</span></label>
-                                <input type="number" id="inpHydroButter" value="80" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpHydroButter" value="80" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Latte Intero (g) <span class="text-slate-400 font-normal">87.5% H2O</span></label>
-                                <input type="number" id="inpHydroMilk" value="0" min="0" step="20" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpHydroMilk" value="0" min="0" step="20" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Panna Fresca (g) <span class="text-slate-400 font-normal">60% H2O</span></label>
-                                <input type="number" id="inpHydroCream" value="0" min="0" step="20" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpHydroCream" value="0" min="0" step="20" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Miele (g) <span class="text-slate-400 font-normal">18% H2O</span></label>
-                                <input type="number" id="inpHydroHoney" value="20" min="0" step="5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpHydroHoney" value="20" min="0" step="5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
 
@@ -1815,7 +1835,7 @@
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block">Grammi Lievito Madre (g)</label>
-                                <input type="number" id="inpHydroSourdoughGrams" value="0" min="0" step="25" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpHydroSourdoughGrams" value="0" min="0" step="25" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
                     </div>
@@ -1832,15 +1852,15 @@
                         <div class="grid grid-cols-3 gap-2">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Target Impasto (°C)</label>
-                                <input type="number" id="inpTempTarget" value="25.0" min="18" max="32" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpTempTarget" value="25.0" min="18" max="32" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Temp. Ambiente (°C)</label>
-                                <input type="number" id="inpTempAmb" value="24.0" min="10" max="42" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpTempAmb" value="24.0" min="10" max="42" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Temp. Farina (°C)</label>
-                                <input type="number" id="inpTempFlour" value="23.0" min="10" max="35" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpTempFlour" value="23.0" min="10" max="35" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
 
@@ -1857,7 +1877,7 @@
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block">Temp. Acqua Rubinetto (°C)</label>
-                                <input type="number" id="inpTempTap" value="18.0" min="4" max="30" step="1" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <input type="number" inputmode="decimal" id="inpTempTap" value="18.0" min="4" max="30" step="1" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
                     </div>

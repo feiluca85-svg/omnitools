@@ -437,6 +437,26 @@
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;
@@ -1464,7 +1484,7 @@
                         <label id="labelCost" class="text-xs font-bold text-slate-700">Costo di Acquisto / Produzione (<span class="currencySymbol">€</span>)</label>
                         <span id="badgeCost" class="text-xs font-bold font-mono text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">45,00 €</span>
                     </div>
-                    <input type="number" id="inputCost" value="45" min="0.01" max="1000000" step="1" oninput="calculateMargin()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="number" inputmode="decimal" id="inputCost" value="45" min="0.01" max="1000000" step="1" oninput="calculateMargin()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
                         <button type="button" onclick="setCost(10)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">10</button>
                         <button type="button" onclick="setCost(25)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">25</button>
@@ -1479,7 +1499,7 @@
                         <label id="labelMargin" class="text-xs font-bold text-slate-700">Margine di Profitto Desiderato (%)</label>
                         <span id="badgeMargin" class="text-xs font-bold font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">35.0 %</span>
                     </div>
-                    <input type="number" id="inputMargin" value="35" min="1" max="99" step="1" oninput="syncFromInput('Margin')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="number" inputmode="decimal" id="inputMargin" value="35" min="1" max="99" step="1" oninput="syncFromInput('Margin')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <input type="range" id="rangeMargin" min="5" max="85" step="1" value="35" oninput="syncFromRange('Margin')" class="w-full mt-2 accent-emerald-600 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
                         <button type="button" onclick="setTargetMargin(20)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">20%</button>
@@ -1495,7 +1515,7 @@
                         <label id="labelSellingPrice" class="text-xs font-bold text-slate-700">Prezzo di Vendita Effettivo (<span class="currencySymbol">€</span>)</label>
                         <span id="badgeSellingPrice" class="text-xs font-bold font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">69,23 €</span>
                     </div>
-                    <input type="number" id="inputSellingPrice" value="69.23" min="0.01" max="1000000" step="0.5" oninput="calculateMargin()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="number" inputmode="decimal" id="inputSellingPrice" value="69.23" min="0.01" max="1000000" step="0.5" oninput="calculateMargin()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <!-- Aliquota IVA / Sales Tax Opzionale -->

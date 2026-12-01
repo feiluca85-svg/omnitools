@@ -580,6 +580,26 @@ input[type="range"] {
             }
         }
         @media screen and (max-width: 767px) {
+            /* Mobile UX: prevent iOS auto-zoom & compact hero above-the-fold */
+            input[type="number"], input[type="text"], select {
+                font-size: 16px !important;
+            }
+            #calculatorArea {
+                padding-top: 2px !important;
+                padding-bottom: 6px !important;
+            }
+            #calculatorArea h1, #heroTitle {
+                font-size: 1.15rem !important;
+                line-height: 1.2 !important;
+            }
+            #calculatorArea p, #heroDesc, #heroSubtitle {
+                font-size: 12px !important;
+                line-height: 1.3 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
             #omniMobileDualHeader {
                 display: block !important;
                 position: sticky !important;
@@ -2557,7 +2577,7 @@ input[type="range"] {
                                 <span id="lblDuration">Shelf-Life Duration</span>
                             </label>
                             <div class="flex items-center gap-1">
-                                <input type="number" id="numDuration" min="1" max="1825" step="1" value="90" oninput="document.getElementById('rngDuration').value = this.value; updateSliderTrack(document.getElementById('rngDuration')); calculate();" class="w-20 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular">
+                                <input type="number" inputmode="decimal" id="numDuration" min="1" max="1825" step="1" value="90" oninput="document.getElementById('rngDuration').value = this.value; updateSliderTrack(document.getElementById('rngDuration')); calculate();" class="w-20 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular">
                                 <span id="durUnitBadge" class="text-xs font-bold text-slate-500 dark:text-slate-400 num-tabular">days</span>
                             </div>
                         </div>
