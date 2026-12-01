@@ -1869,6 +1869,8 @@
                                 
                                 <option value="1.3" selected>60 lb Uncoated Text (89 gsm) • ~380 PPI / Bulk 1.3</option>
                                 <option value="1.15">50 lb Uncoated Offset (74 gsm) • ~440 PPI / Bulk 1.15</option>
+                                                                <option value="1.27">Amazon KDP White B&amp;W (90g · Bulk 1.27 ≈ 0.0572 mm/pg)</option>
+                                <option value="1.41">Amazon KDP Cream (90g · Bulk 1.41 ≈ 0.0635 mm/pg)</option>
                                 <option value="1.45">70 lb Uncoated Text (104 gsm) • ~330 PPI / Bulk 1.45</option>
                                 <option value="0.95">80 lb Coated Matte / Silk (118 gsm) • ~400 PPI / Bulk 0.95</option>
                                 <option value="0.88">100 lb Coated Gloss Text (148 gsm) • ~310 PPI / Bulk 0.88</option>
@@ -1917,6 +1919,8 @@
                             <option value="150x230">Trade / Non-Fiction (150 × 230 mm)</option>
                             <option value="170x240">Standard (170 × 240 mm)</option>
                             <option value="210x297">A4 (210 × 297 mm)</option>
+                                                        <option value="152.4x228.6">Amazon KDP 6×9" (152.4 × 228.6 mm)</option>
+                            <option value="139.7x215.9">Amazon KDP 5.5×8.5" (139.7 × 215.9 mm)</option>
                             <option value="210x210">Square (210 × 210 mm)</option>
                         </select>
                     </div>
@@ -1935,7 +1939,7 @@
                 <!-- Quick Presets -->
                 <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
                     <span id="presetsTitleText" class="text-[10px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">Quick Publishing Presets:</span>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                         <button type="button" onclick="applyEditorialPreset(240, 80, 1.3, '148x210', 0)" class="p-2.5 border border-slate-200 dark:border-slate-700 rounded-none text-left bg-slate-50 dark:bg-slate-800/80 hover:border-rose-500 active:scale-98 transition group cursor-pointer">
                             <span id="preset1Title" class="font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 block text-[11px] truncate">Trade Novel (240 pgs)</span>
                             <span id="preset1Sub" class="text-[10px] text-slate-500 dark:text-slate-400 block truncate num-tabular">Uncoated 80g • Bulk 1.3</span>
@@ -1951,6 +1955,14 @@
                         <button type="button" onclick="applyEditorialPreset(160, 170, 0.88, '210x210', 0)" class="p-2.5 border border-slate-200 dark:border-slate-700 rounded-none text-left bg-slate-50 dark:bg-slate-800/80 hover:border-rose-500 active:scale-98 transition group cursor-pointer">
                             <span id="preset4Title" class="font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 block text-[11px] truncate">Photo Book (160 pgs)</span>
                             <span id="preset4Sub" class="text-[10px] text-slate-500 dark:text-slate-400 block truncate num-tabular">Coated 170g • Square</span>
+                        </button>
+                        <button type="button" onclick="applyEditorialPreset(200, 90, 1.27, '152.4x228.6', 0)" class="p-2.5 border border-rose-200 dark:border-rose-800 rounded-none text-left bg-rose-50/50 dark:bg-rose-950/30 hover:border-rose-500 active:scale-98 transition group cursor-pointer">
+                            <span class="font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 block text-[11px] truncate">KDP White 6×9" (200 pgs)</span>
+                            <span class="text-[10px] text-slate-500 dark:text-slate-400 block truncate num-tabular">Official 0.0572 mm/pg</span>
+                        </button>
+                        <button type="button" onclick="applyEditorialPreset(240, 90, 1.41, '152.4x228.6', 0)" class="p-2.5 border border-rose-200 dark:border-rose-800 rounded-none text-left bg-rose-50/50 dark:bg-rose-950/30 hover:border-rose-500 active:scale-98 transition group cursor-pointer">
+                            <span class="font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 block text-[11px] truncate">KDP Cream 6×9" (240 pgs)</span>
+                            <span class="text-[10px] text-slate-500 dark:text-slate-400 block truncate num-tabular">Official 0.0635 mm/pg</span>
                         </button>
                     </div>
                 </div>
@@ -2027,6 +2039,7 @@
                             <p id="statusDesc" class="text-[11px] sm:text-xs mt-0.5 leading-snug text-emerald-800 dark:text-emerald-300">
                                 Spine exceeds 3 mm (0.12 in): ideal for PUR gluing, hotmelt binding, and legible spine text.
                             </p>
+                            <p id="spineTextStatus" class="text-[11px] font-bold mt-1.5 pt-1.5 border-t border-black/10 dark:border-white/10"></p>
                         </div>
                     </div>
                 </div>
@@ -3198,7 +3211,7 @@
                     : `Taglio netto: ${flatHVal.toFixed(dec)} ${u}`;
             }
 
-            updateSpineStatus(spineMm, t);
+            updateSpineStatus(spineMm, t, pages);
             updateSvgBlueprint(spineMm, bookWidthMm, bookHeightMm, currentFlapMm, flatWidthMm, flatHeightMm, bleedWidthMm, bleedHeightMm, spineStr, u);
 
             const ppv = document.getElementById('printPagesVal');
@@ -3216,7 +3229,29 @@
         }
         window.updateCalculations = updateCalculations;
 
-        function updateSpineStatus(spineMm, t) {
+        function updateSpineStatus(spineMm, t, pages) {
+
+            const spineTxtEl = document.getElementById('spineTextStatus');
+            if (spineTxtEl) {
+                const isEnMode = (currentLang === 'en');
+                const pCount = pages || parseInt(pagesInput.value, 10) || 0;
+                if (spineMm < 3.0 || pCount < 79) {
+                    spineTxtEl.className = "text-[11px] font-bold mt-1.5 pt-1.5 border-t border-black/10 dark:border-white/10 text-rose-700 dark:text-rose-300";
+                    spineTxtEl.textContent = isEnMode
+                        ? `Spine text: Not recommended (${spineMm.toFixed(1)} mm / ${pCount} pgs — KDP requires ≥ 79 pgs).`
+                        : `Testo sul dorso: Sconsigliato (${spineMm.toFixed(1)} mm / ${pCount} pag. — KDP richiede ≥ 79 pag.).`;
+                } else if (spineMm < 6.0 || pCount < 101) {
+                    spineTxtEl.className = "text-[11px] font-bold mt-1.5 pt-1.5 border-t border-black/10 dark:border-white/10 text-amber-800 dark:text-amber-300";
+                    spineTxtEl.textContent = isEnMode
+                        ? `Spine text: Tight fit (${spineMm.toFixed(1)} mm — ±1 mm folding tolerance; KDP recommends ≥ 101 pgs).`
+                        : `Testo sul dorso: Margine stretto (${spineMm.toFixed(1)} mm — tolleranza piega ±1 mm; ideale ≥ 6 mm / 101 pag.).`;
+                } else {
+                    spineTxtEl.className = "text-[11px] font-bold mt-1.5 pt-1.5 border-t border-black/10 dark:border-white/10 text-emerald-800 dark:text-emerald-300";
+                    spineTxtEl.textContent = isEnMode
+                        ? `Spine text: Optimal (${spineMm.toFixed(1)} mm / ${pCount} pgs — safe centering for title & author).`
+                        : `Testo sul dorso: Ottimale (${spineMm.toFixed(1)} mm / ${pCount} pag. — titolo centrabile in sicurezza).`;
+                }
+            }
             complianceCard.className = "p-3.5 sm:p-4 rounded-none border transition-all duration-200 shadow-2xs print-border ";
             statusTag.className = "text-[9px] sm:text-[10px] px-2 py-0.5 rounded-none font-bold uppercase tracking-wider border ";
 
