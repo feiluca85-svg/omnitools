@@ -1738,14 +1738,16 @@
         </div>
 
         <!-- Hero Section -->
-        <section id="calculatorArea" class="text-center space-y-2 no-print ">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-orange-100 text-orange-800 text-xs font-bold shadow-2xs">
-                <span></span> <span>Baker's % (Farina = 100%)</span> • <span>️</span> <span>Sfrido &amp; Calo Cottura</span> • <span></span> <span>Scheda Banco A4</span>
+        <section id="calculatorArea" class="text-left space-y-1 no-print pt-1 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div>
+                <span class="text-xs font-semibold text-orange-600 dark:text-orange-400 tracking-wider uppercase select-none">
+                    OMNIFOOD · BAKER'S % · SFRIDO &amp; CALO COTTURA
+                </span>
             </div>
-            <h1 id="heroTitle" class="font-jakarta text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
+            <h1 id="heroTitle" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
                 BatchScaler Pro
             </h1>
-            <p id="heroSubtitle" class="text-slate-600 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+            <p id="heroSubtitle" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm max-w-3xl leading-relaxed">
                 Scalatore professionale per panificazione, pizzeria e pasticceria: scala la ricetta partendo da <strong>massa totale</strong>, <strong>numero pezzi</strong> o <strong>ingrediente limitante</strong> con ripartizione grafica CAD.
             </p>
         </section>
@@ -1834,9 +1836,9 @@
                     <!-- Baker's % Recipe Formula Parameters -->
                     <div class="space-y-3">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                            <span class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                                <span></span> <span>Formula Baker's % (Farina Totale = 100%)</span>
-                            </span>
+                            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                                Formula Baker's % (Farina Totale = 100%)
+                            </h2>
                             <span class="text-[10px] font-mono font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-none">Standard Arte Bianca</span>
                         </div>
 
@@ -1909,9 +1911,9 @@
                 <!-- Right Column: Visual Blueprint CAD & Distinta Banco (lg:col-span-6) -->
                 <div class="lg:col-span-6 space-y-4">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                            <span></span> <span>Blueprint Tecnico Stratificato Impasto</span>
-                        </span>
+                        <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                            Blueprint Tecnico Stratificato Impasto
+                        </h2>
                         <span id="lblSumBakerPct" class="text-[10px] font-mono font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-none">Tot: 172.7%</span>
                     </div>
 
@@ -1939,9 +1941,9 @@
                             <line x1="20" y1="160" x2="480" y2="160" stroke="#334155" stroke-dasharray="2 2" stroke-width="1" />
 
                             <!-- Segmented Bar 1: Flour vs Water vs Other -->
-                            <rect id="svgBarFlour" x="30" y="45" width="240" height="40" rx="4" fill="url(#gradFlour)" />
-                            <rect id="svgBarWater" x="272" y="45" width="156" height="40" rx="4" fill="url(#gradWater)" />
-                            <rect id="svgBarOther" x="430" y="45" width="40" height="40" rx="4" fill="url(#gradOther)" />
+                            <rect id="svgBarFlour" x="30" y="45" width="240" height="40" rx="0" fill="url(#gradFlour)" />
+                            <rect id="svgBarWater" x="272" y="45" width="156" height="40" rx="0" fill="url(#gradWater)" />
+                            <rect id="svgBarOther" x="430" y="45" width="40" height="40" rx="0" fill="url(#gradOther)" />
 
                             <!-- Bar Text Labels -->
                             <text id="svgTxtFlour" x="150" y="70" fill="#ffffff" font-size="11" font-weight="bold" font-family="'JetBrains Mono', monospace" text-anchor="middle">FARINA 100%</text>
@@ -1955,8 +1957,8 @@
                             <text id="svgTxtTotalDough" x="250" y="118" fill="#38bdf8" font-size="11" font-weight="bold" font-family="'JetBrains Mono', monospace" text-anchor="middle">Massa Totale Impastatrice: 5.10 kg (con 2% sfrido)</text>
 
                             <!-- Baking Loss Indicator -->
-                            <rect x="30" y="135" width="374" height="20" rx="3" fill="#ea580c" opacity="0.8" />
-                            <rect x="406" y="135" width="64" height="20" rx="3" fill="#64748b" opacity="0.5" stroke="#94a3b8" stroke-dasharray="2 2" />
+                            <rect x="30" y="135" width="374" height="20" rx="0" fill="#ea580c" opacity="0.8" />
+                            <rect x="406" y="135" width="64" height="20" rx="0" fill="#64748b" opacity="0.5" stroke="#94a3b8" stroke-dasharray="2 2" />
                             <text id="svgTxtBakedYield" x="217" y="149" fill="#ffffff" font-size="10" font-weight="bold" font-family="'JetBrains Mono', monospace" text-anchor="middle">Resa Cotta Stimata (-15% calo): 4.25 kg</text>
                             <text x="438" y="149" fill="#cbd5e1" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">Calo</text>
                         </svg>

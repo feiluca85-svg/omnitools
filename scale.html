@@ -1994,7 +1994,8 @@
                     </div>
 
                     <div class="bg-slate-50/80 dark:bg-slate-800/40 rounded-none p-3 sm:p-6 border border-slate-100 dark:border-slate-800 flex items-center justify-center overflow-hidden">
-                        <svg id="stairsSvg" class="w-full h-40 sm:h-56 transition-all duration-200" viewBox="0 0 540 240">
+                        <svg id="stairsSvg" role="img" aria-label="Schema tecnico scala: 15 alzate da 18.0 cm, pedata 28.0 cm, inclinazione 34.6 gradi" class="w-full h-40 sm:h-56 transition-all duration-200" viewBox="0 0 540 240">
+                            <title id="stairsSvgTitle">Schema tecnico scala: 15 alzate, pedata 28.0 cm, inclinazione 34.6°</title>
                             <defs>
                                 <linearGradient id="stairsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                     <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25" />
@@ -4519,6 +4520,13 @@ document.addEventListener('DOMContentLoaded', () => {
             slopeAngleText.setAttribute('x', startX + 20);
             slopeAngleText.setAttribute('y', curY - 12);
             slopeAngleText.textContent = `${numRisers} ${t.risers_word || 'alzate'} × ${rFmt} ${u} • ${tFmt} ${u} ${t.tread_word || 'pedata'} • ${angleDeg.toFixed(1)}°`;
+            const stairsSvgEl = document.getElementById('stairsSvg');
+            const stairsLabel = (currentLang === 'en')
+                ? `Stair blueprint: ${numRisers} risers of ${rFmt} ${u}, ${tFmt} ${u} tread, slope ${angleDeg.toFixed(1)} degrees`
+                : `Schema tecnico scala: ${numRisers} alzate da ${rFmt} ${u}, pedata ${tFmt} ${u}, inclinazione ${angleDeg.toFixed(1)}°`;
+            if (stairsSvgEl) stairsSvgEl.setAttribute('aria-label', stairsLabel);
+            const stairsTitleEl = document.getElementById('stairsSvgTitle');
+            if (stairsTitleEl) stairsTitleEl.textContent = stairsLabel;
         }
 
         
