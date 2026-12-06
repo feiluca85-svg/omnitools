@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Pipe Slope & Drainage Fall Calculator (EN 12056 / IPC)</title>
-    <meta name="description" content="Free drainage pipe slope (%), cm/m fall, and Manning velocity calculator for Ø 40-200 mm sewer lines under EN 12056 and IPC standards.">
+    <meta name="description" content="Free drainage pipe slope (%), in/ft fall, and Manning velocity calculator for NPS 1.5"-8" (40-200 mm) sewer lines under IPC & EN 12056 standards.">
 
     <!-- Canonical & SEO Meta Tags -->
     <link rel="canonical" href="https://www.omnitoolslab.com/en/pipe-slope-calculator" />
@@ -19,7 +19,7 @@
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Pipe Slope & Drainage Fall Calculator (EN 12056 / IPC)">
-    <meta property="og:description" content="Free drainage pipe slope (%), cm/m fall, and Manning velocity calculator for Ø 40-200 mm sewer lines under EN 12056 and IPC standards.">
+    <meta property="og:description" content="Free drainage pipe slope (%), in/ft fall, and Manning velocity calculator for NPS 1.5"-8" (40-200 mm) sewer lines under IPC & EN 12056 standards.">
     <meta property="og:url" content="https://www.omnitoolslab.com/en/pipe-slope-calculator">
     <meta property="og:site_name" content="OmniTools Lab">
     <meta property="og:image" content="https://www.omnitoolslab.com/og-tubi.png">
@@ -1910,7 +1910,7 @@
             </div>
 
             <!-- Right: Badge Categoria Tool -->
-            <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 border bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800 shrink-0 select-none" style="border-radius: 0px;">UNI EN 12056</span>
+            <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 border bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800 shrink-0 select-none" style="border-radius: 0px;">IPC • EN 12056</span>
         </div>
     </div>
 
@@ -1926,7 +1926,7 @@
                         <div class="w-7 h-7 bg-amber-600 flex items-center justify-center text-white shrink-0 p-1 shadow-2xs" style="border-radius: 0px;">
                             <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6a4 4 0 004-4V4"/></svg>
                         </div>
-                        <span class="text-[16px] font-bold text-[#0F172A] dark:text-slate-100 truncate tracking-tight">TubiFacili</span>
+                        <span class="text-[16px] font-bold text-[#0F172A] dark:text-slate-100 truncate tracking-tight">PipeSlope</span>
                         <svg id="headerToolMenuChevron" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </button>
 
@@ -2267,6 +2267,10 @@
                             PIPE RUN LENGTH, DROP & DIAMETER
                         </h2>
                     </div>
+                    <div class="inline-flex p-0.5 bg-slate-100 dark:bg-slate-800 rounded-none border border-slate-200/80 dark:border-slate-700 gap-1 text-[11px] font-bold">
+                        <button type="button" id="btnUnitUs" onclick="setPipeUnit('us')" class="px-2.5 py-1 rounded-none bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-2xs font-extrabold transition cursor-pointer">ft / in (US)</button>
+                        <button type="button" id="btnUnitMetric" onclick="setPipeUnit('metric')" class="px-2.5 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition font-bold cursor-pointer">m / cm</button>
+                    </div>
                 </div>
 
                 <!-- Inputs Grid -->
@@ -2280,12 +2284,12 @@
                                 Pipe Run Length (L)
                             </label>
                             <div class="flex items-center gap-1">
-                                <input type="number" inputmode="decimal" id="numLength" min="0.5" max="100" step="0.1" value="4.0" class="w-24 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 num-tabular">
-                                <span id="lengthUnitBadge" class="text-xs font-bold text-slate-500 dark:text-slate-400 num-tabular">m</span>
+                                <input type="number" inputmode="decimal" id="numLength" min="1" max="300" step="0.5" value="15" class="w-24 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 num-tabular">
+                                <span id="lengthUnitBadge" class="text-xs font-bold text-slate-500 dark:text-slate-400 num-tabular">ft</span>
                             </div>
                         </div>
                         <div class="pt-1.5 px-0.5">
-                            <input type="range" id="rngLength" min="0.5" max="30" step="0.1" value="4.0" class="w-full omni-range-amber cursor-pointer">
+                            <input type="range" id="rngLength" min="1" max="100" step="0.5" value="15" class="w-full omni-range-amber cursor-pointer">
                         </div>
                     </div>
 
@@ -2297,12 +2301,12 @@
                                 Target Slope (%)
                             </label>
                             <div class="flex items-center gap-1">
-                                <input type="number" inputmode="decimal" id="numSlope" min="0.2" max="10" step="0.1" value="1.5" class="w-24 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 num-tabular">
+                                <input type="number" inputmode="decimal" id="numSlope" min="0.2" max="10" step="0.05" value="2.08" class="w-24 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 num-tabular">
                                 <span class="text-xs font-bold text-slate-500 dark:text-slate-400 num-tabular">%</span>
                             </div>
                         </div>
                         <div class="pt-1.5 px-0.5">
-                            <input type="range" id="rngSlope" min="0.5" max="6.0" step="0.1" value="1.5" class="w-full omni-range-amber cursor-pointer">
+                            <input type="range" id="rngSlope" min="0.5" max="6.0" step="0.05" value="2.08" class="w-full omni-range-amber cursor-pointer">
                         </div>
                     </div>
 
@@ -2314,12 +2318,12 @@
                                 Total Elevation Drop (ΔH)
                             </label>
                             <div class="flex items-center gap-1">
-                                <input type="number" inputmode="decimal" id="numDrop" min="0.5" max="200" step="0.5" value="6.0" class="w-24 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 num-tabular">
-                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 num-tabular">cm</span>
+                                <input type="number" inputmode="decimal" id="numDrop" min="0.25" max="100" step="0.25" value="3.75" class="w-24 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-amber-500 num-tabular">
+                                <span id="dropUnitBadge" class="text-xs font-bold text-slate-500 dark:text-slate-400 num-tabular">in</span>
                             </div>
                         </div>
                         <div class="pt-1.5 px-0.5">
-                            <input type="range" id="rngDrop" min="1" max="50" step="0.5" value="6.0" class="w-full omni-range-amber cursor-pointer">
+                            <input type="range" id="rngDrop" min="0.25" max="36" step="0.25" value="3.75" class="w-full omni-range-amber cursor-pointer">
                         </div>
                     </div>
 
@@ -4316,9 +4320,49 @@ document.addEventListener('DOMContentLoaded', () => {
             updateSliderTrack(document.getElementById('rngDrop'));
         }
 
-        function applyPreset(length, slope, diameter) {
-            numLength.value = length;
-            rngLength.value = length;
+        let pipeUnit = 'us'; // 'us' (ft/in) default for EN/US, or 'metric' (m/cm)
+        const NPS_LABELS = { '40': '1.5" NPS (40 mm)', '50': '2" NPS (50 mm)', '90': '3.5" NPS (90 mm)', '110': '4" NPS (110 mm)', '125': '5" NPS (125 mm)', '160': '6" NPS (160 mm)', '200': '8" NPS (200 mm)' };
+
+        function setPipeUnit(u) {
+            if (u === pipeUnit) return;
+            pipeUnit = u;
+            const bUs = document.getElementById('btnUnitUs');
+            const bMet = document.getElementById('btnUnitMetric');
+            const activeCls = "px-2.5 py-1 rounded-none bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-2xs font-extrabold transition cursor-pointer";
+            const inactiveCls = "px-2.5 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition font-bold cursor-pointer";
+            if (bUs) bUs.className = (u === 'us') ? activeCls : inactiveCls;
+            if (bMet) bMet.className = (u === 'metric') ? activeCls : inactiveCls;
+
+            const lBadge = document.getElementById('lengthUnitBadge');
+            const dBadge = document.getElementById('dropUnitBadge');
+            if (u === 'us') {
+                const lFt = (parseFloat(numLength.value) || 4.0) * 3.28084;
+                numLength.min = 1; numLength.max = 300; numLength.step = 0.5;
+                numLength.value = lFt.toFixed(1);
+                rngLength.min = 1; rngLength.max = 100; rngLength.step = 0.5;
+                rngLength.value = Math.min(100, lFt);
+                numDrop.min = 0.25; numDrop.max = 100; numDrop.step = 0.25;
+                rngDrop.min = 0.25; rngDrop.max = 36; rngDrop.step = 0.25;
+                if (lBadge) lBadge.textContent = 'ft';
+                if (dBadge) dBadge.textContent = 'in';
+            } else {
+                const lM = (parseFloat(numLength.value) || 15.0) / 3.28084;
+                numLength.min = 0.5; numLength.max = 100; numLength.step = 0.1;
+                numLength.value = lM.toFixed(1);
+                rngLength.min = 0.5; rngLength.max = 30; rngLength.step = 0.1;
+                rngLength.value = Math.min(30, lM);
+                numDrop.min = 0.5; numDrop.max = 200; numDrop.step = 0.5;
+                rngDrop.min = 1; rngDrop.max = 50; rngDrop.step = 0.5;
+                if (lBadge) lBadge.textContent = 'm';
+                if (dBadge) dBadge.textContent = 'cm';
+            }
+            calculate();
+        }
+
+        function applyPreset(lengthMeters, slope, diameter) {
+            const val = (pipeUnit === 'us') ? (lengthMeters * 3.28084).toFixed(1) : lengthMeters;
+            numLength.value = val;
+            rngLength.value = Math.min(parseFloat(rngLength.max) || 100, parseFloat(val));
             numSlope.value = slope;
             rngSlope.value = slope;
             selDiameter.value = diameter;
@@ -4330,25 +4374,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function calculate() {
-            const L = parseFloat(numLength.value) || 1.0; // meters
-            let slopePercent = 1.5;
-            let dropCm = 6.0;
+            const rawLen = parseFloat(numLength.value) || (pipeUnit === 'us' ? 15.0 : 4.0);
+            const L = (pipeUnit === 'us') ? (rawLen * 0.3048) : rawLen; // meters
+            let slopePercent = 2.08;
+            let dropCm = 9.5;
 
             if (currentMode === 'bySlope') {
-                slopePercent = parseFloat(numSlope.value) || 1.5;
+                slopePercent = parseFloat(numSlope.value) || 2.08;
                 dropCm = L * slopePercent;
-                numDrop.value = dropCm.toFixed(1);
-                rngDrop.value = Math.min(50, dropCm);
+                if (pipeUnit === 'us') {
+                    const dropIn = dropCm / 2.54;
+                    numDrop.value = dropIn.toFixed(2);
+                    rngDrop.value = Math.min(36, dropIn);
+                } else {
+                    numDrop.value = dropCm.toFixed(1);
+                    rngDrop.value = Math.min(50, dropCm);
+                }
             } else {
-                dropCm = parseFloat(numDrop.value) || 1.0;
+                const rawDrop = parseFloat(numDrop.value) || 1.0;
+                dropCm = (pipeUnit === 'us') ? (rawDrop * 2.54) : rawDrop;
                 slopePercent = dropCm / L;
                 numSlope.value = slopePercent.toFixed(2);
                 rngSlope.value = Math.min(6, slopePercent);
             }
 
+            const dropIn = dropCm / 2.54;
             const dropMm = dropCm * 10;
             const dropPerMeterCm = slopePercent;
             const dropPerMeterMm = slopePercent * 10;
+            const inPerFt = (slopePercent / 100) * 12;
             const angleRad = Math.atan(slopePercent / 100);
             const angleDeg = angleRad * (180 / Math.PI);
             const ratio = slopePercent > 0 ? Math.round(100 / slopePercent) : 0;
@@ -4356,24 +4410,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Update UI metrics
             if (document.getElementById('resSlope')) document.getElementById('resSlope').textContent = slopePercent.toFixed(2) + ' %';
-            if (document.getElementById('resRatio')) document.getElementById('resRatio').textContent = '1 : ' + ratio + (currentLang === 'en' ? ' (1 cm every ' : ' (1 cm ogni ') + ratio + ' cm)';
-            if (document.getElementById('resDrop')) document.getElementById('resDrop').textContent = dropCm.toFixed(1) + ' cm';
-            const rld = document.getElementById('resLaserDrop'); if (rld) rld.textContent = 'ΔH = ' + dropCm.toFixed(1) + ' cm';
-            if (document.getElementById('resDropMm')) document.getElementById('resDropMm').textContent = Math.round(dropMm) + ' mm';
-            if (document.getElementById('resDropMeter')) document.getElementById('resDropMeter').textContent = dropPerMeterCm.toFixed(1) + ' cm/m';
-            if (document.getElementById('resDropMeterMm')) document.getElementById('resDropMeterMm').textContent = dropPerMeterMm.toFixed(0) + (currentLang === 'en' ? ' mm per meter' : ' mm al metro');
+            if (document.getElementById('resRatio')) {
+                document.getElementById('resRatio').textContent = (pipeUnit === 'us')
+                    ? `${inPerFt.toFixed(2)} in/ft (1 : ${ratio})`
+                    : `1 : ${ratio} (1 cm / ${ratio} cm)`;
+            }
+            if (document.getElementById('resDrop')) {
+                document.getElementById('resDrop').textContent = (pipeUnit === 'us') ? (dropIn.toFixed(2) + ' in') : (dropCm.toFixed(1) + ' cm');
+            }
+            const rld = document.getElementById('resLaserDrop');
+            if (rld) rld.textContent = (pipeUnit === 'us') ? (`ΔH = ${dropIn.toFixed(2)} in (${dropCm.toFixed(1)} cm)`) : (`ΔH = ${dropCm.toFixed(1)} cm`);
+            if (document.getElementById('resDropMm')) {
+                document.getElementById('resDropMm').textContent = (pipeUnit === 'us') ? (`${dropCm.toFixed(1)} cm / ${Math.round(dropMm)} mm`) : (`${Math.round(dropMm)} mm`);
+            }
+            if (document.getElementById('resDropMeter')) {
+                document.getElementById('resDropMeter').textContent = (pipeUnit === 'us') ? (inPerFt.toFixed(2) + ' in/ft') : (dropPerMeterCm.toFixed(1) + ' cm/m');
+            }
+            if (document.getElementById('resDropMeterMm')) {
+                document.getElementById('resDropMeterMm').textContent = (pipeUnit === 'us') ? (`${dropPerMeterCm.toFixed(1)} cm/m (${dropPerMeterMm.toFixed(0)} mm/m)`) : (`${dropPerMeterMm.toFixed(0)} mm per meter`);
+            }
             if (document.getElementById('resAngle')) document.getElementById('resAngle').textContent = angleDeg.toFixed(2) + ' °';
-            if (document.getElementById('resDiamBadge')) document.getElementById('resDiamBadge').textContent = 'Ø ' + diam + ' mm';
-            
-            // Manning-Gauckler-Strickler hydraulic velocity estimation for half-full pipe (V = (1/n) * Rh^(2/3) * S^(1/2))
-            // Rh = D / 4 for half full
+            if (document.getElementById('resDiamBadge')) {
+                document.getElementById('resDiamBadge').textContent = (pipeUnit === 'us') ? (NPS_LABELS[diam] || ('Ø ' + diam + ' mm')) : ('Ø ' + diam + ' mm');
+            }
+
+            // Manning-Gauckler-Strickler hydraulic velocity estimation for half-full pipe
             const dMeters = (parseFloat(diam) || 110) / 1000.0;
             const rh = dMeters / 4.0;
             const sSlope = Math.max(0.001, slopePercent / 100.0);
-            const nRoughness = 0.010; // PVC / PE smooth plastic pipe
+            const nRoughness = 0.010;
             const velocity = (1.0 / nRoughness) * Math.pow(rh, 2.0 / 3.0) * Math.pow(sSlope, 0.5);
             const resVel = document.getElementById('resVelocity');
-            if (resVel) resVel.textContent = velocity.toFixed(2) + ' m/s';
+            if (resVel) {
+                resVel.textContent = (pipeUnit === 'us')
+                    ? `${(velocity * 3.28084).toFixed(2)} ft/s (${velocity.toFixed(2)} m/s)`
+                    : `${velocity.toFixed(2)} m/s`;
+            }
 
             // Update Compliance Status Banner
             updateStatus(slopePercent);
