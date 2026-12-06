@@ -98,6 +98,22 @@
           "@type": "Answer",
           "text": "A Julian Date lot code combines the last one or two digits of the production year with the three-digit day of the year from 001 to 365 (or 366 in leap years), such as L26319 for the 319th day of 2026."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate a Best Before or Best-By date from a production date?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start from the packaging or production date (MM/DD/YYYY in the US), add the validated shelf-life duration in days or months (based on storage temperature, e.g. ≤ 40 °F refrigerated or 68 °F ambient), and print the resulting date along with your batch/lot code. For US FDA nutrition labeling and barcode formatting, see also our FDA Nutrition Label Converter and UPC-A / EAN-13 Barcode Generator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Best By, Use By, and Sell By dates in the US?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In US food labeling, Best By / Best If Used By indicates peak quality and flavor (not a safety deadline), Use By indicates the last recommended date for peak quality or safety on perishable foods (and is strictly required on infant formula), while Sell By is an inventory control date for retailers."
+        }
       }
     ]
   }
@@ -2811,6 +2827,22 @@ input[type="range"] {
                     <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed border-t border-slate-200/60 dark:border-slate-700 pt-2.5">
                         Batch codes (prefixed by <code>L</code> or <code>Lot / Batch</code>) allow instant product traceability under EU Directive 2011/91/EU and the US FSMA (Food Safety Modernization Act). When expiry dates include both day and month in clear text, some regulations allow them to double as lot identifiers, but maintaining a dedicated production batch number is the recommended industry standard.
                     </div>
+                </details>
+
+                <details class="group bg-slate-50/80 dark:bg-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-none border border-slate-200/80 dark:border-slate-700 p-4 transition duration-150">
+                    <summary class="flex justify-between items-center font-bold text-xs sm:text-sm text-slate-900 dark:text-white cursor-pointer list-none select-none">
+                        <span>How do you calculate a Best Before or Best-By date from a production date?</span>
+                        <svg class="w-4 h-4 text-slate-400 group-open:-rotate-180 transition-transform duration-200 shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed border-t border-slate-200/60 dark:border-slate-700 pt-2.5">Start from the packaging or production date (<code>MM/DD/YYYY</code> in the US), add the validated shelf-life duration in days or months (based on storage temperature, e.g. <code>≤ 40 °F</code> refrigerated or <code>68 °F</code> ambient), and print the resulting date along with your batch/lot code. For US FDA nutrition labeling and barcode formatting, see also our <a href="/en/nutri-export-converter" class="text-orange-700 dark:text-orange-400 underline font-semibold">FDA Nutrition Label Converter</a> and <a href="/en/barcode-generator" class="text-rose-700 dark:text-rose-400 underline font-semibold">UPC-A / EAN-13 Barcode Generator</a>.</div>
+                </details>
+
+                <details class="group bg-slate-50/80 dark:bg-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-none border border-slate-200/80 dark:border-slate-700 p-4 transition duration-150">
+                    <summary class="flex justify-between items-center font-bold text-xs sm:text-sm text-slate-900 dark:text-white cursor-pointer list-none select-none">
+                        <span>What is the difference between Best By, Use By, and Sell By dates in the US?</span>
+                        <svg class="w-4 h-4 text-slate-400 group-open:-rotate-180 transition-transform duration-200 shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed border-t border-slate-200/60 dark:border-slate-700 pt-2.5">In US food labeling, <strong>Best By / Best If Used By</strong> indicates peak quality and flavor (not a safety deadline), <strong>Use By</strong> indicates the last recommended date for peak quality or safety on perishable foods (and is strictly required on infant formula), while <strong>Sell By</strong> is an inventory control date for retailers.</div>
                 </details>
             </div>
         </section>

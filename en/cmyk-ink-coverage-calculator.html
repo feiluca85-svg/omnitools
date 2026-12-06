@@ -5,8 +5,8 @@
     <meta name="google-site-verification" content="MRdbDm9lLhokeD3I0FOpUSOhNaF_2WaveKvu52FxtG4">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>CMYK Total Area Coverage (TAC) & Ink Consumption Calculator | OmniGraph</title>
-    <meta name="description" content="Calculate total ink limit (TAC/TIC max 300%), ink consumption per sheet, and total ink weight (kg) for offset, digital, and commercial printing.">
+    <title>CMYK Ink Coverage &amp; Print Cost Calculator (TAC) | OmniTools</title>
+    <meta name="description" content="Check CMYK ink coverage %, total area coverage (TAC), and print cost per page ($) from PDF or image files in seconds. Free, no signup required.">
 
     <!-- Canonical & SEO Meta Tags -->
     <link rel="canonical" href="https://www.omnitoolslab.com/en/cmyk-ink-coverage-calculator" />
@@ -18,8 +18,8 @@
     <!-- Canonical & SEO Meta Tags -->
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CMYK Ink Coverage & TAC Calculator • OmniGraph">
-    <meta property="og:description" content="Verify total area coverage (TAC/TIC) limits and calculate ink consumption in grams and kilograms for commercial print runs.">
+    <meta property="og:title" content="CMYK Ink Coverage &amp; Print Cost Calculator (TAC) | OmniTools">
+    <meta property="og:description" content="Check CMYK ink coverage %, total area coverage (TAC), and print cost per page ($) from PDF or image files in seconds. Free, no signup required.">
     <meta property="og:url" content="https://www.omnitoolslab.com/en/cmyk-ink-coverage-calculator">
     <meta property="og:site_name" content="OmniTools Lab">
     <meta property="og:image" content="https://www.omnitoolslab.com/og-graph.png">
@@ -127,7 +127,7 @@
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-        .font-mono {
+        .font-mono tabular-nums {
             font-family: 'JetBrains Mono', monospace;
         }
         .font-jakarta {
@@ -233,7 +233,7 @@
             border-color: #334155 !important;
             color: #e2e8f0 !important;
         }
-        .num-tabular, input[type="number"], .font-mono {
+        .num-tabular, input[type="number"], .font-mono tabular-nums {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -280,7 +280,7 @@
         }
 
         /* --- TECHNICAL UI GLOBAL RULES (Task 1) --- */
-        input[type="number"], .font-mono, .result-val, [data-result] {
+        input[type="number"], .font-mono tabular-nums, .result-val, [data-result] {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -347,8 +347,8 @@
             border-color: #334155 !important;
             color: #e2e8f0 !important;
         }
-        html.omni-dark .no-print .font-mono[class*="bg-white"],
-        html.omni-dark .font-mono[class*="bg-white"] {
+        html.omni-dark .no-print .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .font-mono tabular-nums[class*="bg-white"] {
             background-color: #0f172a !important;
             border-color: #475569 !important;
             color: #38bdf8 !important;
@@ -371,23 +371,23 @@
             border-color: #334155 !important;
         }
                         /* Costola-specific glowing formula pills in dark mode */
-        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-amber-"] .font-mono,
-        html.omni-dark .no-print[class*="border-orange-"] .font-mono {
+        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-amber-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-orange-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(245, 158, 11, 0.45) !important;
             color: #fbbf24 !important;
         }
-        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-emerald-"] .font-mono,
-        html.omni-dark .no-print[class*="border-teal-"] .font-mono {
+        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-emerald-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-teal-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(16, 185, 129, 0.45) !important;
             color: #34d399 !important;
         }
-        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-rose-"] .font-mono,
-        html.omni-dark .no-print[class*="border-pink-"] .font-mono {
+        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-rose-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-pink-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(244, 63, 94, 0.45) !important;
             color: #fb7185 !important;
@@ -895,14 +895,14 @@
                 <div id="topNewToolDropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-none shadow-2xl border border-slate-200 z-50 p-2 space-y-2 text-left max-h-[82vh] overflow-y-auto">
                     <div class="px-2 pt-1 pb-0.5 border-b border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-slate-400 uppercase">
                         <span id="topDropChooseCalc">Scegli Calcolatore</span>
-                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono">22 Tool</span>
+                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono tabular-nums">22 Tool</span>
                     </div>
 
                     <!-- Category: OmniBuilding -->
                     <details class="group/cat" data-cat="building">
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-600 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> <span id="topDropBuildingTitle">OmniBuilding (6)</span>
+                            <span class="w-1.5 h-1.5 rounded-none bg-orange-500"></span> <span id="topDropBuildingTitle">OmniBuilding (6)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -912,7 +912,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                     <span class="nav-tool-name font-bold">RampaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ADA / IRC</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ADA / IRC</span>
             </a>
             
             <a href="/en/stair-calculator" data-nav-tool-id="scale" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -920,7 +920,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                     <span class="nav-tool-name font-bold">ScalaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Blondel</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Blondel</span>
             </a>
             
             <a href="/en/pipe-slope-calculator" data-nav-tool-id="tubi" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -928,7 +928,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                     <span class="nav-tool-name font-bold">TubiFacili</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Scarichi</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Scarichi</span>
             </a>
             
             <a href="/en/roof-pitch-calculator" data-nav-tool-id="tetto" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -936,7 +936,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                     <span class="nav-tool-name font-bold">TettoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Pendenza & Falda</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Pendenza & Falda</span>
             </a>
             
             <a href="/en/cut-list-optimizer" data-nav-tool-id="taglio" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -944,7 +944,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                     <span class="nav-tool-name font-bold">TaglioOttimo</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Bin-Packing 1D</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Bin-Packing 1D</span>
             </a>
             
             <a href="/en/tile-grout-calculator" data-nav-tool-id="piastrelle" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -952,7 +952,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Superfici & Posa</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Superfici & Posa</span>
             </a>
     </div>
 </details>
@@ -961,7 +961,7 @@
                     <details class="group/cat" data-cat="graph" open>
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-600 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-rose-700"></span> <span id="topDropGraphTitle">OmniGraph (6)</span>
+                            <span class="w-1.5 h-1.5 rounded-none bg-rose-700"></span> <span id="topDropGraphTitle">OmniGraph (6)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -971,7 +971,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                     <span class="nav-tool-name font-bold">DorsoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Brossura</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Brossura</span>
             </a>
             
             <a href="/en/print-resolution-calculator" data-nav-tool-id="dpi" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -979,7 +979,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                     <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">DPI / PPI</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">DPI / PPI</span>
             </a>
             
             <a href="/en/pantone-ink-mixing-calculator" data-nav-tool-id="tinta" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -987,7 +987,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                     <span class="nav-tool-name font-bold">TintaPerfetta</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Color Match</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Color Match</span>
             </a>
             
             <a href="/en/barcode-generator" data-nav-tool-id="barcode" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -995,7 +995,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                     <span class="nav-tool-name font-bold">OmniBarcode</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ISO/IEC 15420</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ISO/IEC 15420</span>
             </a>
             
             <a href="/en/cmyk-ink-coverage-calculator" data-nav-tool-id="copertura" class="flex items-center justify-between p-2 rounded-none text-xs transition bg-blue-600 text-white font-bold">
@@ -1003,7 +1003,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                     <span class="nav-tool-name font-bold">CoperturaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ISO 12647-2</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ISO 12647-2</span>
             </a>
             
             <a href="/en/paper-cutting-yield-calculator" data-nav-tool-id="resa" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1011,7 +1011,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                     <span class="nav-tool-name font-bold">ResaCarta</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Fogli Macchina</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Fogli Macchina</span>
             </a>
     </div>
 </details>
@@ -1020,7 +1020,7 @@
                     <details class="group/cat" data-cat="finance">
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> <span id="topDropFinanceTitle">OmniFinance (6)</span>
+                            <span class="w-1.5 h-1.5 rounded-none bg-emerald-600"></span> <span id="topDropFinanceTitle">OmniFinance (6)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -1030,7 +1030,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                     <span class="nav-tool-name font-bold">MutuoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Finanziario</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Finanziario</span>
             </a>
             
             <a href="/en/compound-interest-calculator" data-nav-tool-id="pac" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1038,7 +1038,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                     <span class="nav-tool-name font-bold">InteresseComposto</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Piano Accumulo</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Piano Accumulo</span>
             </a>
             
             <a href="/en/margin-markup-calculator" data-nav-tool-id="margine" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1046,7 +1046,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                     <span class="nav-tool-name font-bold">MargineFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Markup / IVA</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Markup / IVA</span>
             </a>
             
             <a href="/en/early-mortgage-payoff-calculator" data-nav-tool-id="estinzione" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1054,7 +1054,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                     <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Bersani</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Bersani</span>
             </a>
             
             <a href="/en/savings-goal-calculator" data-nav-tool-id="risparmio" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1062,7 +1062,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                     <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Sinking Fund</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Sinking Fund</span>
             </a>
             
             <a href="/en/fire-financial-independence-calculator" data-nav-tool-id="fire" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1070,7 +1070,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                     <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Trinity Study</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Trinity Study</span>
             </a>
     </div>
 </details>
@@ -1078,7 +1078,7 @@
                     <details class="group/cat" data-cat="food">
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-700 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span> <span>OmniFood (4)</span>
+                            <span class="w-1.5 h-1.5 rounded-none bg-orange-600"></span> <span>OmniFood (4)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -1088,28 +1088,28 @@
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                 <span class="nav-tool-name font-bold">ShelfLife Export</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">EU • FDA • CFIA</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">EU • FDA • CFIA</span>
                         </a>
 <a href="/en/nutri-export-converter" data-nav-tool-id="nutriexport" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                 <span class="nav-tool-name font-bold">NutriExport Converter</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">FDA 21 CFR</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">FDA 21 CFR</span>
                         </a>
 <a href="/en/batch-scaler-calculator" data-nav-tool-id="impasti" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                 <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Baker's %</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Baker's %</span>
                         </a>
 <a href="/en/hydration-balance-calculator" data-nav-tool-id="idratazione" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                 <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">T-Base &amp; Ice</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">T-Base &amp; Ice</span>
                         </a>
     </div>
 </details>
@@ -1139,7 +1139,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
-                <div class="text-right text-[10px] text-slate-600 font-mono leading-tight">
+                <div class="text-right text-[10px] text-slate-600 font-mono tabular-nums leading-tight">
                 <div id="omniUniversalPrintDate" class="font-bold text-slate-900">Data: --/--/----</div>
                 <div>Specifica: ISO 12647-2</div>
                 <div class="text-rose-800 font-bold">www.omnitoolslab.com/copertura</div>
@@ -1180,8 +1180,8 @@
                             <path d="M2 12h20"/>
                         </svg>
                         <select id="langSelectMobile" data-lang-switcher class="appearance-none bg-transparent text-[12px] sm:text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 focus:outline-none cursor-pointer pl-1" aria-label="Language Selector Mobile">
-                            <option value="it" selected class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">IT</option>
-                            <option value="en" class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">EN</option>
+                            <option value="en" selected class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">EN</option>
+                            <option value="it" class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">IT</option>
                         </select>
                     </div>
 
@@ -1197,7 +1197,7 @@
                 </div>
 
                 <!-- Tasto Installa Squadrato Netto (Identico alla Home) -->
-                <button onclick="triggerInstall()" id="headerInstallBtnMobile" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 h-[34px] sm:h-[36px] text-[11px] sm:text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap" style="border-radius: 0px;" title="Installa OmniTools Lab">
+                <button onclick="triggerInstall()" id="headerInstallBtnMobile" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 h-[34px] sm:h-[36px] text-[11px] sm:text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap" style="border-radius: 0px;" title="Install OmniTools Lab">
                     <svg width="13" height="13" class="w-3.5 h-3.5 text-[#475569] dark:text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>
@@ -1223,14 +1223,14 @@
                 <div id="mobileHeaderToolDropdown" class="hidden absolute left-0 top-full mt-1 w-72 max-w-[85vw] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[75vh] overflow-y-auto" style="border-radius: 0px;">
                     <div class="px-2 pt-1 pb-1 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                         <span>Tutti i Calcolatori</span>
-                        <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">22 Tool</span>
+                        <span class="text-blue-600 dark:text-blue-400 font-mono tabular-nums font-bold">22 Tool</span>
                     </div>
 
                     <!-- 1. OmniFinance (Active Division - First) -->
                     <details class="group/cat" data-cat="finance">
                         <summary class="px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center justify-between w-full hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden" style="border-radius: 0px;">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                <span class="w-1.5 h-1.5 rounded-none bg-emerald-600"></span>
                                 <span>OmniFinance (6)</span>
                             </span>
                             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1241,42 +1241,42 @@
                                     <span class="w-4 h-4 bg-emerald-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                                     <span class="nav-tool-name">MutuoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono font-bold" style="border-radius: 0px;">Attivo</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono tabular-nums font-bold" style="border-radius: 0px;">Attivo</span>
                             </a>
                             <a href="/pac" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                                     <span class="nav-tool-name font-bold">InteresseComposto</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">PAC</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">PAC</span>
                             </a>
                             <a href="/margine" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">MargineFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Markup</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Markup</span>
                             </a>
                             <a href="/estinzione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                                     <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Bersani</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Bersani</span>
                             </a>
                             <a href="/risparmio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Goal</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Goal</span>
                             </a>
                             <a href="/fire" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                                     <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Trinity</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Trinity</span>
                             </a>
                         </div>
                     </details>
@@ -1285,7 +1285,7 @@
                     <details class="group/cat" data-cat="building">
                         <summary class="px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center justify-between w-full hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden" style="border-radius: 0px;">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                <span class="w-1.5 h-1.5 rounded-none bg-orange-500"></span>
                                 <span>OmniBuilding (6)</span>
                             </span>
                             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1296,42 +1296,42 @@
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                                     <span class="nav-tool-name font-bold">RampaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DM 236</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DM 236</span>
                             </a>
                             <a href="/scale" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                                     <span class="nav-tool-name font-bold">ScalaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Blondel</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Blondel</span>
                             </a>
                             <a href="/tubi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                                     <span class="nav-tool-name font-bold">TubiFacili</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Scarichi</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Scarichi</span>
                             </a>
                             <a href="/tetto" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                                     <span class="nav-tool-name font-bold">TettoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pendenza</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pendenza</span>
                             </a>
                             <a href="/taglio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                                     <span class="nav-tool-name font-bold">TaglioOttimo</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">1D Cut</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">1D Cut</span>
                             </a>
                             <a href="/piastrelle" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Posa</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Posa</span>
                             </a>
                         </div>
                     </details>
@@ -1340,7 +1340,7 @@
                     <details class="group/cat" data-cat="graph" open>
                         <summary class="px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center justify-between w-full hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden" style="border-radius: 0px;">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-rose-700"></span>
+                                <span class="w-1.5 h-1.5 rounded-none bg-rose-700"></span>
                                 <span>OmniGraph (6)</span>
                             </span>
                             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1351,42 +1351,42 @@
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                                     <span class="nav-tool-name font-bold">DorsoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">KDP</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">KDP</span>
                             </a>
                             <a href="/dpi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                                     <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DPI</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DPI</span>
                             </a>
                             <a href="/tinta" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                                     <span class="nav-tool-name font-bold">TintaPerfetta</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pantone</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pantone</span>
                             </a>
                             <a href="/barcode" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                                     <span class="nav-tool-name font-bold">OmniBarcode</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">EAN</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">EAN</span>
                             </a>
                             <a href="/copertura" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                                     <span class="nav-tool-name font-bold">CoperturaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">CMYK</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">CMYK</span>
                             </a>
                             <a href="/resa" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ResaCarta</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Resa</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Resa</span>
                             </a>
                         </div>
                     </details>
@@ -1395,7 +1395,7 @@
                     <details class="group/cat" data-cat="food">
                         <summary class="px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-400 flex items-center justify-between w-full hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden" style="border-radius: 0px;">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span>
+                                <span class="w-1.5 h-1.5 rounded-none bg-orange-600"></span>
                                 <span>OmniFood (4)</span>
                             </span>
                             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1406,28 +1406,28 @@
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ShelfLife Export</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">TMC</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">TMC</span>
                             </a>
                             <a href="/nutriexport" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">NutriExport Converter</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">FDA</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">FDA</span>
                             </a>
                             <a href="/impasti" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                     <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Baker's %</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Baker's %</span>
                             </a>
                             <a href="/idratazione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                     <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Idratazione</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Idratazione</span>
                             </a>
                         </div>
                     </details>
@@ -1550,7 +1550,7 @@
                         <p id="dropSub" class="text-xs text-slate-500 mt-1">
                             oppure clicca per selezionare dal tuo computer
                         </p>
-                        <p class="text-[11px] text-slate-400 mt-2 font-mono">
+                        <p class="text-[11px] text-slate-400 mt-2 font-mono tabular-nums">
                             Supporta PNG, JPG, WebP e PDF (Prima Pagina) • Max 50 MB
                         </p>
                     </div>
@@ -1582,7 +1582,7 @@
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
                             <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider">Anteprima del Documento</h3>
-                            <span id="fileBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-none bg-slate-100 text-slate-600 font-mono">Volantino Campione</span>
+                            <span id="fileBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-none bg-slate-100 text-slate-600 font-mono tabular-nums">Volantino Campione</span>
                         </div>
                         
                         <!-- Heatmap Toggle -->
@@ -1635,7 +1635,7 @@
                         <!-- Copies Run -->
                         <div>
                             <label id="lblCopies" class="block text-xs font-bold text-slate-700 mb-1">Tiratura (Numero Copie)</label>
-                            <input type="number" inputmode="decimal" id="copiesCount" value="1000" min="1" step="50" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 font-mono focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="copiesCount" value="1000" min="1" step="50" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 font-mono tabular-nums focus:ring-2 focus:ring-rose-500 focus:outline-none">
                         </div>
 
                         <!-- Custom Dimensions (hidden by default) with Unit Switcher -->
@@ -1651,11 +1651,11 @@
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-600 mb-1">Larghezza Foglio (<span class="copUnitBadge">mm</span>)</label>
-                                    <input type="number" inputmode="decimal" id="customWidth" value="210" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono">
+                                    <input type="number" inputmode="decimal" id="customWidth" value="210" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-600 mb-1">Altezza Foglio (<span class="copUnitBadge">mm</span>)</label>
-                                    <input type="number" inputmode="decimal" id="customHeight" value="297" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono">
+                                    <input type="number" inputmode="decimal" id="customHeight" value="297" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
                                 </div>
                             </div>
                         </div>
@@ -1676,7 +1676,7 @@
                             <label id="lblInkPrice" class="block text-xs font-bold text-slate-700 mb-1">Costo Inchiostro / Toner ($per Kg o Cartuccia)</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-2 text-xs font-bold text-slate-400">$</span>
-                                <input type="number" inputmode="decimal" id="inkPricePerKg" value="45.00" min="1" step="0.5" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none pl-7 pr-3 py-2 text-xs font-bold text-slate-800 font-mono focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                                <input type="number" inputmode="decimal" id="inkPricePerKg" value="45.00" min="1" step="0.5" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none pl-7 pr-3 py-2 text-xs font-bold text-slate-800 font-mono tabular-nums focus:ring-2 focus:ring-rose-500 focus:outline-none">
                             </div>
                         </div>
                     </div>
@@ -1691,7 +1691,7 @@
                 <div class="bg-white rounded-none p-5 border border-slate-200 shadow-xs print-card">
                     <h3 id="analysisTitle" class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4 flex items-center justify-between">
                         <span>Risultati Copertura Cromatica</span>
-                        <span class="text-[11px] font-bold text-slate-400 font-mono">ISO 12647</span>
+                        <span class="text-[11px] font-bold text-slate-400 font-mono tabular-nums">ISO 12647</span>
                     </h3>
 
                     <!-- 4 Process Ink Progress Bars -->
@@ -1703,7 +1703,7 @@
                                     <span class="w-3 h-3 rounded-none bg-cyan-400 inline-block border border-cyan-500"></span>
                                     <span id="lblC">Ciano (C)</span>
                                 </span>
-                                <span id="valC" class="font-mono text-sm text-slate-900 font-extrabold">0.0%</span>
+                                <span id="valC" class="font-mono tabular-nums text-sm text-slate-900 font-extrabold">0.0%</span>
                             </div>
                             <div class="w-full h-3 bg-slate-100 rounded-none overflow-hidden p-0.5 border border-slate-200">
                                 <div id="barC" class="h-full bg-cyan-400 rounded-none transition-all duration-300" style="width: 0%"></div>
@@ -1717,7 +1717,7 @@
                                     <span class="w-3 h-3 rounded-none bg-pink-500 inline-block border border-pink-600"></span>
                                     <span id="lblM">Magenta (M)</span>
                                 </span>
-                                <span id="valM" class="font-mono text-sm text-slate-900 font-extrabold">0.0%</span>
+                                <span id="valM" class="font-mono tabular-nums text-sm text-slate-900 font-extrabold">0.0%</span>
                             </div>
                             <div class="w-full h-3 bg-slate-100 rounded-none overflow-hidden p-0.5 border border-slate-200">
                                 <div id="barM" class="h-full bg-pink-500 rounded-none transition-all duration-300" style="width: 0%"></div>
@@ -1731,7 +1731,7 @@
                                     <span class="w-3 h-3 rounded-none bg-yellow-400 inline-block border border-yellow-500"></span>
                                     <span id="lblY">Giallo (Y)</span>
                                 </span>
-                                <span id="valY" class="font-mono text-sm text-slate-900 font-extrabold">0.0%</span>
+                                <span id="valY" class="font-mono tabular-nums text-sm text-slate-900 font-extrabold">0.0%</span>
                             </div>
                             <div class="w-full h-3 bg-slate-100 rounded-none overflow-hidden p-0.5 border border-slate-200">
                                 <div id="barY" class="h-full bg-yellow-400 rounded-none transition-all duration-300" style="width: 0%"></div>
@@ -1745,7 +1745,7 @@
                                     <span class="w-3 h-3 rounded-none bg-slate-900 inline-block border border-black"></span>
                                     <span id="lblK">Nero (K)</span>
                                 </span>
-                                <span id="valK" class="font-mono text-sm text-slate-900 font-extrabold">0.0%</span>
+                                <span id="valK" class="font-mono tabular-nums text-sm text-slate-900 font-extrabold">0.0%</span>
                             </div>
                             <div class="w-full h-3 bg-slate-100 rounded-none overflow-hidden p-0.5 border border-slate-200">
                                 <div id="barK" class="h-full bg-slate-900 rounded-none transition-all duration-300" style="width: 0%"></div>
@@ -1757,11 +1757,11 @@
                     <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100 mb-4">
                         <div class="p-3 bg-slate-50 rounded-none border border-slate-200 text-center">
                             <span id="lblTacAvg" class="block text-[11px] font-bold text-slate-500 uppercase">TAC Medio</span>
-                            <span id="valTacAvg" class="text-xl font-extrabold text-slate-900 font-mono">0.0%</span>
+                            <span id="valTacAvg" class="text-xl font-extrabold text-slate-900 font-mono tabular-nums">0.0%</span>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-none border border-slate-200 text-center">
                             <span id="lblTacPeak" class="block text-[11px] font-bold text-slate-500 uppercase">Picco Massimo TAC</span>
-                            <span id="valTacPeak" class="text-xl font-extrabold text-slate-900 font-mono">0.0%</span>
+                            <span id="valTacPeak" class="text-xl font-extrabold text-slate-900 font-mono tabular-nums">0.0%</span>
                         </div>
                     </div>
 
@@ -1780,7 +1780,7 @@
                 <div class="bg-white rounded-none p-5 border border-slate-200 shadow-xs print-card">
                     <h3 id="resSummaryTitle" class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4 flex items-center justify-between">
                         <span>Riepilogo Preventivo Commessa</span>
-                        <span id="summaryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono">1.000 copie</span>
+                        <span id="summaryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono tabular-nums">1.000 copie</span>
                     </h3>
 
                     <!-- Big Highlights -->
@@ -1789,7 +1789,7 @@
                             <span id="lblCostPerCopy" class="block text-[11px] font-bold text-rose-900/70 uppercase">Costo Inchiostro per Copia</span>
                             <div class="flex items-baseline gap-1 mt-0.5">
                                 <span class="text-xs font-bold text-rose-800">$</span>
-                                <span id="valCostPerCopy" class="text-xl font-black text-rose-950 font-mono">0.000</span>
+                                <span id="valCostPerCopy" class="text-xl font-black text-rose-950 font-mono tabular-nums">0.000</span>
                             </div>
                         </div>
 
@@ -1797,31 +1797,31 @@
                             <span id="lblTotalCost" class="block text-[11px] font-bold text-slate-300 uppercase">Costo Totale Inchiostri Tiratura</span>
                             <div class="flex items-baseline gap-1 mt-0.5">
                                 <span class="text-xs font-bold text-rose-400">$</span>
-                                <span id="valTotalCost" class="text-xl font-black text-white font-mono">0.00</span>
+                                <span id="valTotalCost" class="text-xl font-black text-white font-mono tabular-nums">0.00</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Grams per Separation Table -->
-                    <div class="bg-slate-50 rounded-none border border-slate-200 p-3 space-y-2 mb-4 text-xs font-mono">
+                    <div class="bg-slate-50 rounded-none border border-slate-200 p-3 space-y-2 mb-4 text-xs font-mono tabular-nums">
                         <div class="flex justify-between items-center text-slate-600 font-bold border-b border-slate-200 pb-1">
                             <span>Separazione Colore</span>
                             <span>Grammi Tiratura</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-800">
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span> Ciano</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-none bg-cyan-400"></span> Ciano</span>
                             <span id="gramC" class="font-bold">0.0 g</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-800">
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-pink-500"></span> Magenta</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-none bg-pink-500"></span> Magenta</span>
                             <span id="gramM" class="font-bold">0.0 g</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-800">
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Giallo</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-none bg-yellow-400"></span> Giallo</span>
                             <span id="gramY" class="font-bold">0.0 g</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-800">
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-900"></span> Nero (K)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-none bg-slate-900"></span> Nero (K)</span>
                             <span id="gramK" class="font-bold">0.0 g</span>
                         </div>
                         <div class="flex justify-between items-center text-slate-900 font-extrabold border-t border-slate-200 pt-1.5">
@@ -1945,7 +1945,7 @@
                                 SLOT SPONSOR TECNICO • OMNIGRAPH
                             </span>
                             <span id="sponsorBannerAvail" class="text-[10px] font-bold text-slate-500 flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Postazione Esclusiva Disponibile
+                                <span class="w-1.5 h-1.5 rounded-none bg-emerald-500 animate-pulse"></span> Exclusive Placement Available
                             </span>
                         </div>
                         <h4 id="sponsorBannerTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
@@ -2149,7 +2149,7 @@
                             <span class="font-bold text-white text-[11px] block truncate">DorsoFacile</span>
                             <span class="text-[9px] text-rose-200 block truncate">Spessore & KDP</span>
                         </div></div>
-                        <span class="text-[9px] px-1.5 py-0.5 bg-black/40 text-rose-300 font-mono font-bold rounded-none shrink-0">KDP</span>
+                        <span class="text-[9px] px-1.5 py-0.5 bg-black/40 text-rose-300 font-mono tabular-nums font-bold rounded-none shrink-0">KDP</span>
                     </a>
                     <a href="/dpi" class="p-2 sm:p-2.5 rounded-none bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-500 flex items-center justify-between transition group">
                         <div class="flex items-center gap-2 min-w-0 pr-1"><span class="w-4 h-4 bg-rose-600 text-white flex items-center justify-center p-0.5 shrink-0 rounded-none" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="0"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><div class="min-w-0">
@@ -2607,7 +2607,7 @@
             // Update Division-Contextualized Native Sponsor Banner (2 Languages: IT & EN)
             const SPONSOR_I18N = {
                 it: {
-                    avail: "Postazione Esclusiva Disponibile",
+                    avail: "Exclusive Placement Available",
                     cta: "Candida la tua Azienda",
                     building: {
                         badge: "SLOT SPONSOR TECNICO • OMNIBUILDING",
@@ -2656,7 +2656,7 @@
                 const dEl = document.getElementById("sponsorBannerDesc");
                 const cEl = document.getElementById("sponsorBannerCta");
                 if (bEl) bEl.textContent = spDiv.badge;
-                if (aEl) aEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${spLang.avail}`;
+                if (aEl) aEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-none bg-emerald-500 animate-pulse"></span> ${spLang.avail}`;
                 if (tEl) tEl.textContent = spDiv.title;
                 if (dEl) dEl.textContent = spDiv.desc;
                 if (cEl) cEl.textContent = spLang.cta;
