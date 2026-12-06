@@ -1886,9 +1886,9 @@
                     <div class="flex items-center gap-2">
                         <span class="text-[11px] font-bold text-slate-400 hidden sm:inline" id="unitLabelText">Unit</span>
                         <div class="inline-flex p-0.5 bg-slate-100 dark:bg-slate-800 rounded-none border border-slate-200/80 dark:border-slate-700 gap-1 text-[11px] font-bold">
-                            <button type="button" id="unitCm" onclick="setUnit('cm')" class="w-10 sm:w-11 py-1 rounded-none bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-2xs font-extrabold transition active:scale-95 text-center cursor-pointer">cm</button>
+                            <button type="button" id="unitCm" onclick="setUnit('cm')" class="w-10 sm:w-11 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition active:scale-95 text-center font-bold cursor-pointer">cm</button>
                             <button type="button" id="unitM" onclick="setUnit('m')" class="w-10 sm:w-11 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition active:scale-95 text-center font-bold cursor-pointer">m</button>
-                            <button type="button" id="unitIn" onclick="setUnit('in')" class="w-10 sm:w-11 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition active:scale-95 text-center font-bold cursor-pointer" title="Inches (pollici)">in</button>
+                            <button type="button" id="unitIn" onclick="setUnit('in')" class="w-10 sm:w-11 py-1 rounded-none bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-2xs font-extrabold transition active:scale-95 text-center cursor-pointer" title="Inches (pollici)">in</button>
                             <button type="button" id="unitFt" onclick="setUnit('ft')" class="w-10 sm:w-11 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition active:scale-95 text-center font-bold cursor-pointer" title="Feet (piedi)">ft</button>
                         </div>
                     </div>
@@ -1901,12 +1901,12 @@
                             <label for="heightInput" id="heightLabel" class="text-xs font-bold text-slate-800 dark:text-slate-200">
                                 Rise Height to Overcome (h)
                             </label>
-                            <span id="heightUnitBadge" class="text-[11px] font-bold px-2 py-0.5 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 rounded-none font-mono num-tabular">30 cm</span>
+                            <span id="heightUnitBadge" class="text-[11px] font-bold px-2 py-0.5 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 rounded-none font-mono num-tabular">12 in</span>
                         </div>
-                        <input type="number" inputmode="decimal" id="heightInput" value="30" min="1" max="5000" step="any"
+                        <input type="number" inputmode="decimal" id="heightInput" value="12" min="1" max="5000" step="any"
                             class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-none font-extrabold text-base sm:text-lg text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition font-mono num-tabular">
                         <div class="pt-2 px-0.5">
-                            <input type="range" id="heightRange" min="5" max="200" value="30" class="w-full cursor-pointer">
+                            <input type="range" id="heightRange" min="2" max="80" value="12" class="w-full cursor-pointer">
                         </div>
                     </div>
 
@@ -1916,12 +1916,12 @@
                             <label for="lengthInput" id="lengthLabelInput" class="text-xs font-bold text-slate-800 dark:text-slate-200">
                                 Available Horizontal Run (L)
                             </label>
-                            <span id="lengthUnitBadge" class="text-[11px] font-bold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-none font-mono num-tabular">500 cm</span>
+                            <span id="lengthUnitBadge" class="text-[11px] font-bold px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-none font-mono num-tabular">192 in</span>
                         </div>
-                        <input type="number" inputmode="decimal" id="lengthInput" value="500" min="1" max="10000" step="any"
+                        <input type="number" inputmode="decimal" id="lengthInput" value="192" min="1" max="10000" step="any"
                             class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-none font-extrabold text-base sm:text-lg text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition font-mono num-tabular">
                         <div class="pt-2 px-0.5">
-                            <input type="range" id="lengthRange" min="50" max="1500" value="500" class="w-full cursor-pointer">
+                            <input type="range" id="lengthRange" min="20" max="600" value="192" class="w-full cursor-pointer">
                         </div>
                     </div>
 
@@ -1935,8 +1935,8 @@
                         <input type="number" inputmode="decimal" id="targetSlopeInput" value="8" min="0.5" max="35" step="0.5"
                             class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-none font-extrabold text-base sm:text-lg text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition font-mono num-tabular">
                         <div class="grid grid-cols-3 gap-1.5 pt-2">
-                            <button type="button" id="targetBtn5" onclick="setTargetSlope(5)" class="py-1 px-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-none text-[11px] font-bold active:scale-95 transition cursor-pointer text-center">5% Ideal ADA</button>
-                            <button type="button" id="targetBtn8" onclick="setTargetSlope(8)" class="py-1 px-1.5 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 rounded-none text-[11px] font-bold active:scale-95 transition cursor-pointer text-center">8% ADA Limit</button>
+                            <button type="button" id="targetBtn5" onclick="setTargetSlope(5)" class="py-1 px-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-none text-[11px] font-bold active:scale-95 transition cursor-pointer text-center">5% (1:20)</button>
+                            <button type="button" id="targetBtn8" onclick="setTargetSlope(8.33)" class="py-1 px-1.5 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 rounded-none text-[11px] font-bold active:scale-95 transition cursor-pointer text-center">8.33% (1:12)</button>
                             <button type="button" id="targetBtn20" onclick="setTargetSlope(20)" class="py-1 px-1.5 bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 rounded-none text-[11px] font-bold active:scale-95 transition cursor-pointer text-center">20% Driveway</button>
                         </div>
                     </div>
@@ -1948,20 +1948,20 @@
                         Common Architectural Presets:
                     </span>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <button type="button" onclick="applyPreset(15, 250)" class="p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-400 text-left transition cursor-pointer group">
-                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300" id="preset1Title">1 Step (15 cm)</div>
+                        <button type="button" onclick="applyPreset(15.24, 243.84)" class="p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-400 text-left transition cursor-pointer group">
+                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300" id="preset1Title">1 Step (6 in)</div>
                             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5" id="preset1Sub">Accessible 6.0%</div>
                         </button>
-                        <button type="button" onclick="applyPreset(45, 600)" class="p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-400 text-left transition cursor-pointer group">
-                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300" id="preset2Title">3 Steps (45 cm)</div>
+                        <button type="button" onclick="applyPreset(45.72, 609.6)" class="p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-400 text-left transition cursor-pointer group">
+                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300" id="preset2Title">3 Steps (18 in)</div>
                             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5" id="preset2Sub">Main Entryway</div>
                         </button>
-                        <button type="button" onclick="applyPreset(120, 1500)" class="p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-400 text-left transition cursor-pointer group">
-                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300" id="preset3Title">Half Story (120 cm)</div>
+                        <button type="button" onclick="applyPreset(76.2, 914.4)" class="p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-400 text-left transition cursor-pointer group">
+                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300" id="preset3Title">30" ADA Max (30 ft)</div>
                             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5" id="preset3Sub">With Rest Landing</div>
                         </button>
-                        <button type="button" onclick="applyPreset(250, 1500)" class="p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-400 text-left transition cursor-pointer group">
-                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300" id="preset4Title">Garage Ramp (250 cm)</div>
+                        <button type="button" onclick="applyPreset(243.84, 1524)" class="p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-400 text-left transition cursor-pointer group">
+                            <div class="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300" id="preset4Title">Driveway (8 ft)</div>
                             <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5" id="preset4Sub">Vehicular 20%</div>
                         </button>
                     </div>
@@ -2781,7 +2781,7 @@
 
         let currentLang = 'it';
         let currentMode = 'direct';
-        let currentUnit = 'cm';
+        let currentUnit = 'in';
 
         const heightInput = document.getElementById('heightInput');
         const heightRange = document.getElementById('heightRange');
