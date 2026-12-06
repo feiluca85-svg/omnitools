@@ -1811,9 +1811,9 @@
                     <div class="flex items-center gap-2">
                         <span id="unitLabelText" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Units</span>
                         <div class="inline-flex p-0.5 bg-slate-100 dark:bg-slate-800 rounded-none border border-slate-200 dark:border-slate-700 gap-0.5 text-xs font-bold num-tabular">
-                            <button type="button" id="unitMm" onclick="setUnit('mm')" class="w-10 sm:w-11 py-1 rounded-none bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-2xs font-extrabold transition active:scale-95 text-center cursor-pointer">mm</button>
+                            <button type="button" id="unitMm" onclick="setUnit('mm')" class="w-10 sm:w-11 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition active:scale-95 text-center font-bold cursor-pointer">mm</button>
                             <button type="button" id="unitCm" onclick="setUnit('cm')" class="w-10 sm:w-11 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition active:scale-95 text-center font-bold cursor-pointer">cm</button>
-                            <button type="button" id="unitIn" onclick="setUnit('in')" class="w-10 sm:w-11 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition active:scale-95 text-center font-bold cursor-pointer">in</button>
+                            <button type="button" id="unitIn" onclick="setUnit('in')" class="w-10 sm:w-11 py-1 rounded-none bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-2xs font-extrabold transition active:scale-95 text-center cursor-pointer">in</button>
                             <button type="button" id="unitPt" onclick="setUnit('pt')" class="w-10 sm:w-11 py-1 rounded-none text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition active:scale-95 text-center font-bold cursor-pointer">pt</button>
                         </div>
                     </div>
@@ -1825,7 +1825,7 @@
                         <label for="pagesInput" id="pagesLabel" class="text-xs font-bold text-slate-800 dark:text-slate-200">
                             Total Page Count (Sides)
                         </label>
-                        <span id="pagesBadge" class="text-[11px] font-bold px-2 py-0.5 bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 rounded-none font-mono num-tabular">240 pag (120 fogli)</span>
+                        <span id="pagesBadge" class="text-[11px] font-bold px-2 py-0.5 bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 rounded-none font-mono num-tabular">240 pgs (120 sheets)</span>
                     </div>
                     <div class="relative">
                         <input type="number" inputmode="decimal" id="pagesInput" value="240" min="4" max="2000" step="2"
@@ -1914,12 +1914,12 @@
                     <div>
                         <label for="formatSelect" id="bookFormatLabel" class="text-xs font-bold text-slate-800 dark:text-slate-200 block mb-1.5">Closed Trim Size (Width × Height)</label>
                         <select id="formatSelect" onchange="updateFormat(this.value)" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-none font-bold text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600 cursor-pointer num-tabular">
-                            <option value="148x210" selected>A5 (148 × 210 mm)</option>
+                            <option value="148x210">A5 (148 × 210 mm)</option>
                             <option value="120x190">Pocket (120 × 190 mm)</option>
                             <option value="150x230">Trade / Non-Fiction (150 × 230 mm)</option>
                             <option value="170x240">Standard (170 × 240 mm)</option>
                             <option value="210x297">A4 (210 × 297 mm)</option>
-                                                        <option value="152.4x228.6">Amazon KDP 6×9" (152.4 × 228.6 mm)</option>
+                                                        <option value="152.4x228.6" selected>Amazon KDP 6×9" (152.4 × 228.6 mm)</option>
                             <option value="139.7x215.9">Amazon KDP 5.5×8.5" (139.7 × 215.9 mm)</option>
                             <option value="210x210">Square (210 × 210 mm)</option>
                         </select>
@@ -2844,9 +2844,9 @@
         const SVG_STATUS_DANGER = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
 
         let currentLang = 'en';
-        let currentUnit = 'mm';
+        let currentUnit = 'in';
         let currentBinding = 'softcover';
-        let currentBookFormat = '148x210';
+        let currentBookFormat = '152.4x228.6';
         let currentFlapMm = 0;
 
         const pagesInput = document.getElementById('pagesInput');
@@ -2900,6 +2900,8 @@
             { id: '150x230', name_it: 'Saggio', name_en: 'Trade', w: 150, h: 230 },
             { id: '170x240', name_it: 'Standard', name_en: 'Standard', w: 170, h: 240 },
             { id: '210x297', name_it: 'A4', name_en: 'A4', w: 210, h: 297 },
+                        { id: '152.4x228.6', name_it: 'Amazon KDP 6×9"', name_en: 'US Trade / KDP 6×9"', w: 152.4, h: 228.6 },
+            { id: '139.7x215.9', name_it: 'Amazon KDP 5.5×8.5"', name_en: 'US Digest / KDP 5.5×8.5"', w: 139.7, h: 215.9 },
             { id: '210x210', name_it: 'Quadrato', name_en: 'Square', w: 210, h: 210 }
         ];
 
@@ -3173,7 +3175,7 @@
             const bleedWVal = (bleedWidthMm / factor);
             const bleedHVal = (bleedHeightMm / factor);
 
-            const dec = (u === 'mm' ? 1 : (u === 'pt' ? 0 : 2));
+            const dec = (u === 'in' ? 3 : (u === 'mm' ? 1 : (u === 'pt' ? 0 : 2)));
             const spineStr = spineVal.toFixed(dec);
             const flatWStr = flatWVal.toFixed(dec);
             const bleedHStr = bleedHVal.toFixed(dec);
@@ -3197,7 +3199,7 @@
             const bleedTotalUnitVal = (6.0 / factor).toFixed(dec);
             if (document.getElementById('spineSubLabel')) {
                 document.getElementById('spineSubLabel').textContent = isEn
-                    ? `${blockVal.toFixed(dec)} ${u} Paper + ${glueVal.toFixed(dec)} ${u} ${currentBinding === 'softcover' ? 'Glue' : 'Board'}`
+                    ? `${blockVal.toFixed(dec)} ${u} Paper + ${glueVal.toFixed(dec)} ${u} ${currentBinding === 'softcover' ? 'Glue' : 'Board'}${u === 'in' ? ` (${spineMm.toFixed(1)} mm)` : ''}`
                     : `${blockVal.toFixed(dec)} ${u} Carta + ${glueVal.toFixed(dec)} ${u} ${currentBinding === 'softcover' ? 'Colla' : 'Cartone'}`;
             }
             if (document.getElementById('widthSubLabel')) {
