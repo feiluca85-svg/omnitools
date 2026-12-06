@@ -5,8 +5,8 @@
     <meta name="google-site-verification" content="MRdbDm9lLhokeD3I0FOpUSOhNaF_2WaveKvu52FxtG4">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Shelf Life & Food Expiry Date Calculator (FDA / GCC)</title>
-    <meta name="description" content="Free food shelf life, Best Before, and Julian batch code calculator for export: EU, US FDA, UK FSA, Canada CFIA, GCC GSO 9, and Japan 1/3 Rule.">
+    <title>Shelf Life &amp; Best-By Date Calculator (US FDA / Export)</title>
+    <meta name="description" content="Free US food shelf life, Best-By, Use-By, and Julian lot code calculator (MM/DD/YYYY, °F/°C). Instant code dating for US FDA, EU Reg. 1169/2011, UK FSA, Canada CFIA, GCC GSO 9, and Japan.">
 
     <!-- Canonical & SEO Meta Tags -->
     <link rel="canonical" href="https://www.omnitoolslab.com/en/shelf-life-calculator" />
@@ -18,8 +18,8 @@
     <!-- Canonical & SEO Meta Tags -->
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Shelf Life & Food Expiry Date Calculator (FDA / GCC)">
-    <meta property="og:description" content="Free food shelf life, Best Before, and Julian batch code calculator for export: EU, US FDA, UK FSA, Canada CFIA, GCC GSO 9, and Japan 1/3 Rule.">
+    <meta property="og:title" content="Shelf Life &amp; Best-By Date Calculator (US FDA / Export)">
+    <meta property="og:description" content="Free US food shelf life, Best-By, Use-By, and Julian lot code calculator (MM/DD/YYYY, °F/°C). Instant code dating for US FDA, EU Reg. 1169/2011, UK FSA, Canada CFIA, GCC GSO 9, and Japan.">
     <meta property="og:url" content="https://www.omnitoolslab.com/en/shelf-life-calculator">
     <meta property="og:site_name" content="OmniTools Lab">
     <meta property="og:image" content="https://www.omnitoolslab.com/og-shelflife.png">
@@ -1866,12 +1866,12 @@ input[type="range"] {
                         <span class="text-base font-black tracking-tight text-slate-900 font-jakarta">Omni<span class="text-amber-700">Tools</span> Lab</span>
                         <span class="text-[9px] font-extrabold uppercase bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded-none border border-slate-300">SCHEDA TECNICA A4 • OMNIBUILDING</span>
                     </div>
-                    <div id="omniPrintHeaderTitle" class="text-xs font-bold text-slate-700 mt-1">ShelfLife & Export Date — Etichettatura Internazionale</div>
+                    <div id="omniPrintHeaderTitle" class="text-xs font-bold text-slate-700 mt-1">ShelfLife &amp; Export Date — US &amp; International Code Dating</div>
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
                 <div class="text-right text-[10px] text-slate-600 font-mono leading-tight">
-                <div id="omniUniversalPrintDate" class="font-bold text-slate-900">Data: --/--/----</div>
+                <div id="omniUniversalPrintDate" class="font-bold text-slate-900">Date: --/--/----</div>
                 <div>Specifica: Reg. UE 1169/2011 • FDA • CFIA</div>
                 <div class="text-amber-700 font-bold">www.omnitoolslab.com/shelflife</div>
             </div>
@@ -1911,8 +1911,8 @@ input[type="range"] {
                             <path d="M2 12h20"/>
                         </svg>
                         <select id="langSelectMobile" data-lang-switcher class="appearance-none bg-transparent text-[12px] sm:text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 focus:outline-none cursor-pointer pl-1" aria-label="Language Selector Mobile">
-                            <option value="it" selected class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">IT</option>
-                            <option value="en" class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">EN</option>
+                            <option value="en" selected class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">EN</option>
+                            <option value="it" class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">IT</option>
                         </select>
                     </div>
 
@@ -1928,7 +1928,7 @@ input[type="range"] {
                 </div>
 
                 <!-- Tasto Installa Squadrato Netto (Identico alla Home) -->
-                <button onclick="triggerInstall()" id="headerInstallBtnMobile" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 h-[34px] sm:h-[36px] text-[11px] sm:text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap" style="border-radius: 0px;" title="Installa OmniTools Lab">
+                <button onclick="triggerInstall()" id="headerInstallBtnMobile" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 h-[34px] sm:h-[36px] text-[11px] sm:text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap" style="border-radius: 0px;" title="Install OmniTools Lab">
                     <svg width="13" height="13" class="w-3.5 h-3.5 text-[#475569] dark:text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>
@@ -2477,10 +2477,10 @@ input[type="range"] {
                     </span>
                 </div>
                 <h1 id="heroTitle" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-                    Food Expiry Date, Best-Before & Batch Code Calculator
+                    Shelf Life, Best-By &amp; Use-By Date Calculator
                 </h1>
                 <p id="heroDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-                    Instantly format and convert shelf-life, manufacturing, best-before, and expiry dates for EU (Reg. 1169/2011), US FDA (21 CFR), UK (FSA), Canada (CFIA bilingual), Gulf Countries (GSO 150/9), and Japan (CAA).
+                    Calculate Best-By, Use-By, and Sell-By dates in US format (MM/DD/YYYY) with storage temperature references (°F / °C) and Julian batch codes for US FDA (21 CFR), EU (Reg. 1169/2011), UK, Canada (CFIA), GCC (GSO 150/9), and Japan.
                 </p>
             </div>
         </div>
@@ -2526,8 +2526,8 @@ input[type="range"] {
                             <span class="text-[11px] font-semibold text-slate-400 select-none">Origin</span>
                         </div>
                         <select id="selOriginMarket" onchange="onOriginMarketChange()" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-sm font-semibold text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600">
-                            <option value="EU" selected>Europe / UK (DD/MM/YYYY - Reg. 1169/2011)</option>
-                            <option value="USA">USA / FDA (MM/DD/YYYY - US Standard)</option>
+                            <option value="USA" selected>USA / FDA (MM/DD/YYYY - US Standard)</option>
+                            <option value="EU">Europe / UK (DD/MM/YYYY - Reg. 1169/2011)</option>
                             <option value="CA">Canada / CFIA (YYYY-MM-DD / Bilingual Code)</option>
                             <option value="UK">United Kingdom / FSA (DD/MM/YYYY)</option>
                             <option value="GCC">Gulf Countries / GSO 150 (DD/MM/YYYY or MM/YYYY)</option>
@@ -2561,7 +2561,7 @@ input[type="range"] {
                             </div>
                         </div>
                         <div class="relative flex items-center">
-                            <input type="text" id="inpProdDateFormatted" oninput="onProdDateFormattedInput()" placeholder="E.g. 25/11/2026" class="w-full px-3 py-2 pr-10 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular">
+                            <input type="text" id="inpProdDateFormatted" oninput="onProdDateFormattedInput()" placeholder="E.g. 11/25/2026" class="w-full px-3 py-2 pr-10 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular tabular-nums">
                             <button type="button" onclick="openProdCalendarPicker()" class="absolute right-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1 cursor-pointer" title="Pick from calendar">
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="0"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             </button>
@@ -2577,8 +2577,8 @@ input[type="range"] {
                                 <span id="lblDuration">Shelf-Life Duration</span>
                             </label>
                             <div class="flex items-center gap-1">
-                                <input type="number" inputmode="decimal" id="numDuration" min="1" max="1825" step="1" value="90" oninput="document.getElementById('rngDuration').value = this.value; updateSliderTrack(document.getElementById('rngDuration')); calculate();" class="w-20 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular">
-                                <span id="durUnitBadge" class="text-xs font-bold text-slate-500 dark:text-slate-400 num-tabular">days</span>
+                                <input type="number" inputmode="decimal" id="numDuration" min="1" max="1825" step="1" value="90" oninput="document.getElementById('rngDuration').value = this.value; updateSliderTrack(document.getElementById('rngDuration')); calculate();" class="w-20 px-2 py-1 text-right font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular tabular-nums">
+                                <span id="durUnitBadge" class="text-xs font-bold text-slate-500 dark:text-slate-400 num-tabular tabular-nums">days</span>
                             </div>
                         </div>
                         <div class="pt-1.5 px-0.5">
@@ -2593,7 +2593,7 @@ input[type="range"] {
                                 <span class="w-2 h-2 rounded-none bg-orange-600 inline-block"></span>
                                 <span id="lblExpDate">Target Expiry Date to Decode</span>
                             </label>
-                            <input type="date" id="inpExpDate" oninput="calculate()" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-sm font-semibold text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular">
+                            <input type="date" id="inpExpDate" oninput="calculate()" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-sm font-semibold text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular tabular-nums">
                         </div>
                         <div id="expDateTextWrap" class="space-y-1.5 hidden">
                             <div class="flex justify-between items-center">
@@ -2603,7 +2603,7 @@ input[type="range"] {
                                 </label>
                                 <span id="reverseParseStatus" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400"></span>
                             </div>
-                            <input type="text" id="inpReverseDate" placeholder="E.g. 02/12/2027 or FEB 12 2027" oninput="calculate()" class="w-full px-3 py-2 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular">
+                            <input type="text" id="inpReverseDate" placeholder="E.g. 02/12/2027 or FEB 12 2027" oninput="calculate()" class="w-full px-3 py-2 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular tabular-nums">
                         </div>
                     </div>
 
@@ -2622,7 +2622,7 @@ input[type="range"] {
                                 <button type="button" onclick="generateAutoLot()" class="text-[11px] font-bold text-orange-600 dark:text-orange-400 hover:underline cursor-pointer">Generate from date</button>
                             </div>
                         </div>
-                        <input type="text" id="inpLot" placeholder="E.g. L261125-A" oninput="calculate()" class="w-full px-3 py-2 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular">
+                        <input type="text" id="inpLot" placeholder="E.g. L261125-A" oninput="calculate()" class="w-full px-3 py-2 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-orange-600 num-tabular tabular-nums">
                     </div>
 
                 </div>
@@ -2666,42 +2666,42 @@ input[type="range"] {
                     <!-- Card EU -->
                     <button type="button" id="cardEU" onclick="toggleMarketCard('EU')" class="bg-orange-50/70 dark:bg-orange-950/30 border-2 border-orange-500 rounded-none p-3.5 text-center transition cursor-pointer shadow-2xs select-none hover:border-orange-600">
                         <span class="mkt-title text-[11px] font-extrabold text-orange-800 dark:text-orange-300 uppercase tracking-wider block">European Union / UK</span>
-                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular" id="resEU">--/--/----</span>
+                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular tabular-nums" id="resEU">--/--/----</span>
                         <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-semibold block mt-0.5">DD/MM/YYYY Format (Reg. 1169/2011)</span>
                     </button>
 
                     <!-- Card USA -->
                     <button type="button" id="cardUSA" onclick="toggleMarketCard('USA')" class="bg-orange-50/70 dark:bg-orange-950/30 border-2 border-orange-500 rounded-none p-3.5 text-center transition cursor-pointer shadow-2xs select-none hover:border-orange-600">
                         <span class="mkt-title text-[11px] font-extrabold text-orange-800 dark:text-orange-300 uppercase tracking-wider block">USA (FDA 21 CFR)</span>
-                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular" id="resUSA">--/--/----</span>
-                        <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-mono block mt-0.5 num-tabular" id="resUSAText">MMM DD YYYY (US Retail)</span>
+                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular tabular-nums" id="resUSA">--/--/----</span>
+                        <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-mono block mt-0.5 num-tabular tabular-nums" id="resUSAText">MMM DD YYYY (US Retail)</span>
                     </button>
 
                     <!-- Card UK -->
                     <button type="button" id="cardUK" onclick="toggleMarketCard('UK')" class="bg-orange-50/70 dark:bg-orange-950/30 border-2 border-orange-500 rounded-none p-3.5 text-center transition cursor-pointer shadow-2xs select-none hover:border-orange-600">
                         <span class="mkt-title text-[11px] font-extrabold text-orange-800 dark:text-orange-300 uppercase tracking-wider block">United Kingdom (FSA)</span>
-                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular" id="resUK">--/--/----</span>
-                        <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-mono block mt-0.5 num-tabular" id="resUKSub">Best before end MM/YYYY</span>
+                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular tabular-nums" id="resUK">--/--/----</span>
+                        <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-mono block mt-0.5 num-tabular tabular-nums" id="resUKSub">Best before end MM/YYYY</span>
                     </button>
 
                     <!-- Card Canada -->
                     <button type="button" id="cardCanada" onclick="toggleMarketCard('CA')" class="bg-orange-50/70 dark:bg-orange-950/30 border-2 border-orange-500 rounded-none p-3.5 text-center transition cursor-pointer shadow-2xs select-none hover:border-orange-600">
                         <span class="mkt-title text-[11px] font-extrabold text-orange-800 dark:text-orange-300 uppercase tracking-wider block">Canada (CFIA Bilingual)</span>
-                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular" id="resCanada">---- -- --</span>
-                        <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-mono block mt-0.5 num-tabular">YYYY MonthCode DD (SFCR)</span>
+                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular tabular-nums" id="resCanada">---- -- --</span>
+                        <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-mono block mt-0.5 num-tabular tabular-nums">YYYY MonthCode DD (SFCR)</span>
                     </button>
 
                     <!-- Card GCC -->
                     <button type="button" id="cardGCC" onclick="toggleMarketCard('GCC')" class="bg-orange-50/70 dark:bg-orange-950/30 border-2 border-orange-500 rounded-none p-3.5 text-center transition cursor-pointer shadow-2xs select-none hover:border-orange-600">
                         <span class="mkt-title text-[11px] font-extrabold text-orange-800 dark:text-orange-300 uppercase tracking-wider block">Gulf Countries (GSO 150)</span>
-                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular" id="resGCC">--/----</span>
+                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular tabular-nums" id="resGCC">--/----</span>
                         <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-mono block mt-0.5" id="resGCCProd">Mandatory PROD + EXP</span>
                     </button>
 
                     <!-- Card Japan -->
                     <button type="button" id="cardJP" onclick="toggleMarketCard('JP')" class="bg-orange-50/70 dark:bg-orange-950/30 border-2 border-orange-500 rounded-none p-3.5 text-center transition cursor-pointer shadow-2xs select-none hover:border-orange-600">
                         <span class="mkt-title text-[11px] font-extrabold text-orange-800 dark:text-orange-300 uppercase tracking-wider block">Japan (CAA / JAS)</span>
-                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular" id="resJP">----.--.--</span>
+                        <span class="mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-200 block mt-1 num-tabular tabular-nums" id="resJP">----.--.--</span>
                         <span class="mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-mono block mt-0.5">YYYY.MM.DD</span>
                     </button>
 
@@ -2714,13 +2714,13 @@ input[type="range"] {
                             <svg class="w-4 h-4 text-orange-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
                             Ready-to-Print Thermal Label / Coder String
                         </span>
-                        <span id="resWeekday" class="text-xs font-bold px-2 py-0.5 rounded-none bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800 num-tabular">--</span>
+                        <span id="resWeekday" class="text-xs font-bold px-2 py-0.5 rounded-none bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800 num-tabular tabular-nums">--</span>
                     </div>
-                    <div id="resLabelPreview" class="p-3 rounded-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 break-all select-all num-tabular">
+                    <div id="resLabelPreview" class="p-3 rounded-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 break-all select-all num-tabular tabular-nums">
                         --
                     </div>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        <strong>GCC Regulatory Notice (GSO 9 / SFDA):</strong> In Gulf States (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman), printing both <em>PROD</em> and <em>EXP</em> directly on primary packaging is strictly mandatory: <code class="font-bold">DD/MM/YYYY</code> format if shelf-life is under 3 months, or <code class="font-bold">MM/YYYY</code> if exceeding 3 months. Over-stickers or adhesive labels applied after production are prohibited.
+                        <strong>US Storage Temp Reference (°F / °C):</strong> Refrigerated <code>≤ 40 °F (4 °C)</code> · Frozen <code>≤ 0 °F (−18 °C)</code> · Shelf-Stable <code>68 °F (20 °C)</code>.<br><strong>GCC Regulatory Notice (GSO 9 / SFDA):</strong> In Gulf States (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman), printing both <em>PROD</em> and <em>EXP</em> directly on primary packaging is strictly mandatory: <code class="font-bold">DD/MM/YYYY</code> format if shelf-life is under 3 months, or <code class="font-bold">MM/YYYY</code> if exceeding 3 months. Over-stickers or adhesive labels applied after production are prohibited.
                     </p>
                 </div>
 
@@ -2976,13 +2976,13 @@ input[type="range"] {
             calculate();
         }
 
-        const PRESETS_KEY = 'omnitools_shelflife_presets_v2';
+        const PRESETS_KEY = 'omnitools_shelflife_presets_en_v2';
         const LEGACY_PRESETS_KEY = 'omnitools_shelflife_custom_presets_v1';
         const DEFAULT_PRESETS = [
-            { name: 'Pasticceria Fresca', val: 5, unit: 'days', note: '+4°C' },
-            { name: 'Lievitati / Panettoni', val: 45, unit: 'days', note: 'TMC' },
-            { name: 'Biscotteria Secca', val: 180, unit: 'days', note: '6 mesi' },
-            { name: 'Cioccolato / Surgelati', val: 12, unit: 'months', note: '-18°C / Secco' }
+            { name: 'Fresh Pastry / Deli', val: 5, unit: 'days', note: '≤ 40°F (4°C)' },
+            { name: 'Artisan Bread / Bakery', val: 45, unit: 'days', note: 'Best By' },
+            { name: 'Dry Cookies / Snacks', val: 180, unit: 'days', note: '6 months' },
+            { name: 'Frozen / Chocolate', val: 12, unit: 'months', note: '0°F (-18°C)' }
         ];
         let acSelectedIdx = -1;
 
@@ -3182,7 +3182,7 @@ input[type="range"] {
             if (wrap && !wrap.contains(e.target)) hideProductAutocomplete();
         });
 
-        const ORIGIN_STORAGE_KEY = 'omnitools_shelflife_origin_v1';
+        const ORIGIN_STORAGE_KEY = 'omnitools_shelflife_origin_en_v1';
 
         function getSourceMarketFromOrigin() {
             const origin = document.getElementById('selOriginMarket')?.value || 'europa';
@@ -3340,17 +3340,17 @@ input[type="range"] {
                 if (active && isOrigin) {
                     el.className = 'bg-orange-50/90 dark:bg-orange-950/40 border-2 border-orange-600 rounded-none p-3.5 text-center transition cursor-pointer shadow-xs select-none';
                     if (t) t.className = 'mkt-title text-[11px] font-extrabold text-orange-800 dark:text-orange-300 uppercase tracking-wider block';
-                    if (v) v.className = 'mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-100 block mt-1 num-tabular';
+                    if (v) v.className = 'mkt-val text-xl sm:text-2xl font-black font-mono text-orange-950 dark:text-orange-100 block mt-1 num-tabular tabular-nums';
                     if (s) s.className = 'mkt-sub text-[10px] text-orange-700 dark:text-orange-400 font-semibold block mt-0.5';
                 } else if (active) {
                     el.className = 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-orange-500 rounded-none p-3.5 text-center transition cursor-pointer shadow-2xs select-none';
                     if (t) t.className = 'mkt-title text-[11px] font-bold text-orange-700 dark:text-orange-400 uppercase tracking-wider block';
-                    if (v) v.className = 'mkt-val text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white block mt-1 num-tabular';
+                    if (v) v.className = 'mkt-val text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white block mt-1 num-tabular tabular-nums';
                     if (s) s.className = 'mkt-sub text-[10px] text-slate-500 dark:text-slate-400 font-mono block mt-0.5';
                 } else {
                     el.className = 'bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 opacity-45 hover:opacity-75 rounded-none p-3.5 text-center transition cursor-pointer select-none print:hidden';
                     if (t) t.className = 'mkt-title text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block';
-                    if (v) v.className = 'mkt-val text-xl sm:text-2xl font-black font-mono text-slate-700 dark:text-slate-300 block mt-1 num-tabular';
+                    if (v) v.className = 'mkt-val text-xl sm:text-2xl font-black font-mono text-slate-700 dark:text-slate-300 block mt-1 num-tabular tabular-nums';
                     if (s) s.className = 'mkt-sub text-[10px] text-slate-400 font-mono block mt-0.5';
                 }
             });
@@ -3520,6 +3520,7 @@ function calculate() {
         function copyExportDates() {
             const txt = document.getElementById('resLabelPreview').textContent;
             navigator.clipboard.writeText(txt).then(() => {
+                try { if (typeof trackToolEvent === 'function') trackToolEvent('shelflife_en', 'copy_dates'); } catch(e) {}
                 const lbl = document.getElementById('btnCopyLabel');
                 if (lbl) {
                     const orig = lbl.textContent;
@@ -3556,6 +3557,7 @@ function calculate() {
             a.download = 'omnitools_shelflife_export.csv';
             a.click();
             URL.revokeObjectURL(a.href);
+            try { if (typeof trackToolEvent === 'function') trackToolEvent('shelflife_en', 'export_csv'); } catch(e) {}
         }
 
         document.addEventListener('DOMContentLoaded', () => {
