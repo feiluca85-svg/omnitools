@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="google-site-verification" content="MRdbDm9lLhokeD3I0FOpUSOhNaF_2WaveKvu52FxtG4">
-    <title>Compound Interest Calculator & Monthly DCA Simulator — 4% Rule | OmniTools Lab</title>
-    <meta name="description" content="Simulate compound interest over time with monthly contributions (DCA). Calculate final capital, reinvested interest, and sustainable monthly passive income (4% Rule). Export CSV.">
+    <title>Compound Interest & DCA Calculator ($) — 4% Rule | OmniTools</title>
+    <meta name="description" content="Calculate compound interest and Dollar-Cost Averaging (DCA) growth in US dollars ($): initial deposit, monthly contribution, 4% rule, and CSV export. Free.">
 
     <!-- Canonical & SEO Meta Tags -->
     <link rel="canonical" href="https://www.omnitoolslab.com/en/compound-interest-calculator" />
@@ -18,8 +18,8 @@
     <!-- Canonical & SEO -->
 <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Compound Interest Calculator — Monthly DCA & 4% Passive Income">
-    <meta property="og:description" content="Calculate exponential capital growth with periodic contributions and the 4% safe withdrawal rule.">
+    <meta property="og:title" content="Compound Interest & DCA Calculator ($) — 4% Rule | OmniTools">
+    <meta property="og:description" content="Calculate compound interest and Dollar-Cost Averaging (DCA) growth in US dollars ($): initial deposit, monthly contribution, 4% rule, and CSV export. Free.">
         <meta property="og:image" content="https://www.omnitoolslab.com/og-finance.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
     <style>
         html, body { overflow-x: clip; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .font-mono tabular-nums { font-family: 'JetBrains Mono', monospace; }
         @media print {
             .no-print { display: none !important; }
             body { background: white; color: black; }
@@ -74,7 +74,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             border-color: #334155 !important;
             color: #e2e8f0 !important;
         }
-        .num-tabular, input[type="number"], .font-mono {
+        .num-tabular, input[type="number"], .font-mono tabular-nums {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -210,7 +210,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
         }
 
         /* --- TECHNICAL UI GLOBAL RULES (Task 1) --- */
-        input[type="number"], .font-mono, .result-val, [data-result] {
+        input[type="number"], .font-mono tabular-nums, .result-val, [data-result] {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -277,8 +277,8 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             border-color: #334155 !important;
             color: #e2e8f0 !important;
         }
-        html.omni-dark .no-print .font-mono[class*="bg-white"],
-        html.omni-dark .font-mono[class*="bg-white"] {
+        html.omni-dark .no-print .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .font-mono tabular-nums[class*="bg-white"] {
             background-color: #0f172a !important;
             border-color: #475569 !important;
             color: #38bdf8 !important;
@@ -301,23 +301,23 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             border-color: #334155 !important;
         }
                         /* Costola-specific glowing formula pills in dark mode */
-        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-amber-"] .font-mono,
-        html.omni-dark .no-print[class*="border-orange-"] .font-mono {
+        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-amber-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-orange-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(245, 158, 11, 0.45) !important;
             color: #fbbf24 !important;
         }
-        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-emerald-"] .font-mono,
-        html.omni-dark .no-print[class*="border-teal-"] .font-mono {
+        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-emerald-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-teal-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(16, 185, 129, 0.45) !important;
             color: #34d399 !important;
         }
-        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-rose-"] .font-mono,
-        html.omni-dark .no-print[class*="border-pink-"] .font-mono {
+        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-rose-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-pink-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(244, 63, 94, 0.45) !important;
             color: #fb7185 !important;
@@ -789,7 +789,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             <!-- DESK Dropdown Trigger Button -->
             <div class="relative">
                 <button id="topDeskBtn" onclick="toggleTopDeskMenu(event)" class="px-2.5 py-1 bg-gradient-to-r from-amber-500/20 to-amber-600/20 hover:from-amber-500 hover:to-amber-600 text-amber-300 hover:text-white rounded-none text-xs font-black transition border border-amber-500/40 flex items-center gap-1.5 shadow-xs cursor-pointer" title="Apri strumenti da scrivania (Memo, Calc, Orologio)">
-                    <span class="w-3.5 h-3.5 rounded bg-amber-500 text-slate-950 flex items-center justify-center font-black text-[9px]"></span>
+                    <span class="w-3.5 h-3.5 rounded-none bg-amber-500 text-slate-950 flex items-center justify-center font-black text-[9px]"></span>
                     <span class="tracking-wider">DESK</span>
                     <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
                 </button>
@@ -825,14 +825,14 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 <div id="topNewToolDropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-none shadow-2xl border border-slate-200 z-50 p-2 space-y-2 text-left max-h-[82vh] overflow-y-auto">
                     <div class="px-2 pt-1 pb-0.5 border-b border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-slate-400 uppercase">
                         <span id="topDropChooseCalc">Scegli Calcolatore</span>
-                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono">22 Tool</span>
+                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono tabular-nums">22 Tool</span>
                     </div>
 
                     <!-- Category: OmniBuilding -->
                     <details class="group/cat" data-cat="building">
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-600 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> <span id="topDropBuildingTitle">OmniBuilding (6)</span>
+                            <span class="w-1.5 h-1.5 rounded-none bg-orange-500"></span> <span id="topDropBuildingTitle">OmniBuilding (6)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -842,7 +842,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                     <span class="nav-tool-name font-bold">RampaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ADA / IRC</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ADA / IRC</span>
             </a>
             
             <a href="/en/stair-calculator" data-nav-tool-id="scale" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -850,7 +850,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                     <span class="nav-tool-name font-bold">ScalaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Blondel</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Blondel</span>
             </a>
             
             <a href="/en/pipe-slope-calculator" data-nav-tool-id="tubi" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -858,7 +858,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                     <span class="nav-tool-name font-bold">TubiFacili</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Scarichi</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Scarichi</span>
             </a>
             
             <a href="/en/roof-pitch-calculator" data-nav-tool-id="tetto" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -866,7 +866,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                     <span class="nav-tool-name font-bold">TettoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Pendenza & Falda</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Pendenza & Falda</span>
             </a>
             
             <a href="/en/cut-list-optimizer" data-nav-tool-id="taglio" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -874,7 +874,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                     <span class="nav-tool-name font-bold">TaglioOttimo</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Bin-Packing 1D</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Bin-Packing 1D</span>
             </a>
             
             <a href="/en/tile-grout-calculator" data-nav-tool-id="piastrelle" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -882,7 +882,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Superfici & Posa</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Superfici & Posa</span>
             </a>
     </div>
 </details>
@@ -891,7 +891,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <details class="group/cat" data-cat="graph">
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-600 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-rose-700"></span> <span id="topDropGraphTitle">OmniGraph (6)</span>
+                            <span class="w-1.5 h-1.5 rounded-none bg-rose-700"></span> <span id="topDropGraphTitle">OmniGraph (6)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -901,7 +901,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                     <span class="nav-tool-name font-bold">DorsoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Brossura</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Brossura</span>
             </a>
             
             <a href="/en/print-resolution-calculator" data-nav-tool-id="dpi" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -909,7 +909,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                     <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">DPI / PPI</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">DPI / PPI</span>
             </a>
             
             <a href="/en/pantone-ink-mixing-calculator" data-nav-tool-id="tinta" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -917,7 +917,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                     <span class="nav-tool-name font-bold">TintaPerfetta</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Color Match</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Color Match</span>
             </a>
             
             <a href="/en/barcode-generator" data-nav-tool-id="barcode" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -925,7 +925,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                     <span class="nav-tool-name font-bold">OmniBarcode</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ISO/IEC 15420</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ISO/IEC 15420</span>
             </a>
             
             <a href="/en/cmyk-ink-coverage-calculator" data-nav-tool-id="copertura" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -933,7 +933,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                     <span class="nav-tool-name font-bold">CoperturaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ISO 12647-2</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ISO 12647-2</span>
             </a>
             
             <a href="/en/paper-cutting-yield-calculator" data-nav-tool-id="resa" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -941,7 +941,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                     <span class="nav-tool-name font-bold">ResaCarta</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Fogli Macchina</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Fogli Macchina</span>
             </a>
     </div>
 </details>
@@ -950,7 +950,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <details class="group/cat" data-cat="finance" open>
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> <span id="topDropFinanceTitle">OmniFinance (6)</span>
+                            <span class="w-1.5 h-1.5 rounded-none bg-emerald-600"></span> <span id="topDropFinanceTitle">OmniFinance (6)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -960,7 +960,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                     <span class="nav-tool-name font-bold">MutuoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Finanziario</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Finanziario</span>
             </a>
             
             <a href="/en/compound-interest-calculator" data-nav-tool-id="pac" class="flex items-center justify-between p-2 rounded-none text-xs transition bg-blue-600 text-white font-bold">
@@ -968,7 +968,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                     <span class="nav-tool-name font-bold">InteresseComposto</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Piano Accumulo</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Piano Accumulo</span>
             </a>
             
             <a href="/en/margin-markup-calculator" data-nav-tool-id="margine" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -976,7 +976,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                     <span class="nav-tool-name font-bold">MargineFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Markup / IVA</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Markup / IVA</span>
             </a>
             
             <a href="/en/early-mortgage-payoff-calculator" data-nav-tool-id="estinzione" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -984,7 +984,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                     <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Bersani</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Bersani</span>
             </a>
             
             <a href="/en/savings-goal-calculator" data-nav-tool-id="risparmio" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -992,7 +992,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                     <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Sinking Fund</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Sinking Fund</span>
             </a>
             
             <a href="/en/fire-financial-independence-calculator" data-nav-tool-id="fire" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1000,7 +1000,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                     <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Trinity Study</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Trinity Study</span>
             </a>
     </div>
 </details>
@@ -1008,7 +1008,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <details class="group/cat" data-cat="food">
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-700 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span> <span>OmniFood (4)</span>
+                            <span class="w-1.5 h-1.5 rounded-none bg-orange-600"></span> <span>OmniFood (4)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -1018,28 +1018,28 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                 <span class="nav-tool-name font-bold">ShelfLife Export</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">EU • FDA • CFIA</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">EU • FDA • CFIA</span>
                         </a>
 <a href="/en/nutri-export-converter" data-nav-tool-id="nutriexport" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                 <span class="nav-tool-name font-bold">NutriExport Converter</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">FDA 21 CFR</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">FDA 21 CFR</span>
                         </a>
 <a href="/en/batch-scaler-calculator" data-nav-tool-id="impasti" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                 <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Baker's %</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Baker's %</span>
                         </a>
 <a href="/en/hydration-balance-calculator" data-nav-tool-id="idratazione" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                 <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">T-Base &amp; Ice</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">T-Base &amp; Ice</span>
                         </a>
     </div>
 </details>
@@ -1063,18 +1063,18 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 <div>
                     <div class="flex items-center gap-1.5 leading-none">
                         <span class="text-base font-black tracking-tight text-slate-900 font-jakarta">Omni<span class="text-emerald-700">Tools</span> Lab</span>
-                        <span class="text-[9px] font-extrabold uppercase bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded border border-slate-300">SCHEDA TECNICA A4 • OMNIFINANCE</span>
+                        <span class="text-[9px] font-extrabold uppercase bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded-none border border-slate-300">SCHEDA TECNICA A4 • OMNIFINANCE</span>
                     </div>
                     <div id="omniPrintHeaderTitle" class="text-xs font-bold text-slate-700 mt-1">InteresseComposto — PAC, Rendimento Composto & Montante Futuro</div>
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
-                <div class="text-right text-[10px] text-slate-600 font-mono leading-tight">
+                <div class="text-right text-[10px] text-slate-600 font-mono tabular-nums leading-tight">
                 <div id="omniUniversalPrintDate" class="font-bold text-slate-900">Data: --/--/----</div>
                 <div>Specifica: Piano Accumulo</div>
                 <div class="text-emerald-700 font-bold">www.omnitoolslab.com/pac</div>
             </div>
-                <img id="omniPrintQrImg" class="w-10 h-10 rounded border border-slate-300 bg-white p-0.5 shrink-0" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&margin=0&data=https://www.omnitoolslab.com" />
+                <img id="omniPrintQrImg" class="w-10 h-10 rounded-none border border-slate-300 bg-white p-0.5 shrink-0" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&margin=0&data=https://www.omnitoolslab.com" />
             </div></div>
     </div>
     <!-- MOBILE DUAL-TIER HEADER (< 768px: sticky top-0, 2 compact stacked tiers) -->
@@ -1110,8 +1110,8 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                             <path d="M2 12h20"/>
                         </svg>
                         <select id="langSelectMobile" data-lang-switcher class="appearance-none bg-transparent text-[12px] sm:text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 focus:outline-none cursor-pointer pl-1" aria-label="Language Selector Mobile">
-                            <option value="it" selected class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">IT</option>
-                            <option value="en" class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">EN</option>
+                            <option value="en" selected class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">EN</option>
+                            <option value="it" class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">IT</option>
                         </select>
                     </div>
 
@@ -1127,7 +1127,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 </div>
 
                 <!-- Tasto Installa Squadrato Netto (Identico alla Home) -->
-                <button onclick="triggerInstall()" id="headerInstallBtnMobile" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 h-[34px] sm:h-[36px] text-[11px] sm:text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap" style="border-radius: 0px;" title="Installa OmniTools Lab">
+                <button onclick="triggerInstall()" id="headerInstallBtnMobile" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 h-[34px] sm:h-[36px] text-[11px] sm:text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap" style="border-radius: 0px;" title="Install OmniTools Lab">
                     <svg width="13" height="13" class="w-3.5 h-3.5 text-[#475569] dark:text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>
@@ -1153,14 +1153,14 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 <div id="mobileHeaderToolDropdown" class="hidden absolute left-0 top-full mt-1 w-72 max-w-[85vw] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[75vh] overflow-y-auto" style="border-radius: 0px;">
                     <div class="px-2 pt-1 pb-1 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                         <span>Tutti i Calcolatori</span>
-                        <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">22 Tool</span>
+                        <span class="text-blue-600 dark:text-blue-400 font-mono tabular-nums font-bold">22 Tool</span>
                     </div>
 
                     <!-- 1. OmniFinance (Active Division - First) -->
                     <details class="group/cat" data-cat="finance" open>
                         <summary class="px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center justify-between w-full hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden" style="border-radius: 0px;">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                <span class="w-1.5 h-1.5 rounded-none bg-emerald-600"></span>
                                 <span>OmniFinance (6)</span>
                             </span>
                             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1171,42 +1171,42 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                                     <span class="w-4 h-4 bg-emerald-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                                     <span class="nav-tool-name">MutuoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono font-bold" style="border-radius: 0px;">Attivo</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono tabular-nums font-bold" style="border-radius: 0px;">Attivo</span>
                             </a>
                             <a href="/pac" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                                     <span class="nav-tool-name font-bold">InteresseComposto</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">PAC</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">PAC</span>
                             </a>
                             <a href="/margine" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">MargineFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Markup</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Markup</span>
                             </a>
                             <a href="/estinzione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                                     <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Bersani</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Bersani</span>
                             </a>
                             <a href="/risparmio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Goal</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Goal</span>
                             </a>
                             <a href="/fire" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                                     <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Trinity</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Trinity</span>
                             </a>
                         </div>
                     </details>
@@ -1215,7 +1215,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <details class="group/cat" data-cat="building">
                         <summary class="px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center justify-between w-full hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden" style="border-radius: 0px;">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                <span class="w-1.5 h-1.5 rounded-none bg-orange-500"></span>
                                 <span>OmniBuilding (6)</span>
                             </span>
                             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1226,42 +1226,42 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                                     <span class="nav-tool-name font-bold">RampaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DM 236</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DM 236</span>
                             </a>
                             <a href="/scale" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                                     <span class="nav-tool-name font-bold">ScalaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Blondel</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Blondel</span>
                             </a>
                             <a href="/tubi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                                     <span class="nav-tool-name font-bold">TubiFacili</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Scarichi</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Scarichi</span>
                             </a>
                             <a href="/tetto" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                                     <span class="nav-tool-name font-bold">TettoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pendenza</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pendenza</span>
                             </a>
                             <a href="/taglio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                                     <span class="nav-tool-name font-bold">TaglioOttimo</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">1D Cut</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">1D Cut</span>
                             </a>
                             <a href="/piastrelle" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Posa</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Posa</span>
                             </a>
                         </div>
                     </details>
@@ -1270,7 +1270,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <details class="group/cat" data-cat="graph">
                         <summary class="px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center justify-between w-full hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden" style="border-radius: 0px;">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-rose-700"></span>
+                                <span class="w-1.5 h-1.5 rounded-none bg-rose-700"></span>
                                 <span>OmniGraph (6)</span>
                             </span>
                             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1281,42 +1281,42 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                                     <span class="nav-tool-name font-bold">DorsoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">KDP</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">KDP</span>
                             </a>
                             <a href="/dpi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                                     <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DPI</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DPI</span>
                             </a>
                             <a href="/tinta" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                                     <span class="nav-tool-name font-bold">TintaPerfetta</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pantone</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pantone</span>
                             </a>
                             <a href="/barcode" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                                     <span class="nav-tool-name font-bold">OmniBarcode</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">EAN</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">EAN</span>
                             </a>
                             <a href="/copertura" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                                     <span class="nav-tool-name font-bold">CoperturaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">CMYK</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">CMYK</span>
                             </a>
                             <a href="/resa" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ResaCarta</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Resa</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Resa</span>
                             </a>
                         </div>
                     </details>
@@ -1325,7 +1325,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <details class="group/cat" data-cat="food">
                         <summary class="px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-400 flex items-center justify-between w-full hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden" style="border-radius: 0px;">
                             <span class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-orange-600"></span>
+                                <span class="w-1.5 h-1.5 rounded-none bg-orange-600"></span>
                                 <span>OmniFood (4)</span>
                             </span>
                             <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -1336,28 +1336,28 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ShelfLife Export</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">TMC</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">TMC</span>
                             </a>
                             <a href="/nutriexport" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">NutriExport Converter</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">FDA</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">FDA</span>
                             </a>
                             <a href="/impasti" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                     <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Baker's %</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Baker's %</span>
                             </a>
                             <a href="/idratazione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                     <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Idratazione</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Idratazione</span>
                             </a>
                         </div>
                     </details>
@@ -1429,7 +1429,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <div class="text-xl font-black text-slate-900 uppercase tracking-wide">OmniTools Lab · Compound Interest Calculator</div>
                     <p class="text-xs text-slate-600">Prospetto Finanziario di Crescita PAC & Rendita Passiva da Capitale</p>
                 </div>
-                <div class="text-right text-xs text-slate-500 font-mono">
+                <div class="text-right text-xs text-slate-500 font-mono tabular-nums">
                     <p>Data Stampa: <span id="printDate"></span></p>
                     <p>omnitoolslab.com/pac</p>
                 </div>
@@ -1441,21 +1441,21 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             <div class="text-left space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none bg-emerald-100 text-emerald-800 text-[11px] font-extrabold border border-emerald-200">
-                        <span></span> <span id="heroBadge">SIMULATORE RISPARMIO & PIANO ACCUMULO (PAC)</span>
+                        <span></span> <span id="heroBadge">COMPOUND INTEREST &amp; DCA SIMULATOR</span>
                     </span>
-                    <span class="text-xs font-bold text-slate-400">· Crescita Esponenziale & FIRE</span>
+                    <span class="text-xs font-bold text-slate-400">· Exponential Growth &amp; FIRE</span>
                 </div>
-                <h1 id="heroTitle" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Compound Interest &amp; DCA Wealth Calculator</h1>
+                <h1 id="heroTitle" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Compound Interest &amp; DCA Investment Calculator ($)</h1>
             </div>
 
             <!-- Universal Currency Switcher -->
-            <div class="flex items-center gap-1 bg-white p-1 rounded-none border border-slate-200 shadow-2xs text-xs font-bold shrink-0" id="currencySwitcher">
-                <span class="text-[10px] text-slate-400 font-bold uppercase px-2 hidden sm:inline">Valuta:</span>
-                <button type="button" onclick="setCurrency('USD')" id="currUSD" class="curr-btn px-2.5 py-1 rounded-none bg-emerald-700 text-white shadow-xs font-black transition">$USD</button>
-                <button type="button" onclick="setCurrency('USD')" id="currUSD" class="curr-btn px-2.5 py-1 rounded-none text-slate-600 hover:text-slate-900 transition font-bold">$ USD</button>
-                <button type="button" onclick="setCurrency('GBP')" id="currGBP" class="curr-btn px-2.5 py-1 rounded-none text-slate-600 hover:text-slate-900 transition font-bold">£ GBP</button>
-                <button type="button" onclick="setCurrency('CHF')" id="currCHF" class="curr-btn px-2.5 py-1 rounded-none text-slate-600 hover:text-slate-900 transition font-bold">CHF</button>
-                <button type="button" onclick="setCurrency('JPY')" id="currJPY" class="curr-btn px-2.5 py-1 rounded-none text-slate-600 hover:text-slate-900 transition font-bold">¥ JPY</button>
+            <div class="flex items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-none border border-slate-200 dark:border-slate-800 shadow-2xs text-xs font-bold shrink-0" id="currencySwitcher">
+                <span class="text-[10px] text-slate-400 font-bold uppercase px-2 hidden sm:inline">Currency:</span>
+                <button type="button" onclick="setCurrency('USD')" id="currUSD" class="curr-btn px-2.5 py-1 rounded-none bg-emerald-700 text-white shadow-xs font-black transition cursor-pointer">$ USD</button>
+                <button type="button" onclick="setCurrency('EUR')" id="currEUR" class="curr-btn px-2.5 py-1 rounded-none text-slate-600 dark:text-slate-300 hover:text-slate-900 transition font-bold cursor-pointer">€ EUR</button>
+                <button type="button" onclick="setCurrency('GBP')" id="currGBP" class="curr-btn px-2.5 py-1 rounded-none text-slate-600 dark:text-slate-300 hover:text-slate-900 transition font-bold cursor-pointer">£ GBP</button>
+                <button type="button" onclick="setCurrency('CHF')" id="currCHF" class="curr-btn px-2.5 py-1 rounded-none text-slate-600 dark:text-slate-300 hover:text-slate-900 transition font-bold cursor-pointer">CHF</button>
+                <button type="button" onclick="setCurrency('JPY')" id="currJPY" class="curr-btn px-2.5 py-1 rounded-none text-slate-600 dark:text-slate-300 hover:text-slate-900 transition font-bold cursor-pointer">¥ JPY</button>
             </div>
         </div>
 
@@ -1465,75 +1465,75 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             <!-- Controls Column (5 cols) -->
             <div class="w-full bg-white rounded-none p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 card-box">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-700 block pb-2 border-b border-slate-100 flex items-center justify-between">
-                    <span class="flex items-center gap-1.5"><span>️</span> Parametri del Piano di Accumulo</span>
+                    <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-slate-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Investment &amp; DCA Parameters</span>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="copyShareLink()" id="btnShare" title="Copia link con i parametri attuali" class="text-[11px] font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-none border border-emerald-200 transition flex items-center gap-1 cursor-pointer">
-                            <span></span> <span id="btnShareText">Condividi</span>
+                        <button type="button" onclick="copyShareLink()" id="btnShare" title="Copy shareable link" class="text-[11px] font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-none border border-emerald-200 transition flex items-center gap-1 cursor-pointer">
+                            <span></span> <span id="btnShareText">Share</span>
                         </button>
-                        <button type="button" onclick="resetDefaults()" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800">Reimposta</button>
+                        <button type="button" onclick="resetDefaults()" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800">Reset</button>
                     </div>
                 </span>
 
                 <!-- Capitale Iniziale -->
                 <div>
                     <div class="flex justify-between items-center mb-1">
-                        <label id="labelInitial" class="text-xs font-bold text-slate-700">Capitale Iniziale (<span class="currencySymbol">$</span>)</label>
-                        <span id="badgeInitial" class="text-xs font-bold font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">5.000 $</span>
+                        <label id="labelInitial" class="text-xs font-bold text-slate-700">Initial Deposit (<span class="currencySymbol">$</span>)</label>
+                        <span id="badgeInitial" class="text-xs font-bold font-mono tabular-nums text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">$5,000</span>
                     </div>
-                    <input type="number" inputmode="decimal" id="inputInitial" value="5000" min="0" max="10000000" step="500" oninput="syncFromInput('Initial')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="number" inputmode="decimal" id="inputInitial" value="5000" min="0" max="10000000" step="500" oninput="syncFromInput('Initial')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono tabular-nums text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <input type="range" id="rangeInitial" min="0" max="50000" step="500" value="5000" oninput="syncFromRange('Initial')" class="w-full mt-2 accent-emerald-600 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
                         <button type="button" onclick="setInitial(0)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">0</button>
-                        <button type="button" onclick="setInitial(2000)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">2.000</button>
-                        <button type="button" onclick="setInitial(5000)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">5.000</button>
-                        <button type="button" onclick="setInitial(10000)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">10.000</button>
+                        <button type="button" onclick="setInitial(2000)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">$2,000</button>
+                        <button type="button" onclick="setInitial(5000)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">$5,000</button>
+                        <button type="button" onclick="setInitial(10000)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">$10,000</button>
                     </div>
                 </div>
 
                 <!-- Versamento Mensile (PAC) -->
                 <div>
                     <div class="flex justify-between items-center mb-1">
-                        <label id="labelMonthly" class="text-xs font-bold text-slate-700">Versamento Ricorrente Mensile (<span class="currencySymbol">$</span>)</label>
-                        <span id="badgeMonthly" class="text-xs font-bold font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">250 $/ mese</span>
+                        <label id="labelMonthly" class="text-xs font-bold text-slate-700">Monthly Contribution (<span class="currencySymbol">$</span>)</label>
+                        <span id="badgeMonthly" class="text-xs font-bold font-mono tabular-nums text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">$250 / mo</span>
                     </div>
-                    <input type="number" inputmode="decimal" id="inputMonthly" value="250" min="0" max="100000" step="50" oninput="syncFromInput('Monthly')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="number" inputmode="decimal" id="inputMonthly" value="250" min="0" max="100000" step="50" oninput="syncFromInput('Monthly')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono tabular-nums text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <input type="range" id="rangeMonthly" min="0" max="2500" step="50" value="250" oninput="syncFromRange('Monthly')" class="w-full mt-2 accent-emerald-600 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
                         <button type="button" onclick="setMonthly(100)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">100</button>
                         <button type="button" onclick="setMonthly(250)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">250</button>
                         <button type="button" onclick="setMonthly(500)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">500</button>
-                        <button type="button" onclick="setMonthly(1000)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">1.000</button>
+                        <button type="button" onclick="setMonthly(1000)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">$1,000</button>
                     </div>
                 </div>
 
                 <!-- Orizzonte Temporale Anni -->
                 <div>
                     <div class="flex justify-between items-center mb-1">
-                        <label id="labelYears" class="text-xs font-bold text-slate-700">Orizzonte Temporale (Anni)</label>
-                        <span id="badgeYears" class="text-xs font-bold font-mono text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">20 anni</span>
+                        <label id="labelYears" class="text-xs font-bold text-slate-700">Investment Horizon (Years)</label>
+                        <span id="badgeYears" class="text-xs font-bold font-mono tabular-nums text-slate-800 bg-slate-100 px-2 py-0.5 rounded-none border border-slate-200">20 yrs</span>
                     </div>
-                    <input type="number" inputmode="decimal" id="inputYears" value="20" min="1" max="50" step="1" oninput="syncFromInput('Years')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="number" inputmode="decimal" id="inputYears" value="20" min="1" max="50" step="1" oninput="syncFromInput('Years')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono tabular-nums text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <input type="range" id="rangeYears" min="1" max="40" step="1" value="20" oninput="syncFromRange('Years')" class="w-full mt-2 accent-emerald-600 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
-                        <button type="button" onclick="setYears(10)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">10a</button>
-                        <button type="button" onclick="setYears(15)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">15a</button>
-                        <button type="button" onclick="setYears(20)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">20a</button>
-                        <button type="button" onclick="setYears(30)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">30a</button>
+                        <button type="button" onclick="setYears(10)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">10y</button>
+                        <button type="button" onclick="setYears(15)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">15y</button>
+                        <button type="button" onclick="setYears(20)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">20y</button>
+                        <button type="button" onclick="setYears(30)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">30y</button>
                     </div>
                 </div>
 
                 <!-- Rendimento Medio Annuo Stimato % -->
                 <div>
                     <div class="flex justify-between items-center mb-1">
-                        <label id="labelReturn" class="text-xs font-bold text-slate-700">Rendimento Medio Annuo Stimato (%)</label>
-                        <span id="badgeReturn" class="text-xs font-bold font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">7.00 %</span>
+                        <label id="labelReturn" class="text-xs font-bold text-slate-700">Expected Annual Return (%)</label>
+                        <span id="badgeReturn" class="text-xs font-bold font-mono tabular-nums text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">7.00 %</span>
                     </div>
-                    <input type="number" inputmode="decimal" id="inputReturn" value="7.00" min="0.1" max="25.0" step="0.25" oninput="syncFromInput('Return')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="number" inputmode="decimal" id="inputReturn" value="7.00" min="0.1" max="25.0" step="0.25" oninput="syncFromInput('Return')" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-none font-bold font-mono tabular-nums text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     <input type="range" id="rangeReturn" min="1.0" max="15.0" step="0.25" value="7.00" oninput="syncFromRange('Return')" class="w-full mt-2 accent-emerald-600 cursor-pointer">
                     <div class="grid grid-cols-4 gap-1 mt-1 text-[10px] font-bold no-print">
-                        <button type="button" onclick="setReturn(4.0)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">4% (Prud.)</button>
-                        <button type="button" onclick="setReturn(6.0)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">6% (Bil.)</button>
-                        <button type="button" onclick="setReturn(8.0)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">8% (Azion.)</button>
+                        <button type="button" onclick="setReturn(4.0)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">4% (Cons.)</button>
+                        <button type="button" onclick="setReturn(6.0)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">6% (Bal.)</button>
+                        <button type="button" onclick="setReturn(8.0)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">8% (Eq.)</button>
                         <button type="button" onclick="setReturn(10.0)" class="py-1 bg-slate-100 hover:bg-slate-200 rounded-none text-slate-700 transition">10% (S&P)</button>
                     </div>
                 </div>
@@ -1546,15 +1546,15 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 <div class="bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900 rounded-none p-5 text-white shadow-md relative overflow-hidden card-box">
                     <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <span id="labelFinalAmount" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-200 block">Capitale Finale Accumulato</span>
-                            <div class="text-3xl sm:text-4xl font-black font-mono tracking-tight text-white mt-1" id="resFinalAmount">
+                            <span id="labelFinalAmount" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-200 block">Projected Future Balance</span>
+                            <div class="text-3xl sm:text-4xl font-black font-mono tabular-nums tracking-tight text-white mt-1" id="resFinalAmount">
                                 151.785 $</div>
-                            <span class="text-xs text-emerald-100/90 mt-0.5 block" id="resGrowthMultiplier">2.3x il capitale versato</span>
+                            <span class="text-xs text-emerald-100/90 mt-0.5 block" id="resGrowthMultiplier">2.3x total principal invested</span>
                         </div>
                         <div class="bg-white/10 backdrop-blur-xs p-3 rounded-none border border-white/20 text-right sm:text-right shrink-0">
-                            <span id="labelPassiveIncome" class="text-[10px] uppercase font-bold text-emerald-200 block">Rendita Perpetua (Regola 4%)</span>
-                            <div class="text-xl font-black font-mono text-white mt-0.5" id="resPassiveIncome">506 $/ mese</div>
-                            <span class="text-[10px] font-semibold text-emerald-100">Prelievo sicuro annuo</span>
+                            <span id="labelPassiveIncome" class="text-[10px] uppercase font-bold text-emerald-200 block">Safe Monthly Income (4% Rule)</span>
+                            <div class="text-xl font-black font-mono tabular-nums text-white mt-0.5" id="resPassiveIncome">506 $/ mese</div>
+                            <span class="text-[10px] font-semibold text-emerald-100">Annual safe withdrawal</span>
                         </div>
                     </div>
                 </div>
@@ -1562,35 +1562,35 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 <!-- Secondary Metrics Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="bg-white rounded-none p-3.5 border border-slate-200 shadow-2xs card-box">
-                        <span id="labelTotalDeposits" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Capitale Versato da Te</span>
-                        <div class="text-lg font-black font-mono text-slate-900 mt-1" id="resTotalDeposits">65.000 $</div>
-                        <span class="text-[10px] text-slate-500" id="resInitialVsPac">5k iniziale + 60k versamenti</span>
+                        <span id="labelTotalDeposits" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Total Principal Contributed</span>
+                        <div class="text-lg font-black font-mono tabular-nums text-slate-900 mt-1" id="resTotalDeposits">65.000 $</div>
+                        <span class="text-[10px] text-slate-500" id="resInitialVsPac">$5k initial + $60k DCA</span>
                     </div>
 
                     <div class="bg-white rounded-none p-3.5 border border-slate-200 shadow-2xs card-box">
-                        <span id="labelTotalGains" class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">Interessi Guadagnati (Compound)</span>
-                        <div class="text-lg font-black font-mono text-emerald-700 mt-1" id="resTotalGains">+86.785 $</div>
-                        <span class="text-[10px] text-slate-500" id="resGainsShare">57.2% del patrimonio finale</span>
+                        <span id="labelTotalGains" class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">Compound Growth Earned</span>
+                        <div class="text-lg font-black font-mono tabular-nums text-emerald-700 mt-1" id="resTotalGains">+86.785 $</div>
+                        <span class="text-[10px] text-slate-500" id="resGainsShare">57.2% of total portfolio</span>
                     </div>
                 </div>
 
                 <!-- SVG Exponential Growth Curve Chart -->
-                <div class="bg-slate-900 text-white rounded-none p-4 shadow-sm space-y-3 card-box">
+                <div class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 rounded-none p-4 shadow-2xs space-y-3 card-box">
                     <div class="flex items-center justify-between text-xs">
                         <span class="font-bold flex items-center gap-1.5">
-                            <span></span> Curva di Crescita (Capitale Versato vs Interesse Composto)
+                            Growth Trajectory (Principal vs. Compound Interest)
                         </span>
-                        <div class="flex items-center gap-3 text-[10px] font-mono">
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-slate-400 rounded-xs"></span> Versamenti</span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-500 rounded-xs"></span> Montante Totale</span>
+                        <div class="flex items-center gap-3 text-[10px] font-mono tabular-nums">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-slate-400 rounded-none"></span> Principal</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-500 rounded-none"></span> Total Balance</span>
                         </div>
                     </div>
 
                     <div class="w-full overflow-hidden">
                         <svg id="compoundSvg" class="w-full h-44" viewBox="0 0 520 200" preserveAspectRatio="none"></svg>
                     </div>
-                    <p class="text-[10px] text-slate-400 text-center font-mono">
-                        L'area verde rappresenta la ricchezza creata esclusivamente dagli interessi reinvestiti che generano a loro volta nuovi interessi (effetto valanga).
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center font-mono tabular-nums">
+                        The green area shows wealth created purely by reinvested compound returns over time.
                     </p>
                 </div>
 
@@ -1598,28 +1598,21 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 <div class="bg-white rounded-none border border-slate-200 shadow-2xs overflow-hidden card-box">
                     <div class="p-3.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between flex-wrap gap-2">
                         <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                            <span></span> Tabella di Crescita Annuale
+                            Annual Growth Breakdown
                         </span>
-                        <div class="flex items-center gap-2 no-print">
-                            <button type="button" onclick="exportPacCsv()" class="text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-none font-bold flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Scarica piano di accumulo in formato CSV/Excel">
-                                <span></span> Esporta CSV
-                            </button>
-                            <button type="button" onclick="window.print()" class="text-xs text-slate-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 px-2.5 py-1 rounded-none font-bold flex items-center gap-1 transition shadow-2xs cursor-pointer">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Stampa
-                            </button>
-                        </div>
+
                     </div>
                     <div class="max-h-56 overflow-y-auto">
                         <table class="w-full text-xs text-left">
                             <thead class="bg-slate-50 text-[10px] font-bold text-slate-500 uppercase sticky top-0 border-b border-slate-200">
                                 <tr>
-                                    <th class="p-2">Anno</th>
-                                    <th class="p-2 text-right">Versato</th>
-                                    <th class="p-2 text-right">Interessi Anno</th>
-                                    <th class="p-2 text-right">Patrimonio</th>
+                                    <th class="p-2">Year</th>
+                                    <th class="p-2 text-right">Contributed</th>
+                                    <th class="p-2 text-right">Annual Interest</th>
+                                    <th class="p-2 text-right">Total Balance</th>
                                 </tr>
                             </thead>
-                            <tbody id="tableBody" class="divide-y divide-slate-100 font-mono text-[11px]">
+                            <tbody id="tableBody" class="divide-y divide-slate-100 font-mono tabular-nums text-[11px]">
                                 <!-- Generato via JS -->
                             </tbody>
                         </table>
@@ -1631,7 +1624,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             <!-- Twin Action Buttons (OmniFinance Standard) -->
             <!-- Action Buttons: Export CSV, Print, Copy (Sharp Precision Grid) -->
             <div class="grid grid-cols-3 gap-1.5 sm:gap-2 pt-3 no-print w-full">
-                <button type="button" onclick="triggerUniversalExport(this)" class="h-[36px] px-1 sm:px-3 bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-700 hover:border-slate-900 text-[#0F172A] dark:text-slate-100 text-[11px] sm:text-[12px] font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition cursor-pointer truncate" style="border-radius: 0px;" title="Export data to CSV">
+                <button type="button" onclick="exportPacCsv()" class="h-[36px] px-1 sm:px-3 bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-700 hover:border-slate-900 text-[#0F172A] dark:text-slate-100 text-[11px] sm:text-[12px] font-semibold flex items-center justify-center gap-1 sm:gap-1.5 transition cursor-pointer truncate" style="border-radius: 0px;" title="Export data to CSV">
                     <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     <span class="truncate">Export CSV</span>
                 </button>
@@ -1654,7 +1647,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             </div>
             <p>
                 La formula utilizzata per il montante futuro con versamenti mensili costanti a capitalizzazione composta è:
-                <span class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">M = C × (1 + r)^n + PMT × [((1 + r)^n - 1) / r]</span>.
+                <span class="font-mono tabular-nums bg-white px-1.5 py-0.5 rounded-none border border-slate-200">M = C × (1 + r)^n + PMT × [((1 + r)^n - 1) / r]</span>.
             </p>
             <p>
                 I risultati visualizzati sono puramente teorici, didattici ed estimativi. <strong>Non costituiscono in alcun modo consulenza finanziaria, raccomandazione d'investimento personalizzata o offerta di servizi finanziari</strong> ai sensi del D.Lgs. 58/1998 (TUF) e del regolamento intermediari Consob. I rendimenti passati dei mercati finanziari non sono garanzia di rendimenti futuri. Il simulatore assume un rendimento costante annuo non volatile; nella realtà i mercati azionari e obbligazionari subiscono fluttuazioni, drawdown e perdite di capitale. La simulazione non tiene conto di imposte sulle plusvalenze (capital gain al 26% o 12,5% sui titoli di stato), imposta di bollo sul dossier titoli (0,20% annuo), costi di gestione degli strumenti (TER/ETF) o impatto dell'inflazione sul potere d'acquisto reale.
@@ -1748,7 +1741,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                                 SLOT SPONSOR TECNICO • OMNIFINANCE
                             </span>
                             <span id="sponsorBannerAvail" class="text-[10px] font-bold text-slate-500 flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Postazione Esclusiva Disponibile
+                                <span class="w-1.5 h-1.5 rounded-none bg-emerald-500 animate-pulse"></span> Exclusive Placement Available
                             </span>
                         </div>
                         <h4 id="sponsorBannerTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
@@ -1953,7 +1946,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                             <span class="font-bold text-white text-[11px] block truncate">DorsoFacile</span>
                             <span class="text-[9px] text-rose-200 block truncate">Spessore & KDP</span>
                         </div></div>
-                        <span class="text-[9px] px-1.5 py-0.5 bg-black/40 text-rose-300 font-mono font-bold rounded-none shrink-0">KDP</span>
+                        <span class="text-[9px] px-1.5 py-0.5 bg-black/40 text-rose-300 font-mono tabular-nums font-bold rounded-none shrink-0">KDP</span>
                     </a>
                     <a href="/dpi" class="p-2 sm:p-2.5 rounded-none bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-500 flex items-center justify-between transition group">
                         <div class="flex items-center gap-2 min-w-0 pr-1"><span class="w-4 h-4 bg-rose-600 text-white flex items-center justify-center p-0.5 shrink-0 rounded-none" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="0"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><div class="min-w-0">
@@ -2202,7 +2195,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
 
 
     <script>
-        const TRANSLATIONS = {"it": {"badge": "SIMULATORE PAC & INTERESSE COMPOSTO", "hero_title": "Calcolo Interesse Composto & Montante Futuro", "hero_desc": "Simula la crescita esponenziale del tuo capitale reinvestito con versamenti periodici (Piano di Accumulo del Capitale). Calcola la rendita passiva mensile sostenibile con la Regola del 4% (FIRE) ed esporta il piano in CSV.", "input_initial": "Capitale Iniziale", "input_monthly": "Versamento Periodico (Mensile)", "input_years": "Orizzonte Temporale (Anni)", "input_rate": "Rendimento Annuo Stimato (%)", "res_final_balance": "Montante Finale Maturato", "res_total_invested": "Totale Versato (Capitale Proprio)", "res_total_interest": "Interessi Composti Generati", "res_fire_monthly": "Rendita Passiva Mensile (Regola 4%)", "res_multiplier": "Moltiplicatore del Capitale", "chart_title": "Evoluzione del Patrimonio nel Tempo", "col_year": "Anno", "col_invested": "Capitale Versato", "col_interest": "Interessi Maturati", "col_balance": "Montante a Fine Anno", "csv_export": "Esporta Tabella di Crescita (CSV)", "print_btn": "Stampa / Salva PDF", "faq_title": "Domande Frequenti su PAC e Rendimento Composto", "faq1_q": "Perché l'interesse composto è definito un'arma finanziaria?", "faq1_a": "Perché gli interessi guadagnati in ciascun periodo vengono automaticamente reinvestiti producendo a loro volta nuovi interessi, generando una curva di crescita esponenziale nel lungo termine.", "faq2_q": "Quali sono i vantaggi di un PAC (Piano di Accumulo)?", "faq2_a": "Il PAC mitiga la volatilità di mercato mediante il dollar-cost averaging (DCA): acquistando quote regolarmente a prezzi diversi, si abbassa il prezzo medio di carico riducendo lo stress emotivo.", "faq3_q": "Cos'è la Regola del 4% per la rendita passiva?", "faq3_a": "Derivata dal celebre Trinity Study, indica che prelevando annualmente il 4% del proprio portafoglio finanziario diversificato, il capitale ha una probabilità statistica superiore al 95% di durare oltre 30 anni.", "faq4_q": "Come incide l'orizzonte temporale sui risultati?", "faq4_a": "Il tempo è il fattore più determinante nell'interesse composto: allungare l'investimento di soli 5 o 10 anni può raddoppiare o triplicare il montante finale rispetto al capitale versato."}, "en": {"badge": "COMPOUND INTEREST & DCA SIMULATOR", "hero_title": "Compound Interest & Future Wealth Calculator", "hero_desc": "Model exponential wealth accumulation through systematic recurring contributions (Dollar-Cost Averaging). Project sustainable passive monthly income using the 4% FIRE Rule and download your schedule as CSV.", "input_initial": "Initial Starting Balance", "input_monthly": "Recurring Monthly Deposit", "input_years": "Investment Horizon (Years)", "input_rate": "Estimated Annual Return (%)", "res_final_balance": "Total Future Balance", "res_total_invested": "Principal Contributed (Deposits)", "res_total_interest": "Compound Growth Earned", "res_fire_monthly": "Monthly Passive Income (4% Rule)", "res_multiplier": "Capital Multiplier", "chart_title": "Portfolio Growth Trajectory Over Time", "col_year": "Year", "col_invested": "Total Invested", "col_interest": "Accumulated Interest", "col_balance": "End-of-Year Balance", "csv_export": "Export Growth Schedule (CSV)", "print_btn": "Print / Save PDF", "faq_title": "Frequently Asked Questions on Compound Interest", "faq1_q": "Why is compound interest called exponential?", "faq1_a": "Because returns earned in each period are continuously reinvested, generating further returns on top of past earnings, leading to dramatic snowballing over decades.", "faq2_q": "What are the main benefits of systematic DCA investing?", "faq2_a": "Dollar-Cost Averaging cushions market timing risks by acquiring assets regularly at varying market valuations, smoothing your average cost basis and building discipline.", "faq3_q": "What is the 4% Rule for safe retirement withdrawal?", "faq3_a": "Established by the famous Trinity Study, withdrawing 4% annually from a balanced portfolio historically carries an over 95% probability of lasting at least 30 years without capital exhaustion.", "faq4_q": "How much does time affect compound interest?", "faq4_a": "Time is the paramount driver: compounding grows disproportionately in its latter stages. Extending an investment by 5 to 10 years can easily double your accumulated wealth."}, "es": {"badge": "SIMULADOR DE INTERÉS COMPUESTO Y PLAN DE AHORRO", "hero_title": "Cálculo de Interés Compuesto y Capital Futuro", "hero_desc": "Simula el crecimiento exponencial de tu patrimonio con aportaciones periódicas sistemáticas (DCA). Proyecta tu renta pasiva mensual con la Regla del 4% (FIRE) y descarga la tabla en CSV.", "input_initial": "Capital Inicial", "input_monthly": "Aportación Periódica Mensual", "input_years": "Horizonte Temporal (Años)", "input_rate": "Rentabilidad Anual Estimada (%)", "res_final_balance": "Capital Final Acumulado", "res_total_invested": "Total Aportado (Fondos Propios)", "res_total_interest": "Intereses Compuestos Generados", "res_fire_monthly": "Renta Pasiva Mensual (Regla 4%)", "res_multiplier": "Multiplicador de Capital", "chart_title": "Evolución del Patrimonio en el Tiempo", "col_year": "Año", "col_invested": "Capital Aportado", "col_interest": "Intereses Acumulados", "col_balance": "Saldo al Cierre del Año", "csv_export": "Exportar Tabla de Crecimiento (CSV)", "print_btn": "Imprimir / Guardar PDF", "faq_title": "Preguntas Frecuentes sobre Interés Compuesto", "faq1_q": "¿Por qué el interés compuesto es tan poderoso?", "faq1_a": "Porque los rendimientos obtenidos en cada ciclo se reinvierten automáticamente, generando nuevos beneficios adicionales y acelerando el crecimiento patrimonial exponencialmente.", "faq2_q": "¿Cuáles son las ventajas de las aportaciones periódicas?", "faq2_a": "Invertir periódicamente promedia el coste de adquisición (DCA), evitando intentar adivinar los momentos óptimos de entrada al mercado y reduciendo drásticamente la volatilidad percibida.", "faq3_q": "¿Qué es la Regla del 4% de renta pasiva?", "faq3_a": "Proviene del Estudio Trinity: retirar un 4% anual del valor de una cartera diversificada ofrece una probabilidad histórica superior al 95% de mantener el capital durante al menos 30 años.", "faq4_q": "¿Cómo afecta el horizonte temporal al resultado?", "faq4_a": "El tiempo es el factor más determinante: mantener la inversión 5 o 10 años adicionales suele duplicar o triplicar el beneficio acumulado respecto a las aportaciones realizadas."}, "fr": {"badge": "SIMULATEUR D'INTÉRÊTS COMPOSÉS & PLAN D'ÉPARGNE", "hero_title": "Calcul des Intérêts Composés & Capital Futur", "hero_desc": "Simulez la croissance exponentielle de votre épargne via des versements réguliers programmés. Évaluez votre rente passive mensuelle avec la règle des 4% (FIRE) et exportez vos données en CSV.", "input_initial": "Capital Initial", "input_monthly": "Versement Périodique Mensuel", "input_years": "Horizon de Placement (Années)", "input_rate": "Rendement Annuel Estimé (%)", "res_final_balance": "Capital Final Reconstitué", "res_total_invested": "Total des Versements Effectués", "res_total_interest": "Gains Générés par les Intérêts", "res_fire_monthly": "Rente Passive Mensuelle (Règle 4%)", "res_multiplier": "Multiplicateur de Capital", "chart_title": "Évolution du Patrimoine au Fil du Temps", "col_year": "Année", "col_invested": "Versements Cumulés", "col_interest": "Intérêts Cumulés", "col_balance": "Capital en Fin d'Année", "csv_export": "Exporter les Résultats (CSV)", "print_btn": "Imprimer / Sauvegarder PDF", "faq_title": "Questions Fréquentes sur l'Intérêt Composé", "faq1_q": "Pourquoi parle-t-on d'effet boule de neige financier ?", "faq1_a": "Car les intérêts perçus chaque période s'ajoutent au capital et génèrent eux-mêmes des intérêts futurs, transformant une progression linéaire en croissance exponentielle.", "faq2_q": "Quels sont les atouts d'un investissement programmé (DCA) ?", "faq2_a": "L'investissement périodique régulier lisse le prix de revient moyen des actifs acquis, élimine le piège émotionnel du market timing et automatise la discipline d'épargne.", "faq3_q": "En quoi consiste la règle des 4% pour la retraite ?", "faq3_a": "Issue de l'étude Trinity, elle démontre qu'un retrait annuel de 4% ajusté de l'inflation préserve statistiquement un portefeuille diversifié sur une période de 30 ans et plus.", "faq4_q": "Quelle est l'influence de la durée sur le capital ?", "faq4_a": "Le temps est le principal moteur : les dernières années d'un investissement à long terme produisent les gains les plus massifs grâce à la puissance des intérêts capitalisés."}, "de": {"badge": "ZINSESZINS & ETF-SPARPLAN RECHNER", "hero_title": "Zinseszins & Vermögensaufbau Online Berechnen", "hero_desc": "Simulieren Sie exponentielles Vermögenswachstum durch regelmäßige Sparraten (Cost-Average-Effekt). Berechnen Sie Ihre monatliche finanzielle Freiheit nach der 4%-Regel (FIRE) und exportieren Sie die Daten als CSV.", "input_initial": "Anfangskapital", "input_monthly": "Monatliche Sparrate", "input_years": "Anlagehorizont in Jahren", "input_rate": "Erwartete jährliche Rendite (%)", "res_final_balance": "Endvermögen Gesamtsumme", "res_total_invested": "Eigene Einzahlungen Gesamt", "res_total_interest": "Erwirtschaftete Zinserträge", "res_fire_monthly": "Monatliche Entnahmerente (4%-Regel)", "res_multiplier": "Vermögens-Multiplikator", "chart_title": "Vermögensentwicklung über den Anlagezeitraum", "col_year": "Jahr", "col_invested": "Eingezahltes Kapital", "col_interest": "Zinsgewinn Kumuliert", "col_balance": "Vermögen zum Jahresende", "csv_export": "Vermögensübersicht Exportieren (CSV)", "print_btn": "Drucken / PDF Speichern", "faq_title": "Häufig Gestellte Fragen zum Zinseszinseffekt", "faq1_q": "Warum ist der Zinseszinseffekt so wirkungsvoll?", "faq1_a": "Weil erwirtschaftete Renditen sofort wiederangelegt werden und in den Folgejahren selbst neue Erträge abwerfen, was langfristig zu exponentiellem Vermögenswachstum führt.", "faq2_q": "Welche Vorzüge bietet ein monatlicher Sparplan (DCA)?", "faq2_a": "Ein Sparplan glättet Kursschwankungen über den Durchschnittskosteneffekt, verhindert fatale Fehlentscheidungen beim Market-Timing und automatisiert den Vermögensaufbau.", "faq3_q": "Was besagt die 4%-Regel für finanzielle Freiheit?", "faq3_a": "Laut der Trinity-Studie kann ein diversifiziertes Wertpapierportfolio jährliche Entnahmen von 4% inflationsbereinigt mit über 95% historischer Sicherheit mindestens 30 Jahre lang überstehen.", "faq4_q": "Wie stark beeinflusst die Laufzeit das Endergebnis?", "faq4_a": "Zeit ist der größte Hebel: Die stärkste Wachstumsdynamik entfaltet sich in den späten Jahren. Schon 5 bis 10 Jahre längeres Sparen können das Endvermögen vervielfachen."}, "pt": {"badge": "SIMULADOR DE JUROS COMPOSTOS & PLANO DE POUPANÇA", "hero_title": "Cálculo de Juros Compostos e Capital Futuro", "hero_desc": "Simule a valorização exponencial do seu património com reforços periódicos regulares (PPA / DCA). Estime o seu rendimento passivo mensal com a Regra dos 4% (FIRE) e descarregue a projeção em CSV.", "input_initial": "Capital Inicial", "input_monthly": "Reforço Mensal Programado", "input_years": "Horizonte Temporal (Anos)", "input_rate": "Rentabilidade Anual Estimada (%)", "res_final_balance": "Montante Final Acumulado", "res_total_invested": "Total Investido (Capital Próprio)", "res_total_interest": "Juros Compostos Gerados", "res_fire_monthly": "Renda Passiva Mensal (Regra 4%)", "res_multiplier": "Multiplicador de Capital", "chart_title": "Evolução Patrimonial ao Longo do Tempo", "col_year": "Ano", "col_invested": "Capital Investido", "col_interest": "Juros Acumulados", "col_balance": "Saldo no Final do Ano", "csv_export": "Exportar Tabela de Crescimento (CSV)", "print_btn": "Imprimir / Guardar PDF", "faq_title": "Perguntas Frequentes sobre Juros Compostos", "faq1_q": "Por que razão os juros compostos são tão poderosos?", "faq1_a": "Porque os ganhos de cada período são automaticamente reinvestidos, gerando novos juros sobre os juros anteriores numa trajetória de crescimento exponencial a longo prazo.", "faq2_q": "Quais as vantagens de investir com entregas periódicas?", "faq2_a": "O investimento periódico atenua o risco de momento (Dollar-Cost Averaging), reduzindo o preço médio por unidade e eliminando o stress da volatilidade diária dos mercados.", "faq3_q": "O que representa a Regra dos 4% para a independência financeira?", "faq3_a": "Derivada do Estudo Trinity, comprova que retirar anualmente 4% de uma carteira diversificada confere uma probabilidade superior a 95% de manter o capital por mais de 30 anos.", "faq4_q": "Qual o impacto do tempo no resultado financeiro?", "faq4_a": "O tempo é a variável mais determinante: manter o investimento ativo por mais 5 ou 10 anos pode duplicar ou triplicar o património final acumulado."}};
+        const TRANSLATIONS = {"en": {"badge": "COMPOUND INTEREST & DCA SIMULATOR", "hero_title": "Compound Interest & Future Wealth Calculator", "hero_desc": "Model exponential wealth accumulation through systematic recurring contributions (Dollar-Cost Averaging). Project sustainable passive monthly income using the 4% FIRE Rule and download your schedule as CSV.", "input_initial": "Initial Starting Balance", "input_monthly": "Recurring Monthly Deposit", "input_years": "Investment Horizon (Years)", "input_rate": "Estimated Annual Return (%)", "res_final_balance": "Total Future Balance", "res_total_invested": "Principal Contributed (Deposits)", "res_total_interest": "Compound Growth Earned", "res_fire_monthly": "Monthly Passive Income (4% Rule)", "res_multiplier": "Capital Multiplier", "chart_title": "Portfolio Growth Trajectory Over Time", "col_year": "Year", "col_invested": "Total Invested", "col_interest": "Accumulated Interest", "col_balance": "End-of-Year Balance", "csv_export": "Export Growth Schedule (CSV)", "print_btn": "Print / Save PDF", "faq_title": "Frequently Asked Questions on Compound Interest", "faq1_q": "Why is compound interest called exponential?", "faq1_a": "Because returns earned in each period are continuously reinvested, generating further returns on top of past earnings, leading to dramatic snowballing over decades.", "faq2_q": "What are the main benefits of systematic DCA investing?", "faq2_a": "Dollar-Cost Averaging cushions market timing risks by acquiring assets regularly at varying market valuations, smoothing your average cost basis and building discipline.", "faq3_q": "What is the 4% Rule for safe retirement withdrawal?", "faq3_a": "Established by the famous Trinity Study, withdrawing 4% annually from a balanced portfolio historically carries an over 95% probability of lasting at least 30 years without capital exhaustion.", "faq4_q": "How much does time affect compound interest?", "faq4_a": "Time is the paramount driver: compounding grows disproportionately in its latter stages. Extending an investment by 5 to 10 years can easily double your accumulated wealth."}, "it": {"badge": "SIMULATORE PAC & INTERESSE COMPOSTO", "hero_title": "Calcolo Interesse Composto & Montante Futuro", "hero_desc": "Simula la crescita esponenziale del tuo capitale reinvestito con versamenti periodici (Piano di Accumulo del Capitale). Calcola la rendita passiva mensile sostenibile con la Regola del 4% (FIRE) ed esporta il piano in CSV.", "input_initial": "Capitale Iniziale", "input_monthly": "Versamento Periodico (Mensile)", "input_years": "Investment Horizon (Years)", "input_rate": "Rendimento Annuo Stimato (%)", "res_final_balance": "Montante Finale Maturato", "res_total_invested": "Totale Versato (Capitale Proprio)", "res_total_interest": "Interessi Composti Generati", "res_fire_monthly": "Rendita Passiva Mensile (Regola 4%)", "res_multiplier": "Moltiplicatore del Capitale", "chart_title": "Evoluzione del Patrimonio nel Tempo", "col_year": "Anno", "col_invested": "Capitale Versato", "col_interest": "Interessi Maturati", "col_balance": "Montante a Fine Anno", "csv_export": "Esporta Tabella di Crescita (CSV)", "print_btn": "Stampa / Salva PDF", "faq_title": "Domande Frequenti su PAC e Rendimento Composto", "faq1_q": "Perché l'interesse composto è definito un'arma finanziaria?", "faq1_a": "Perché gli interessi guadagnati in ciascun periodo vengono automaticamente reinvestiti producendo a loro volta nuovi interessi, generando una curva di crescita esponenziale nel lungo termine.", "faq2_q": "Quali sono i vantaggi di un PAC (Piano di Accumulo)?", "faq2_a": "Il PAC mitiga la volatilità di mercato mediante il dollar-cost averaging (DCA): acquistando quote regolarmente a prezzi diversi, si abbassa il prezzo medio di carico riducendo lo stress emotivo.", "faq3_q": "Cos'è la Regola del 4% per la rendita passiva?", "faq3_a": "Derivata dal celebre Trinity Study, indica che prelevando annualmente il 4% del proprio portafoglio finanziario diversificato, il capitale ha una probabilità statistica superiore al 95% di durare oltre 30 anni.", "faq4_q": "Come incide l'orizzonte temporale sui risultati?", "faq4_a": "Il tempo è il fattore più determinante nell'interesse composto: allungare l'investimento di soli 5 o 10 anni può raddoppiare o triplicare il montante finale rispetto al capitale versato."}};
 
         let currentLang = 'en';
 
@@ -2633,14 +2626,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="flex items-center gap-2">
                         ${TOOL_ICONS_JS[id] || `<span class="w-4 h-4 rounded-none ${tool.color} text-white flex items-center justify-center text-[10px] font-bold">●</span>`}
                         <span class="text-xs font-bold tracking-tight">${tool.name}</span>
-                        <span class="text-[9px] font-mono px-1.5 py-0.2 bg-blue-600 rounded text-white font-bold">Finestra Staccata</span>
+                        <span class="text-[9px] font-mono tabular-nums px-1.5 py-0.2 bg-blue-600 rounded-none text-white font-bold">Finestra Staccata</span>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="window.OmniMultiWindow.dockBack('${id}')" title="Riancora nella barra delle schede in alto" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-400 hover:text-white text-[11px] font-bold transition flex items-center gap-1">
+                        <button onclick="window.OmniMultiWindow.dockBack('${id}')" title="Riancora nella barra delle schede in alto" class="px-2 py-0.5 rounded-none bg-slate-800 hover:bg-slate-700 text-sky-400 hover:text-white text-[11px] font-bold transition flex items-center gap-1">
                             <span>⤶</span>
                             <span>Riancora</span>
                         </button>
-                        <button onclick="window.OmniMultiWindow.closeDetached('${id}')" title="Chiudi finestra" class="p-1 rounded hover:bg-rose-600 text-slate-300 hover:text-white transition text-xs font-bold">
+                        <button onclick="window.OmniMultiWindow.closeDetached('${id}')" title="Chiudi finestra" class="p-1 rounded-none hover:bg-rose-600 text-slate-300 hover:text-white transition text-xs font-bold">
                             ×
                         </button>
                     </div>
@@ -2649,7 +2642,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <iframe src="${(window.location.pathname.startsWith('/en/') && tool.url_en) ? ('/' + tool.url_en.replace(/^\/+/, '') + '.html') : ('/' + tool.url.replace(/^\/+/, '') + '.html')}" class="w-full flex-1 border-0"></iframe>
                     <!-- Resize grip bar at bottom -->
                     <div class="h-4 bg-slate-100 border-t border-slate-200/80 flex items-center justify-between px-2 text-[10px] text-slate-400 select-none">
-                        <span class="font-mono">Ridimensiona finestra trascinando i bordi</span>
+                        <span class="font-mono tabular-nums">Ridimensiona finestra trascinando i bordi</span>
                         <div class="window-resize-grip w-3.5 h-3.5 flex items-center justify-center cursor-se-resize text-slate-500 hover:text-slate-900 active:text-blue-600 transition" title="Trascina per ridimensionare larghezza e altezza">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 19H5m14-6H11m8-6H17"/></svg>
                         </div>
@@ -2788,7 +2781,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${iconMarkup}
                     <span class="truncate max-w-[100px] sm:max-w-[140px]">${tool.name}</span>
                 </a>
-                <button onclick="event.preventDefault(); event.stopPropagation(); window.OmniMultiWindow.detachTool('${id}')" title="Stacca in finestra affiancata" class="hover:text-amber-300 p-0.5 text-slate-300 hover:bg-slate-700/50 transition font-mono text-[10px]">
+                <button onclick="event.preventDefault(); event.stopPropagation(); window.OmniMultiWindow.detachTool('${id}')" title="Stacca in finestra affiancata" class="hover:text-amber-300 p-0.5 text-slate-300 hover:bg-slate-700/50 transition font-mono tabular-nums text-[10px]">
                     ↗
                 </button>
                 <button onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab text-[#94A3B8] hover:text-white hover:bg-rose-600/80 p-0.5 transition" style="border-radius: 0px;" title="Chiudi scheda">
@@ -3038,7 +3031,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Update Division-Contextualized Native Sponsor Banner (2 Languages: IT & EN)
             const SPONSOR_I18N = {
                 it: {
-                    avail: "Postazione Esclusiva Disponibile",
+                    avail: "Exclusive Placement Available",
                     cta: "Candida la tua Azienda",
                     building: {
                         badge: "SLOT SPONSOR TECNICO • OMNIBUILDING",
@@ -3087,7 +3080,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const dEl = document.getElementById("sponsorBannerDesc");
                 const cEl = document.getElementById("sponsorBannerCta");
                 if (bEl) bEl.textContent = spDiv.badge;
-                if (aEl) aEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${spLang.avail}`;
+                if (aEl) aEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-none bg-emerald-500 animate-pulse"></span> ${spLang.avail}`;
                 if (tEl) tEl.textContent = spDiv.title;
                 if (dEl) dEl.textContent = spDiv.desc;
                 if (cEl) cEl.textContent = spLang.cta;
@@ -3417,7 +3410,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function formatMoney(val) {
             const c = CURRENCIES[currentCurrency];
-            const formatted = Math.round(val).toLocaleString('it-IT');
+            const formatted = Math.round(val).toLocaleString('en-US');
             if (c.pos === 'before') {
                 return c.symbol + (c.space ? ' ' : '') + formatted;
             } else {
@@ -3478,28 +3471,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function calculateCompound() {
 
-            // US APY Calculation: APY = (1 + r/n)^n - 1
-            const rDec = annualRate / 100;
-            const nComp = 12; // Monthly compounding
-            const apyVal = (Math.pow(1 + (rDec / nComp), nComp) - 1) * 100;
-            const apyEl = document.getElementById('resApyVal');
-            if (apyEl) {
-                apyEl.textContent = `${apyVal.toFixed(2)}% APY`;
-            } else {
-                const rateBadge = document.getElementById('badgeRate') || document.getElementById('rateDisplay');
-                if (rateBadge && !document.getElementById('resApyBadge')) {
-                    const b = document.createElement('span');
-                    b.id = 'resApyBadge';
-                    b.className = 'text-[10px] text-emerald-800 bg-emerald-100 font-mono px-2 py-0.5 rounded-none ml-1 font-bold';
-                    b.textContent = `${apyVal.toFixed(2)}% APY`;
-                    rateBadge.parentNode.appendChild(b);
-                }
-            }
+
         
-            const initial = parseFloat(document.getElementById('inputInitial').value) || 0;
-            const monthly = parseFloat(document.getElementById('inputMonthly').value) || 0;
-            const years = parseInt(document.getElementById('inputYears').value) || 1;
-            const annualReturnPercent = parseFloat(document.getElementById('inputReturn').value) || 0;
+            const rawInit = parseFloat(document.getElementById('inputInitial').value);
+            const initial = isNaN(rawInit) || rawInit < 0 ? 0 : rawInit;
+            const rawMon = parseFloat(document.getElementById('inputMonthly').value);
+            const monthly = isNaN(rawMon) || rawMon < 0 ? 0 : rawMon;
+            const rawYrs = parseInt(document.getElementById('inputYears').value, 10);
+            const years = isNaN(rawYrs) || rawYrs < 1 ? 1 : Math.min(80, rawYrs);
+            const rawRet = parseFloat(document.getElementById('inputReturn').value);
+            const annualReturnPercent = isNaN(rawRet) ? 0 : Math.max(-99, rawRet);
 
             const rMonthly = Math.pow(1 + (annualReturnPercent / 100), 1 / 12) - 1; // Tasso equivalente mensile composto
 
@@ -3575,7 +3556,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const padB = 30;
             const padT = 20;
 
-            const maxVal = data[data.length - 1].total;
+            const maxVal = Math.max(1, data[data.length - 1].total);
             const usableW = W - padL - padR;
             const usableH = H - padB - padT;
 
@@ -3653,6 +3634,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            try { if (typeof trackToolEvent === 'function') trackToolEvent('pac_en', 'export_csv'); } catch(e) {}
             URL.revokeObjectURL(url);
         }
 
