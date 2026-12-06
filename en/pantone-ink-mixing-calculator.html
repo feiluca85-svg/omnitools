@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="google-site-verification" content="MRdbDm9lLhokeD3I0FOpUSOhNaF_2WaveKvu52FxtG4">
-    <title>CMYK Color Proofing & Bracketing Matrix | OmniGraph</title>
-    <meta name="description" content="Free CMYK color proofing and bracketing matrix generator for digital, offset, and roll-to-roll presses (A4, A3, SRA3). Print-ready vector PDF.">
+    <title>HEX to CMYK Color Converter &amp; Print Proofing Matrix (US Letter, 13×19 in)</title>
+    <meta name="description" content="Free HEX, RGB &amp; CMYK color converter and swatch bracketing matrix for US digital, offset, and roll presses (Letter 8.5×11 in, Tabloid 11×17 in, 13×19 in Super B; coated/uncoated basis weight).">
 
     <!-- Canonical & SEO Meta Tags -->
     <link rel="canonical" href="https://www.omnitoolslab.com/en/pantone-ink-mixing-calculator" />
@@ -88,7 +88,7 @@
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="CMYK Color Proofing & Bracketing Matrix | OmniGraph">
-    <meta property="og:description" content="Free CMYK color proofing and bracketing matrix generator for digital, offset, and roll-to-roll presses (A4, A3, SRA3). Print-ready vector PDF.">
+    <meta property="og:description" content="Free HEX, RGB &amp; CMYK color converter and swatch bracketing matrix for US digital, offset, and roll presses (Letter 8.5×11 in, Tabloid 11×17 in, 13×19 in Super B; coated/uncoated basis weight).">
         <meta property="og:image" content="https://www.omnitoolslab.com/og-building.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -259,7 +259,7 @@
         }
 
         /* --- TECHNICAL UI GLOBAL RULES (Task 1) --- */
-        input[type="number"], .font-mono, .result-val, [data-result] {
+        input[type="number"], .font-mono tabular-nums, .result-val, [data-result] {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -326,8 +326,8 @@
             border-color: #334155 !important;
             color: #e2e8f0 !important;
         }
-        html.omni-dark .no-print .font-mono[class*="bg-white"],
-        html.omni-dark .font-mono[class*="bg-white"] {
+        html.omni-dark .no-print .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .font-mono tabular-nums[class*="bg-white"] {
             background-color: #0f172a !important;
             border-color: #475569 !important;
             color: #38bdf8 !important;
@@ -350,23 +350,23 @@
             border-color: #334155 !important;
         }
                         /* Costola-specific glowing formula pills in dark mode */
-        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-amber-"] .font-mono,
-        html.omni-dark .no-print[class*="border-orange-"] .font-mono {
+        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-amber-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-orange-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(245, 158, 11, 0.45) !important;
             color: #fbbf24 !important;
         }
-        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-emerald-"] .font-mono,
-        html.omni-dark .no-print[class*="border-teal-"] .font-mono {
+        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-emerald-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-teal-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(16, 185, 129, 0.45) !important;
             color: #34d399 !important;
         }
-        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-rose-"] .font-mono,
-        html.omni-dark .no-print[class*="border-pink-"] .font-mono {
+        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-rose-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-pink-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(244, 63, 94, 0.45) !important;
             color: #fb7185 !important;
@@ -951,7 +951,7 @@
                 <div id="topNewToolDropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-none shadow-2xl border border-slate-200 z-50 p-2 space-y-2 text-left max-h-[82vh] overflow-y-auto">
                     <div class="px-2 pt-1 pb-0.5 border-b border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-slate-400 uppercase">
                         <span id="topDropChooseCalc">Scegli Calcolatore</span>
-                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono">22 Tool</span>
+                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono tabular-nums">22 Tool</span>
                     </div>
 
                     <!-- Category: OmniBuilding -->
@@ -968,7 +968,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                     <span class="nav-tool-name font-bold">RampaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">DM 236/89</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">DM 236/89</span>
             </a>
             
             <a href="/scale" data-nav-tool-id="scale" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -976,7 +976,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                     <span class="nav-tool-name font-bold">ScalaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Blondel</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Blondel</span>
             </a>
             
             <a href="/tubi" data-nav-tool-id="tubi" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -984,7 +984,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                     <span class="nav-tool-name font-bold">TubiFacili</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Scarichi</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Scarichi</span>
             </a>
             
             <a href="/tetto" data-nav-tool-id="tetto" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -992,7 +992,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                     <span class="nav-tool-name font-bold">TettoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Pendenza & Falda</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Pendenza & Falda</span>
             </a>
             
             <a href="/taglio" data-nav-tool-id="taglio" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1000,7 +1000,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                     <span class="nav-tool-name font-bold">TaglioOttimo</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Bin-Packing 1D</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Bin-Packing 1D</span>
             </a>
             
             <a href="/piastrelle" data-nav-tool-id="piastrelle" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1008,7 +1008,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Superfici & Posa</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Superfici & Posa</span>
             </a>
     </div>
 </details>
@@ -1027,7 +1027,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                     <span class="nav-tool-name font-bold">DorsoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Brossura</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Brossura</span>
             </a>
             
             <a href="/dpi" data-nav-tool-id="dpi" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1035,7 +1035,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                     <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">DPI / PPI</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">DPI / PPI</span>
             </a>
             
             <a href="/tinta" data-nav-tool-id="tinta" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1043,7 +1043,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                     <span class="nav-tool-name font-bold">TintaPerfetta</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Color Match</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Color Match</span>
             </a>
             
             <a href="/barcode" data-nav-tool-id="barcode" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1051,7 +1051,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                     <span class="nav-tool-name font-bold">OmniBarcode</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ISO/IEC 15420</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ISO/IEC 15420</span>
             </a>
             
             <a href="/copertura" data-nav-tool-id="copertura" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1059,7 +1059,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                     <span class="nav-tool-name font-bold">CoperturaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ISO 12647-2</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ISO 12647-2</span>
             </a>
             
             <a href="/resa" data-nav-tool-id="resa" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1067,7 +1067,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                     <span class="nav-tool-name font-bold">ResaCarta</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Fogli Macchina</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Fogli Macchina</span>
             </a>
     </div>
 </details>
@@ -1086,7 +1086,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                     <span class="nav-tool-name font-bold">MutuoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Finanziario</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Finanziario</span>
             </a>
             
             <a href="/pac" data-nav-tool-id="pac" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1094,7 +1094,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                     <span class="nav-tool-name font-bold">InteresseComposto</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Piano Accumulo</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Piano Accumulo</span>
             </a>
             
             <a href="/margine" data-nav-tool-id="margine" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1102,7 +1102,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                     <span class="nav-tool-name font-bold">MargineFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Markup / IVA</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Markup / IVA</span>
             </a>
             
             <a href="/estinzione" data-nav-tool-id="estinzione" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1110,7 +1110,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                     <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Bersani</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Bersani</span>
             </a>
             
             <a href="/risparmio" data-nav-tool-id="risparmio" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1118,7 +1118,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                     <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Sinking Fund</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Sinking Fund</span>
             </a>
             
             <a href="/fire" data-nav-tool-id="fire" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1126,7 +1126,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                     <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Trinity Study</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Trinity Study</span>
             </a>
     </div>
 </details>
@@ -1144,28 +1144,28 @@
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                 <span class="nav-tool-name font-bold">ShelfLife Export</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">UE • FDA • CFIA</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">UE • FDA • CFIA</span>
                         </a>
 <a href="/nutriexport" data-nav-tool-id="nutriexport" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                 <span class="nav-tool-name font-bold">NutriExport Converter</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">FDA 21 CFR</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">FDA 21 CFR</span>
                         </a>
 <a href="/impasti" data-nav-tool-id="impasti" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                 <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Baker's %</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Baker's %</span>
                         </a>
 <a href="/idratazione" data-nav-tool-id="idratazione" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                 <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">T-Base &amp; Ghiaccio</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">T-Base &amp; Ghiaccio</span>
                         </a>
     </div>
 </details>
@@ -1195,7 +1195,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
-                <div class="text-right text-[10px] text-slate-600 font-mono leading-tight">
+                <div class="text-right text-[10px] text-slate-600 font-mono tabular-nums leading-tight">
                 <div id="omniUniversalPrintDate" class="font-bold text-slate-900">Data: --/--/----</div>
                 <div>Specifica: Brossura & KDP</div>
                 <div class="text-rose-700 font-bold">www.omnitoolslab.com/dorso</div>
@@ -1236,8 +1236,8 @@
                             <path d="M2 12h20"/>
                         </svg>
                         <select id="langSelectMobile" data-lang-switcher class="appearance-none bg-transparent text-[12px] sm:text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 focus:outline-none cursor-pointer pl-1" aria-label="Language Selector Mobile">
-                            <option value="it" selected class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">IT</option>
-                            <option value="en" class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">EN</option>
+                            <option value="en" selected class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">EN</option>
+                            <option value="it" class="dark:bg-slate-900 text-slate-800 dark:text-slate-200">IT</option>
                         </select>
                     </div>
 
@@ -1279,7 +1279,7 @@
                 <div id="mobileHeaderToolDropdown" class="hidden absolute left-0 top-full mt-1 w-72 max-w-[85vw] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[75vh] overflow-y-auto" style="border-radius: 0px;">
                     <div class="px-2 pt-1 pb-1 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                         <span>Tutti i Calcolatori</span>
-                        <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">22 Tool</span>
+                        <span class="text-blue-600 dark:text-blue-400 font-mono tabular-nums font-bold">22 Tool</span>
                     </div>
 
                     <!-- 1. OmniFinance (Active Division - First) -->
@@ -1297,42 +1297,42 @@
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                                     <span class="nav-tool-name font-bold">MutuoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Rata</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Rata</span>
                             </a>
                             <a href="/pac" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                                     <span class="nav-tool-name font-bold">InteresseComposto</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">PAC</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">PAC</span>
                             </a>
                             <a href="/margine" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">MargineFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Markup</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Markup</span>
                             </a>
                             <a href="/estinzione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                                     <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Bersani</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Bersani</span>
                             </a>
                             <a href="/risparmio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Goal</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Goal</span>
                             </a>
                             <a href="/fire" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                                     <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Trinity</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Trinity</span>
                             </a>
                         </div>
                     </details>
@@ -1352,42 +1352,42 @@
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                                     <span class="nav-tool-name font-bold">RampaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DM 236</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DM 236</span>
                             </a>
                             <a href="/scale" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                                     <span class="nav-tool-name font-bold">ScalaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Blondel</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Blondel</span>
                             </a>
                             <a href="/tubi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                                     <span class="nav-tool-name font-bold">TubiFacili</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Scarichi</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Scarichi</span>
                             </a>
                             <a href="/tetto" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                                     <span class="nav-tool-name font-bold">TettoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pendenza</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pendenza</span>
                             </a>
                             <a href="/taglio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                                     <span class="nav-tool-name font-bold">TaglioOttimo</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">1D Cut</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">1D Cut</span>
                             </a>
                             <a href="/piastrelle" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-amber-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Posa</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Posa</span>
                             </a>
                         </div>
                     </details>
@@ -1407,42 +1407,42 @@
                                     <span class="w-4 h-4 bg-rose-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                                     <span class="nav-tool-name">DorsoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono font-bold" style="border-radius: 0px;">Attivo</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono tabular-nums font-bold" style="border-radius: 0px;">Attivo</span>
                             </a>
                             <a href="/dpi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                                     <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DPI</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DPI</span>
                             </a>
                             <a href="/tinta" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                                     <span class="nav-tool-name font-bold">TintaPerfetta</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pantone</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pantone</span>
                             </a>
                             <a href="/barcode" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                                     <span class="nav-tool-name font-bold">OmniBarcode</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">GS1</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">GS1</span>
                             </a>
                             <a href="/copertura" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                                     <span class="nav-tool-name font-bold">CoperturaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">CMYK</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">CMYK</span>
                             </a>
                             <a href="/resa" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ResaCarta</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Resa</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Resa</span>
                             </a>
                         </div>
                     </details>
@@ -1462,28 +1462,28 @@
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ShelfLife Export</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">TMC</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">TMC</span>
                             </a>
                             <a href="/nutriexport" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">NutriExport Converter</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">FDA</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">FDA</span>
                             </a>
                             <a href="/impasti" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                     <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Baker's %</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Baker's %</span>
                             </a>
                             <a href="/idratazione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                     <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Idratazione</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Idratazione</span>
                             </a>
                         </div>
                     </details>
@@ -1515,7 +1515,7 @@
                     <div id="headerToolDropdown" class="hidden absolute left-0 mt-1 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[80vh] overflow-y-auto" style="border-radius: 0px;">
                         <div class="px-2 pt-1 pb-1 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                             <span id="headerDropTitle">Tutti i Calcolatori</span>
-                            <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">22 Tool</span>
+                            <span class="text-blue-600 dark:text-blue-400 font-mono tabular-nums font-bold">22 Tool</span>
                         </div>
 
                         <!-- 1. OmniFinance (Active Division - First) -->
@@ -1533,42 +1533,42 @@
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                                         <span class="nav-tool-name font-bold">MutuoFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Rata</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Rata</span>
                                 </a>
                                 <a href="/pac" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                                         <span class="nav-tool-name font-bold">InteresseComposto</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">PAC</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">PAC</span>
                                 </a>
                                 <a href="/margine" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                                         <span class="nav-tool-name font-bold">MargineFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Markup</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Markup</span>
                                 </a>
                                 <a href="/estinzione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                                         <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Bersani</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Bersani</span>
                                 </a>
                                 <a href="/risparmio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                                         <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Goal</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Goal</span>
                                 </a>
                                 <a href="/fire" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                                         <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Trinity</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Trinity</span>
                                 </a>
                             </div>
                         </details>
@@ -1588,42 +1588,42 @@
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                                         <span class="nav-tool-name font-bold">RampaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DM 236</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DM 236</span>
                                 </a>
                                 <a href="/scale" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                                         <span class="nav-tool-name font-bold">ScalaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Blondel</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Blondel</span>
                                 </a>
                                 <a href="/tubi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                                         <span class="nav-tool-name font-bold">TubiFacili</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Scarichi</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Scarichi</span>
                                 </a>
                                 <a href="/tetto" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                                         <span class="nav-tool-name font-bold">TettoFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pendenza</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pendenza</span>
                                 </a>
                                 <a href="/taglio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                                         <span class="nav-tool-name font-bold">TaglioOttimo</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">1D Cut</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">1D Cut</span>
                                 </a>
                                 <a href="/piastrelle" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-amber-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                                         <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Posa</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Posa</span>
                                 </a>
                             </div>
                         </details>
@@ -1643,42 +1643,42 @@
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                                         <span class="nav-tool-name font-bold">DorsoFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">KDP</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">KDP</span>
                                 </a>
                                 <a href="/dpi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                                         <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DPI</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DPI</span>
                                 </a>
                                 <a href="/tinta" class="flex items-center justify-between p-2 text-xs transition bg-blue-600 text-white font-bold" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                                         <span class="nav-tool-name">TintaPerfetta</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono font-bold" style="border-radius: 0px;">Attivo</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono tabular-nums font-bold" style="border-radius: 0px;">Attivo</span>
                                 </a>
                                 <a href="/barcode" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                                         <span class="nav-tool-name font-bold">OmniBarcode</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">GS1</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">GS1</span>
                                 </a>
                                 <a href="/copertura" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                                         <span class="nav-tool-name font-bold">CoperturaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">CMYK</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">CMYK</span>
                                 </a>
                                 <a href="/resa" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                         <span class="nav-tool-name font-bold">ResaCarta</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Resa</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Resa</span>
                                 </a>
                             </div>
                         </details>
@@ -1698,28 +1698,28 @@
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                         <span class="nav-tool-name font-bold">ShelfLife Export</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">TMC</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">TMC</span>
                                 </a>
                                 <a href="/nutriexport" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                         <span class="nav-tool-name font-bold">NutriExport Converter</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">FDA</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">FDA</span>
                                 </a>
                                 <a href="/impasti" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                         <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Baker's %</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Baker's %</span>
                                 </a>
                                 <a href="/idratazione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                         <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Idratazione</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Idratazione</span>
                                 </a>
                             </div>
                         </details>
@@ -1778,7 +1778,7 @@
                     CMYK Bracketing Matrix & Color Proofing
                 </h1>
                 <p id="heroDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-                    Custom CMYK bracketing matrix generator. Set exact sheet size (A4, A3, SRA3 33x48 cm or custom) or continuous web roll width (25, 30, 33 cm) and export press-ready vector PDFs.
+                    Convert HEX/RGB to CMYK and generate custom swatch bracketing matrices in inches (Letter 8.5×11 in, Tabloid 11×17 in, 13×19 in Super B) or web roll widths for coated and uncoated stocks (GRACoL / SWOP).
                 </p>
             </div>
         </div>
@@ -1790,7 +1790,7 @@
             <div id="controlsBlock1" class="no-print bg-white dark:bg-slate-900 rounded-none p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 bg-rose-600 text-white text-xs font-black flex items-center justify-center shrink-0 rounded-none num-tabular">1</span>
+                        <span class="w-6 h-6 bg-rose-600 text-white text-xs font-black flex items-center justify-center shrink-0 rounded-none num-tabular tabular-nums">1</span>
                         <div>
                             <h2 id="inputSectionTitle" class="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wide">
                                 Baseline Target Color & Core CMYK Values
@@ -1830,7 +1830,7 @@
                         <div>
                             <div class="flex justify-between text-xs font-bold mb-1">
                                 <span class="text-cyan-700">Cyan (C)</span>
-                                <span class="font-mono" id="cValText">0%</span>
+                                <span class="font-mono tabular-nums" id="cValText">0%</span>
                             </div>
                             <input type="range" id="cSlider" min="0" max="100" value="0" oninput="onCmykChange()" class="w-full h-2 bg-slate-200 rounded-none appearance-none cursor-pointer accent-cyan-600">
                         </div>
@@ -1838,7 +1838,7 @@
                         <div>
                             <div class="flex justify-between text-xs font-bold mb-1">
                                 <span class="text-pink-600">Magenta (M)</span>
-                                <span class="font-mono" id="mValText">90%</span>
+                                <span class="font-mono tabular-nums" id="mValText">90%</span>
                             </div>
                             <input type="range" id="mSlider" min="0" max="100" value="90" oninput="onCmykChange()" class="w-full h-2 bg-slate-200 rounded-none appearance-none cursor-pointer accent-pink-600">
                         </div>
@@ -1846,7 +1846,7 @@
                         <div>
                             <div class="flex justify-between text-xs font-bold mb-1">
                                 <span class="text-amber-600">Yellow (Y)</span>
-                                <span class="font-mono" id="yValText">90%</span>
+                                <span class="font-mono tabular-nums" id="yValText">90%</span>
                             </div>
                             <input type="range" id="ySlider" min="0" max="100" value="90" oninput="onCmykChange()" class="w-full h-2 bg-slate-200 rounded-none appearance-none cursor-pointer accent-amber-500">
                         </div>
@@ -1854,7 +1854,7 @@
                         <div>
                             <div class="flex justify-between text-xs font-bold mb-1">
                                 <span class="text-slate-800">Black (K)</span>
-                                <span class="font-mono" id="kValText">0%</span>
+                                <span class="font-mono tabular-nums" id="kValText">0%</span>
                             </div>
                             <input type="range" id="kSlider" min="0" max="100" value="0" oninput="onCmykChange()" class="w-full h-2 bg-slate-200 rounded-none appearance-none cursor-pointer accent-slate-800">
                         </div>
@@ -1865,7 +1865,7 @@
                         <label id="hexLabel" class="text-xs font-bold text-slate-700 block">Codice Colore (HEX o RGB)</label>
                         <div class="flex items-center gap-2">
                             <input type="color" id="nativeColorPicker" value="#d92638" onchange="onColorPickerChange(this.value)" class="w-10 h-10 rounded-none border border-slate-300 p-0.5 cursor-pointer shrink-0">
-                            <input type="text" id="hexInput" value="#D92638" oninput="onHexInputChange(this.value)" class="flex-1 p-2 font-mono text-sm uppercase font-bold border border-slate-300 rounded-none focus:border-rose-700 focus:outline-none">
+                            <input type="text" id="hexInput" value="#D92638" oninput="onHexInputChange(this.value)" class="flex-1 p-2 font-mono tabular-nums text-sm uppercase font-bold border border-slate-300 rounded-none focus:border-rose-700 focus:outline-none">
                             <button type="button" onclick="triggerNativeEyeDropper()" class="p-2.5 rounded-none bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-800 border border-slate-300 transition shrink-0" title="Pipetta Schermo Intero">
                                 <svg class="w-3.5 h-3.5 shrink-0 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 2-8.5 8.5a2.12 2.12 0 0 0-.6 1.5V16l-3.5 3.5a1 1 0 0 0 1.4 1.4L6.3 17.4h3.9c.56 0 1.1-.22 1.5-.6L20.2 8.3a2.12 2.12 0 0 0 0-3L18.7 3.8a2.12 2.12 0 0 0-3 0z"/><path d="m14 6 4 4"/></svg>
                             </button>
@@ -1922,7 +1922,7 @@
                             </div>
 
                             <!-- Live Hovered Pixel Info Strip -->
-                            <div id="pixelHoverStrip" class="p-2 rounded-none bg-slate-900 text-white flex items-center justify-between text-xs font-mono">
+                            <div id="pixelHoverStrip" class="p-2 rounded-none bg-slate-900 text-white flex items-center justify-between text-xs font-mono tabular-nums">
                                 <div class="flex items-center gap-2">
                                     <div id="hoverColorBox" class="w-5 h-5 rounded-none border border-white/40 shrink-0" style="background-color: #d92638;"></div>
                                     <span id="hoverHexText" class="font-bold">#D92638</span>
@@ -1940,7 +1940,7 @@
                     <div class="p-2.5 rounded-none bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
                         <div class="flex items-center gap-1.5">
                             <span class="font-bold text-slate-700">Somma Inchiostri (TAC):</span>
-                            <span id="tacValue" class="font-mono font-black text-slate-900">180%</span>
+                            <span id="tacValue" class="font-mono tabular-nums font-black text-slate-900">180%</span>
                         </div>
                         <span id="tacStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-none bg-emerald-50 text-emerald-700 border border-emerald-200">Sicuro</span>
                     </div>
@@ -1951,7 +1951,7 @@
             <div id="controlsBlock2" class="no-print bg-white dark:bg-slate-900 rounded-none p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 bg-rose-600 text-white text-xs font-black flex items-center justify-center shrink-0 rounded-none num-tabular">2</span>
+                        <span class="w-6 h-6 bg-rose-600 text-white text-xs font-black flex items-center justify-center shrink-0 rounded-none num-tabular tabular-nums">2</span>
                         <div>
                             <h2 id="configSectionTitle" class="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wide">
                                 Press Media Format, Press Specs & Bracketing Step
@@ -1961,7 +1961,7 @@
                             </p>
                         </div>
                     </div>
-                    <span id="liveSizeIndicator" class="text-[10px] font-extrabold px-2 py-0.5 rounded-none bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-mono">33.0 × 48.0 cm</span>
+                    <span id="liveSizeIndicator" class="text-[10px] font-extrabold px-2 py-0.5 rounded-none bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-mono tabular-nums">13 × 19 in (33.0 × 48.3 cm)</span>
                 </div>
 
                     <!-- Feed Type Toggle (Sheet vs Continuous Web) -->
@@ -1982,9 +1982,12 @@
                         <div>
                             <label id="sheetFormatLabel" class="text-xs font-bold text-slate-700 block mb-1">Sheet Size</label>
                             <select id="sheetPresetSelect" onchange="onSheetPresetChange()" class="w-full bg-slate-50 border border-slate-200 rounded-none p-2 text-xs font-bold text-slate-800 cursor-pointer focus:outline-none focus:border-rose-700">
+                                <option value="LETTER">US Letter (8.5 × 11 in)</option>
+                                <option value="TABLOID">Tabloid / Ledger (11 × 17 in)</option>
+                                <option value="SUPERB" selected>Super B / 13×19 in (33.0 × 48.3 cm)</option>
                                 <option value="A4">A4 (21.0 × 29.7 cm)</option>
                                 <option value="A3">A3 (29.7 × 42.0 cm)</option>
-                                <option value="SRA3" selected>SRA3 / 33×48 (33.0 × 48.0 cm)</option>
+                                <option value="SRA3">SRA3 (33.0 × 48.0 cm)</option>
                                 <option value="CUSTOM">Custom (cm)...</option>
                             </select>
                         </div>
@@ -1993,11 +1996,11 @@
                         <div id="customSheetInputs" class="grid grid-cols-2 gap-2 text-xs">
                             <div>
                                 <span id="widthCmLabel" class="font-bold text-slate-600 block mb-0.5">Width (cm)</span>
-                                <input type="number" inputmode="decimal" id="sheetWidthInput" value="33.0" step="0.5" min="10" max="200" oninput="onCustomDimensionsChange()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none font-mono font-bold text-slate-900 focus:outline-none focus:border-rose-700">
+                                <input type="number" inputmode="decimal" id="sheetWidthInput" value="33.0" step="0.5" min="10" max="200" oninput="onCustomDimensionsChange()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none font-mono tabular-nums font-bold text-slate-900 focus:outline-none focus:border-rose-700">
                             </div>
                             <div>
                                 <span id="heightCmLabel" class="font-bold text-slate-600 block mb-0.5">Height (cm)</span>
-                                <input type="number" inputmode="decimal" id="sheetHeightInput" value="48.0" step="0.5" min="10" max="200" oninput="onCustomDimensionsChange()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none font-mono font-bold text-slate-900 focus:outline-none focus:border-rose-700">
+                                <input type="number" inputmode="decimal" id="sheetHeightInput" value="48.0" step="0.5" min="10" max="200" oninput="onCustomDimensionsChange()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none font-mono tabular-nums font-bold text-slate-900 focus:outline-none focus:border-rose-700">
                             </div>
                         </div>
 
@@ -2016,33 +2019,33 @@
                         <div>
                             <label id="rollWidthLabel" class="text-xs font-bold text-slate-700 block mb-1">Roll Width (Web Width)</label>
                             <select id="rollWidthSelect" onchange="onRollPresetChange()" class="w-full bg-slate-50 border border-slate-200 rounded-none p-2 text-xs font-bold text-slate-800 cursor-pointer focus:outline-none focus:border-rose-700">
-                                <option value="25">25 cm (250 mm)</option>
-                                <option value="30">30 cm (300 mm)</option>
-                                <option value="33" selected>33 cm (330 mm)</option>
-                                <option value="50">50 cm (500 mm)</option>
-                                <option value="CUSTOM">Altra Larghezza Custom...</option>
+                                <option value="25">9.8 in (250 mm)</option>
+                                <option value="30">11.8 in (300 mm)</option>
+                                <option value="33" selected>13.0 in (330 mm)</option>
+                                <option value="50">19.7 in (500 mm)</option>
+                                <option value="CUSTOM">Custom Roll Width...</option>
                             </select>
                         </div>
 
                         <!-- Custom Roll Width Input -->
                         <div id="customRollWidthInput" class="hidden text-xs">
                             <span class="font-bold text-slate-600 block mb-0.5">Custom Roll Width (cm)</span>
-                            <input type="number" inputmode="decimal" id="rollCustomWidthVal" value="33.0" step="0.5" min="10" max="320" oninput="onCustomDimensionsChange()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none font-mono font-bold text-slate-900 focus:outline-none focus:border-rose-700">
+                            <input type="number" inputmode="decimal" id="rollCustomWidthVal" value="33.0" step="0.5" min="10" max="320" oninput="onCustomDimensionsChange()" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none font-mono tabular-nums font-bold text-slate-900 focus:outline-none focus:border-rose-700">
                         </div>
 
                         <!-- Rows of Control Samples along Roll Feed -->
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label id="rollRowsLabel" class="text-xs font-bold text-slate-700">Control Rows (Web Advance)</label>
-                                <span id="rollAdvanceEstimate" class="text-[10px] font-mono font-bold text-rose-800 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">36 campioni • 16.5 cm</span>
+                                <span id="rollAdvanceEstimate" class="text-[10px] font-mono tabular-nums font-bold text-rose-800 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">36 swatches • 6.5 in (16.5 cm)</span>
                             </div>
                             <select id="rollRowsSelect" onchange="onRollRowsChange()" class="w-full bg-slate-50 border border-slate-200 rounded-none p-2 text-xs font-bold text-slate-800 cursor-pointer focus:outline-none focus:border-rose-700">
-                                <option value="1">1 Riga (Campione Singolo in Linea — Avanzamento ~6 cm)</option>
-                                <option value="2">2 Righe (18 Campioni — Avanzamento ~9.5 cm)</option>
-                                <option value="3">3 Righe (27 Campioni — Avanzamento ~13.0 cm)</option>
-                                <option value="4" selected>4 Righe (36 Campioni — Avanzamento ~16.5 cm • Consigliato)</option>
-                                <option value="5">5 Righe (45 Campioni — Avanzamento ~20.0 cm)</option>
-                                <option value="6">6 Righe (54 Campioni — Avanzamento ~23.5 cm • Ampio Spettro)</option>
+                                <option value="1">1 Row (Single Inline Strip — ~2.4 in / 6.0 cm)</option>
+                                <option value="2">2 Rows (18 Swatches — ~3.7 in / 9.5 cm)</option>
+                                <option value="3">3 Rows (27 Swatches — ~5.1 in / 13.0 cm)</option>
+                                <option value="4" selected>4 Rows (36 Swatches — ~6.5 in / 16.5 cm • Recommended)</option>
+                                <option value="5">5 Rows (45 Swatches — ~7.9 in / 20.0 cm)</option>
+                                <option value="6">6 Rows (54 Swatches — ~9.3 in / 23.5 cm • Wide Gamut)</option>
                             </select>
                         </div>
                     </div>
@@ -2061,16 +2064,16 @@
                     <div class="space-y-2 pt-1 border-t border-slate-100 text-xs">
                         <div>
                             <span id="jobNameLabel" class="font-bold text-slate-600 block mb-0.5">Client / Job Order</span>
-                            <input type="text" id="jobInput" value="Test Colore Etichetta" oninput="updatePrintMetadata()" placeholder="Es. Olio Extravergine" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs font-medium focus:outline-none focus:border-rose-700">
+                            <input type="text" id="jobInput" value="Label Color Proof" oninput="updatePrintMetadata()" placeholder="E.g. Packaging Job #104" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs font-medium focus:outline-none focus:border-rose-700">
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
                                 <span id="jobPressLabel" class="font-bold text-slate-600 block mb-0.5">Printing Press</span>
-                                <input type="text" id="pressInput" value="Rotativa a Bobina" oninput="updatePrintMetadata()" placeholder="Es. Printing Press" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs font-medium focus:outline-none focus:border-rose-700">
+                                <input type="text" id="pressInput" value="Digital / Web Press" oninput="updatePrintMetadata()" placeholder="E.g. HP Indigo / Offset" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs font-medium focus:outline-none focus:border-rose-700">
                             </div>
                             <div>
                                 <span id="jobPaperLabel" class="font-bold text-slate-600 block mb-0.5">Substrate / Paper</span>
-                                <input type="text" id="paperInput" value="PP Bianco Lucido" oninput="updatePrintMetadata()" placeholder="Es. Patinata / Bobina" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs font-medium focus:outline-none focus:border-rose-700">
+                                <input type="text" id="paperInput" value="Coated Gloss (80 lb / 120 gsm)" oninput="updatePrintMetadata()" placeholder="E.g. Coated / Uncoated Stock" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-none text-xs font-medium focus:outline-none focus:border-rose-700">
                             </div>
                         </div>
                     </div>
@@ -2083,7 +2086,7 @@
                 <div class="bg-white dark:bg-slate-900 p-3.5 sm:p-5 rounded-none border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3.5 print-card">
                     <div class="flex items-center justify-between no-print flex-wrap gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 bg-rose-600 text-white text-xs font-black flex items-center justify-center shrink-0 rounded-none num-tabular">3</span>
+                        <span class="w-6 h-6 bg-rose-600 text-white text-xs font-black flex items-center justify-center shrink-0 rounded-none num-tabular tabular-nums">3</span>
                         <div>
                             <h2 id="gridTitle" class="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wide">
                                 Generated Calibration Matrix & CMYK Inspector
@@ -2126,7 +2129,7 @@
                             <span class="inline-block w-3.5 h-3.5 rounded border-2 border-amber-500 bg-amber-100 shrink-0"></span>
                             <span class="font-bold text-slate-700">Gold Border: Baseline Target Color</span>
                         </div>
-                        <div class="font-mono text-[10px]" id="matrixDimFooter">
+                        <div class="font-mono tabular-nums text-[10px]" id="matrixDimFooter">
                             Dimensioni: 33.0 × 48.0 cm • FOGRA39
                         </div>
                     </div>
@@ -2139,7 +2142,7 @@
                             <div id="inspectorSwatch" class="w-9 h-9 rounded-none shadow-inner border border-slate-300 shrink-0"></div>
                             <div>
                                 <h3 id="inspectorTitle" class="font-black text-slate-900 text-sm">Selected Patch: <span id="inspectorCoord" class="text-rose-800">C4 (Centro)</span></h3>
-                                <span id="inspectorTac" class="text-[10px] font-bold text-slate-500 font-mono">TAC: 180%</span>
+                                <span id="inspectorTac" class="text-[10px] font-bold text-slate-500 font-mono tabular-nums">TAC: 180%</span>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5">
@@ -2156,19 +2159,19 @@
                     <div class="grid grid-cols-4 gap-2 text-center text-xs">
                         <div class="p-2 rounded-none bg-cyan-50 border border-cyan-200">
                             <span class="text-[10px] font-bold text-cyan-800 block">Cyan</span>
-                            <span id="inspectC" class="font-mono font-black text-slate-900 text-sm">0%</span>
+                            <span id="inspectC" class="font-mono tabular-nums font-black text-slate-900 text-sm">0%</span>
                         </div>
                         <div class="p-2 rounded-none bg-pink-50 border border-pink-200">
                             <span class="text-[10px] font-bold text-pink-800 block">Magenta</span>
-                            <span id="inspectM" class="font-mono font-black text-slate-900 text-sm">90%</span>
+                            <span id="inspectM" class="font-mono tabular-nums font-black text-slate-900 text-sm">90%</span>
                         </div>
                         <div class="p-2 rounded-none bg-amber-50 border border-amber-200">
                             <span class="text-[10px] font-bold text-amber-800 block">Yellow</span>
-                            <span id="inspectY" class="font-mono font-black text-slate-900 text-sm">90%</span>
+                            <span id="inspectY" class="font-mono tabular-nums font-black text-slate-900 text-sm">90%</span>
                         </div>
                         <div class="p-2 rounded-none bg-slate-100 border border-slate-200">
                             <span class="text-[10px] font-bold text-slate-800 block">Black</span>
-                            <span id="inspectK" class="font-mono font-black text-slate-900 text-sm">0%</span>
+                            <span id="inspectK" class="font-mono tabular-nums font-black text-slate-900 text-sm">0%</span>
                         </div>
                     </div>
                 </div>
@@ -2201,7 +2204,7 @@
                 </h2>
             </div>
 
-            <div id="faqContainer" class="space-y-2.5 num-tabular">
+            <div id="faqContainer" class="space-y-2.5 num-tabular tabular-nums">
                 <details class="group bg-slate-50 dark:bg-slate-900 rounded-none p-3.5 border border-slate-200/80 dark:border-slate-800 transition" open>
                     <summary class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between select-none">
                         <span id="faq1Q">Why does RGB on screen differ from printed CMYK?</span>
@@ -3259,7 +3262,7 @@ const FOOTER_TRANSLATIONS = {
             }
         })();
 
-        const TRANSLATIONS = {"it": {"title": "TintaPerfetta — Matrice di Calibrazione Colore & Prova Print CMYK", "badge": "OmniGraph", "hero_title": "CMYK Bracketing Matrix & Color Proofing", "hero_desc": "Generatore di matrici cromatiche di scarto per azzeccare la tinta esatta al primo colpo di stampa. Elimina gli avviamenti a vuoto e azzera lo spreco di metri di bobina su Rotativa, digitali e offset.", "input_section_title": "1. Colore Target di Partenza", "input_section_sub": "Enter target color recipe or choose standard printing presets", "preset_label": "Quick Reference Color Presets", "mode_cmyk": "CMYK Diretto", "mode_hex": "HEX / RGB / Pipetta", "c_label": "Cyan (C)", "m_label": "Magenta (M)", "y_label": "Yellow (Y)", "k_label": "Black (K)", "hex_label": "Codice Colore (HEX o RGB)", "config_section_title": "2. Configurazione Matrice & Macchina", "layout_mode_label": "Formato di Print Prova", "layout_sheet": "Single Sheet (A4 / A3 / SRA3)", "layout_strip": "Striscia Bobina Rotativa / Roll (Nastro Continuo)", "step_label": "Bracketing Sensitivity Step", "step_fine": "Fine (±2%) — Rifinitura & Taratura", "step_medium": "Medio (±5%) — Standard Industriale", "step_coarse": "Ampio (±10%) — Ricerca Iniziale", "axis_label": "Tipo di Variazione Cromatica", "axis_temp": "Tonalità / Temperatura (C/M/Y)", "axis_density": "Densità / Luminosità (Inchiostro & K)", "strip_width_label": "Larghezza Striscia Bobina", "job_name_label": "Client / Job Order", "job_press_label": "Macchina di Print (es. Rotativa Bobina)", "job_paper_label": "Supporto / Supporto Bobina", "grid_title": "Matrice di Calibrazione Generata", "grid_sub": "Print questo foglio sulla tua macchina e confronta fisicamente il campione con i tasselli numerati", "btn_print": "Print Scheda Prova", "btn_recenter": "Zoom: Centra su questo Tassello", "btn_copy": "Copy Recipe CMYK", "tac_label": "Somma Inchiostri (TAC)", "tac_safe": "Sicuro (adatto a qualsiasi carta)", "tac_warn": "Attenzione (limite max tipografico)", "selected_tile_title": "Dettaglio Tassello Selezionato", "selected_none": "Clicca su qualsiasi tassello della matrice per visualizzare la formula esatta e le coordinate di macchina.", "print_sheet_title": "TintaPerfetta — Scheda Tecnica di Calibrazione Cromatica", "print_legend": "Istruzioni Operatore: 1) Print il presente foglio su supporto di commessa; 2) Appoggia il campione cliente alla luce standard D50; 3) Individua il tassello coincidente e imposta la formula corrispondente nel RIP di macchina.", "share_title": "Ti è utile TintaPerfetta?", "share_sub": "Condividilo con il tuo reparto stampa, tipografi o colleghi grafici", "share_copy": "Copy Link", "share_copied": "Copyto!", "rights_reserved": "© 2026 OmniTools Lab — Divisione OmniGraph. Tutti i diritti riservati.", "legal_disclaimer": "<strong>Note Tecniche di Laboratorio:</strong> La presente matrice genera valori percentuali CMYK matematici standard. La resa finale effettiva dipende dal profilo ICC di macchina, dalla calibrazione del RIP, dal punto termico e dalla porosità del supporto di stampa.", "support_type_label": "Substrate & Feed Type", "support_sheet": " Single Sheet", "support_roll": " Continuous Roll / Web Press Continua", "sheet_format_label": "Sheet Size", "sheet_sra3": "SRA3 (33 x 48 cm)", "sheet_custom": "Personalizzato...", "width_cm_label": "Width (cm)", "height_cm_label": "Height (cm)", "orientation_label": "Orientation", "orient_portrait": "Portrait", "orient_landscape": "Landscape", "roll_width_label": "Roll Width (Web Width)", "roll_custom": "Custom...", "strip_height_label": "Altezza Striscia (Consumo Lineare)", "btn_download_pdf": "Scarica PDF Vettoriale Pronto Print", "mode_dropper": "Pipetta & Foto", "dropper_btn_screen": "Pipetta Schermo Intero", "dropper_dropzone_title": "Trascina qui l'immagine o Incolla (Ctrl+V)", "dropper_dropzone_sub": "Carica la foto del cliente, un logo o un catalogo, poi clicca sul colore esatto da riprodurre", "dropper_canvas_hint": "Muovi il mirino per esplorare con la lente di ingrandimento e clicca sul pixel desiderato", "dropper_picked_msg": "Colore campionato con successo", "roll_rows_label": "Control Rows (Web Advance)", "faq_title": "Domande Frequenti sulla Calibrazione CMYK e Tinte Piatte", "faq_1_q": "Why does RGB on screen differ from printed CMYK?", "faq_1_a": "Monitors use additive RGB light with a broader color gamut, while printing subtracts light using physical CMYK inks on paper. Paper absorption, coating, and press calibration also heavily impact the final hue.", "faq_2_q": "How do I use the TintaPerfetta calibration chart?", "faq_2_a": "Enter your target color (or sample it via eyedropper). Select your substrate size (sheet or roll) and print the vector PDF on your target press and actual substrate. Compare with your physical reference under D50 standard lighting and apply the winning CMYK values in your RIP.", "faq_3_q": "What does sensitivity step (±2%, ±5%, ±10%) mean?", "faq_3_a": "It defines the ink percentage difference between adjacent patches. ±10% is for broad matching, ±5% is standard production tolerance, and ±2% is for micro-calibration on critical brand colors.", "faq_4_q": "What is Total Area Coverage (TAC)?", "faq_4_a": "TAC is the sum of all 4 ink channels (C+M+Y+K). Coated papers typically max out at 300-320%, while uncoated or newsprint should stay below 260-280% to avoid ink bleeding and slow drying."}, "en": {"title": "TintaPerfetta — CMYK Color Bracketing Matrix & Print Matcher", "badge": "OmniGraph", "hero_title": "CMYK Bracketing Matrix & Print Proofing", "hero_desc": "Generates chromatic bracketing test grids to match any target color on the first run. Eliminates wasted make-ready meters on Rotativa web presses, digital and offset.", "input_section_title": "1. Baseline Target Color", "input_section_sub": "Enter estimated color values or select a prepress sample", "preset_label": "Quick Prepress Presets", "mode_cmyk": "Direct CMYK", "mode_hex": "HEX / RGB / Eyedropper", "c_label": "Cyan (C)", "m_label": "Magenta (M)", "y_label": "Yellow (Y)", "k_label": "Black (K)", "hex_label": "Color Code (HEX or RGB)", "config_section_title": "2. Proof & Press Settings", "layout_mode_label": "Proof Output Format", "layout_sheet": " Sheet-fed (A4 / A3 / SRA3)", "layout_strip": " Rotativa Web Strip / Roll-to-Roll", "step_label": "Bracketing Step (Sensitivity)", "step_fine": "Fine (±2%) — Fine-tuning & Substrate Match", "step_medium": "Medium (±5%) — Industry Standard", "step_coarse": "Coarse (±10%) — Broad Search", "axis_label": "Chromatic Variation Axis", "axis_temp": "Hue / Temperature (C/M/Y)", "axis_density": "Density / Brightness (Ink & K)", "strip_width_label": "Web Width (Roll)", "job_name_label": "Job / Client Name", "job_press_label": "Press Model (e.g. Rotativa Bobina)", "job_paper_label": "Substrate / Stock", "grid_title": "Generated Calibration Matrix", "grid_sub": "Print this target on your machine and physically match your physical sample against swatches", "btn_print": "Print Test Target", "btn_recenter": "Zoom: Recenter on this Swatch", "btn_copy": "Copy CMYK Formula", "tac_label": "Total Area Coverage (TAC)", "tac_safe": "Safe (suitable for any stock)", "tac_warn": "High (close to press limits)", "selected_tile_title": "Selected Swatch Details", "selected_none": "Click any swatch on the grid to view its exact CMYK formula and press coordinates.", "print_sheet_title": "TintaPerfetta — Chromatic Proofing Calibration Sheet", "print_legend": "Press Operator Instructions: 1) Print this target sheet on job substrate; 2) Compare sample under D50 daylight; 3) Match best patch and feed exact recipe into RIP.", "share_title": "Finding TintaPerfetta useful?", "share_sub": "Share this tool with fellow press operators and prepress designers", "share_copy": "Copy Link", "share_copied": "Copied!", "rights_reserved": "© 2026 OmniTools Lab — OmniGraph Division. All rights reserved.", "legal_disclaimer": "<strong>Prepress Technical Notes:</strong> This tool produces pure mathematical CMYK values. Physical color reproduction depends on RIP ICC profiles, machine temperature, dot gain, and substrate absorbency.", "support_type_label": "Substrate / Feed Type", "support_sheet": " Sheet-fed", "support_roll": " Continuous Roll / Web", "sheet_format_label": "Sheet Size", "sheet_sra3": "SRA3 (33 x 48 cm / 13x19\")", "sheet_custom": "Custom Size...", "width_cm_label": "Width (cm)", "height_cm_label": "Height (cm)", "orientation_label": "Orientation", "orient_portrait": "Portrait", "orient_landscape": "Landscape", "roll_width_label": "Roll / Web Width (Paper Path)", "roll_custom": "Custom Width...", "strip_height_label": "Test Strip Height (Linear Web Waste)", "btn_download_pdf": "Download Ready-to-Print Vector PDF", "mode_dropper": "Eyedropper & Photo", "dropper_btn_screen": "Full Screen Eyedropper", "dropper_dropzone_title": "Drop image here or Paste (Ctrl+V)", "dropper_dropzone_sub": "Upload customer photo, logo or catalog, then click the exact color to match", "dropper_canvas_hint": "Hover crosshair with magnifying loupe and click the target pixel", "dropper_picked_msg": "Color sampled successfully", "roll_rows_label": "Number of Test Rows (Roll Feed)", "faq_title": "Frequently Asked Questions about CMYK Calibration & Spot Colors", "faq_1_q": "Why does RGB on screen differ from printed CMYK?", "faq_1_a": "Monitors use additive RGB light with a broader color gamut, while printing subtracts light using physical CMYK inks on paper. Paper absorption, coating, and press calibration also heavily impact the final hue.", "faq_2_q": "How do I use the TintaPerfetta calibration chart?", "faq_2_a": "Enter your target color (or sample it via eyedropper). Select your substrate size (sheet or roll) and print the vector PDF on your target press and actual substrate. Compare with your physical reference under D50 standard lighting and apply the winning CMYK values in your RIP.", "faq_3_q": "What does sensitivity step (±2%, ±5%, ±10%) mean?", "faq_3_a": "It defines the ink percentage difference between adjacent patches. ±10% is for broad matching, ±5% is standard production tolerance, and ±2% is for micro-calibration on critical brand colors.", "faq_4_q": "What is Total Area Coverage (TAC)?", "faq_4_a": "TAC is the sum of all 4 ink channels (C+M+Y+K). Coated papers typically max out at 300-320%, while uncoated or newsprint should stay below 260-280% to avoid ink bleeding and slow drying."}, "es": {"title": "TintaPerfetta — Matriz de Calibración de Color CMYK & Prueba de Impresión", "badge": "OmniGraph", "hero_title": "Matriz de Prueba CMYK & Calibración de Color", "hero_desc": "Generador de matrices cromáticas para clavar el color exacto a la primera. Elimina puestas a punto fallidas y metros de bobina desperdiciados en Rotativa y prensas digitales.", "input_section_title": "1. Color Objetivo de Entrada", "input_section_sub": "Introduce los valores o elige una muestra de referencia", "preset_label": "Muestras Rápidas", "mode_cmyk": "CMYK Directo", "mode_hex": "HEX / RGB / Selector", "c_label": "Cian (C)", "m_label": "Magenta (M)", "y_label": "Amarillo (Y)", "k_label": "Negro (K)", "hex_label": "Código de Color (HEX o RGB)", "config_section_title": "2. Configuración de Matriz y Máquina", "layout_mode_label": "Formato de Salida", "layout_sheet": " Hoja Suelta (A4 / A3 / SRA3)", "layout_strip": " Tira de Bobina Rotativa / Rotativa", "step_label": "Paso de Variación (Sensibilidad)", "step_fine": "Fino (±2%) — Ajuste Preciso", "step_medium": "Medio (±5%) — Estándar Industrial", "step_coarse": "Amplio (±10%) — Búsqueda Inicial", "axis_label": "Eje de Variación Cromática", "axis_temp": "Tono / Temperatura (C/M/Y)", "axis_density": "Densidad / Luminosidad (Tinta y K)", "strip_width_label": "Ancho de Bobina", "job_name_label": "Cliente / Pedido", "job_press_label": "Prensa (ej. Rotativa Bobina)", "job_paper_label": "Soporte / Papel", "grid_title": "Matriz de Calibración Generada", "grid_sub": "Imprime esta hoja de prueba en tu máquina y compara físicamente con la muestra del cliente", "btn_print": "Imprimir Hoja de Prueba", "btn_recenter": "Centrar Matriz en este Tono", "btn_copy": "Copyr Fórmula CMYK", "tac_label": "Suma de Tintas (TAC)", "tac_safe": "Seguro (apto para todo papel)", "tac_warn": "Atención (cerca del límite)", "selected_tile_title": "Detalle del Tono Seleccionado", "selected_none": "Haz clic en cualquier parche para ver su fórmula CMYK y coordenadas exactas.", "print_sheet_title": "TintaPerfetta — Hoja Técnica de Calibración Cromática", "print_legend": "Instrucciones de Máquina: 1) Imprime esta hoja en el material final; 2) Compara con la muestra bajo luz D50; 3) Elige el mejor parche y carga los valores en el RIP.", "share_title": "¿Te resulta útil TintaPerfetta?", "share_sub": "Compártelo con tus impresores y maquinistas", "share_copy": "Copyr Enlace", "share_copied": "¡Copydo!", "rights_reserved": "© 2026 OmniTools Lab — División OmniGraph. Todos los derechos reservados.", "legal_disclaimer": "<strong>Notas Técnicas de Taller:</strong> Los valores generados son porcentajes CMYK matemáticos. La reproducción real depende del perfil ICC, RIP y absorción del papel.", "support_type_label": "Tipo de Alimentación", "support_sheet": " Hoja Suelta", "support_roll": " Bobina Continua / Rotativa", "sheet_format_label": "Formato de Hoja", "sheet_sra3": "SRA3 (33 x 48 cm)", "sheet_custom": "Personalizado...", "width_cm_label": "Ancho (cm)", "height_cm_label": "Alto (cm)", "orientation_label": "Orientación", "orient_portrait": "Vertical", "orient_landscape": "Horizontal", "roll_width_label": "Ancho de Bobina (Paso de Máquina)", "roll_custom": "Ancho Personalizado...", "strip_height_label": "Alto de Tira (Desperdicio Lineal)", "btn_download_pdf": "Descargar PDF Vectorial para Imprimir", "mode_dropper": " Cuentagotas y Foto", "dropper_btn_screen": "Cuentagotas Pantalla Completa", "dropper_dropzone_title": "Arrastra la imagen o Pega (Ctrl+V)", "dropper_dropzone_sub": "Carga foto de cliente, logo o catálogo y haz clic en el color a igualar", "dropper_canvas_hint": "Mueve la mira con lupa de aumento y haz clic en el píxel deseado", "dropper_picked_msg": "Color capturado con éxito", "roll_rows_label": "Filas de Control (Avance de Bobina)", "faq_title": "Preguntas Frecuentes sobre Calibración CMYK y Tintas Planas", "faq_1_q": "¿Por qué el color RGB en pantalla no coincide con la impresión CMYK?", "faq_1_a": "Las pantallas emiten luz aditiva RGB con mayor gama cromática, mientras que la imprenta usa tintas sustractivas CMYK sobre papel. La porosidad y el acabado del papel modifican el tono final.", "faq_2_q": "¿Cómo utilizar la matriz de calibración?", "faq_2_a": "Introduce tu color objetivo, descarga e imprime el PDF vectorial en tu soporte final, compara bajo luz estándar D50 y copia la fórmula ganadora en tu RIP.", "faq_3_q": "¿Qué significa el paso de sensibilidad ±2%, ±5%, ±10%?", "faq_3_a": "Define la variación porcentual de tinta entre parches adyacentes. ±5% es estándar y ±2% es para ajustes micrométricos de alta precisión.", "faq_4_q": "¿Qué es el Total Area Coverage (TAC)?", "faq_4_a": "Es la suma de los cuatro canales CMYK. No debe superar el 300-320% en estucados ni el 260% en papeles no estucados para evitar repintado."}, "fr": {"title": "TintaPerfetta — Matrice de Calibration Couleur CMJN & Épreuve Presse", "badge": "OmniGraph", "hero_title": "Matrice de Bracketing CMJN & Épreuve Couleur", "hero_desc": "Générateur de mires d'étalonnage chromatique pour obtenir la teinte exacte dès le premier tirage. Élimine les calages et les mètres de bobine gâchés sur Rotativa et numérique.", "input_section_title": "1. Couleur Cible de Départ", "input_section_sub": "Saisissez les valeurs estimées ou choisissez un échantillon", "preset_label": "Nuancier Rapide", "mode_cmyk": "CMJN Direct", "mode_hex": "HEX / RVB / Pipette", "c_label": "Cyan (C)", "m_label": "Magenta (M)", "y_label": "Jaune (J)", "k_label": "Noir (N)", "hex_label": "Code Couleur (HEX ou RVB)", "config_section_title": "2. Paramètres de Mire & Presse", "layout_mode_label": "Format d'Impression", "layout_sheet": " Feuille à Feuille (A4 / A3 / SRA3)", "layout_strip": " Bande Bobine Rotativa (Bandelette)", "step_label": "Pas de Variation (Sensibilité)", "step_fine": "Fin (±2%) — Ajustement & Calibrage", "step_medium": "Moyen (±5%) — Standard Industrie", "step_coarse": "Large (±10%) — Recherche Globale", "axis_label": "Axe de Variation", "axis_temp": "Teinte / Température (C/M/J)", "axis_density": "Densité / Luminosité (Encre & N)", "strip_width_label": "Largeur Bobine", "job_name_label": "Client / Dossier", "job_press_label": "Presse (ex. Rotativa Bobina)", "job_paper_label": "Support / Papier", "grid_title": "Matrice de Calibration Générée", "grid_sub": "Imprimez cette mire sur votre presse et comparez physiquement avec l'échantillon client", "btn_print": "Imprimer la Mire", "btn_recenter": "Recentrer sur cette Teinte", "btn_copy": "Copier la Recette CMJN", "tac_label": "Couverture d'Encre (TAC)", "tac_safe": "Sécurisé (tous papiers)", "tac_warn": "Attention (proche limite)", "selected_tile_title": "Détail de la Nuance Sélectionnée", "selected_none": "Cliquez sur une pastille pour afficher sa recette CMJN exacte et ses coordonnées machine.", "print_sheet_title": "TintaPerfetta — Fiche d'Étalonnage et d'Épreuve Couleur", "print_legend": "Instructions Conducteur: 1) Imprimer sur support réel; 2) Comparer sous lumière D50; 3) Sélectionner la nuance et reporter la formule dans le RIP.", "share_title": "TintaPerfetta vous est-il utile ?", "share_sub": "Partagez cet outil avec vos imprimeurs et graphistes", "share_copy": "Copier le Lien", "share_copied": "Copié !", "rights_reserved": "© 2026 OmniTools Lab — Division OmniGraph. Tous droits réservés.", "legal_disclaimer": "<strong>Notes Techniques Atelier:</strong> Les valeurs CMJN sont des calculs mathématiques purs. Le rendu dépend des courbes RIP, profils ICC et hygrométrie du support.", "support_type_label": "Type d'Alimentation", "support_sheet": " Feuille à Feuille", "support_roll": " Bobine Continue", "sheet_format_label": "Format de Feuille", "sheet_sra3": "SRA3 (33 x 48 cm)", "sheet_custom": "Personnalisé...", "width_cm_label": "Largeur (cm)", "height_cm_label": "Hauteur (cm)", "orientation_label": "Orientation", "orient_portrait": "Portrait", "orient_landscape": "Paysage", "roll_width_label": "Laize Bobine (Passage Papier)", "roll_custom": "Laize Personnalisée...", "strip_height_label": "Hauteur Bandelette (Gâche Linéaire)", "btn_download_pdf": "Télécharger PDF Vectoriel Prêt à Imprimer", "mode_dropper": " Pipette & Photo", "dropper_btn_screen": "Pipette plein écran", "dropper_dropzone_title": "Glissez l'image ou Collez (Ctrl+V)", "dropper_dropzone_sub": "Téléchargez la photo client, un logo ou un catalogue, puis cliquez sur la couleur exacte", "dropper_canvas_hint": "Déplacez le réticule avec loupe et cliquez sur le pixel cible", "dropper_picked_msg": "Couleur prélevée avec succès", "roll_rows_label": "Rangées de Test (Avance Bobine)", "faq_title": "Foire Aux Questions sur l'Étalonnage CMJN et Tons Directs", "faq_1_q": "Pourquoi le rendu RVB à l'écran diffère-t-il de l'impression CMJN ?", "faq_1_a": "Les écrans utilisent la synthèse additive RVB tandis que l'imprimerie repose sur les encres CMJN soustractives. Le support papier modifie considérablement le rendu.", "faq_2_q": "Comment utiliser la mire d'étalonnage TintaPerfetta ?", "faq_2_a": "Saisissez la teinte cible, imprimez la charte vectorielle sur le support réel, observez sous éclairage D50 et appliquez la formule idéale dans votre RIP.", "faq_3_q": "Que signifie le pas de variation (±2%, ±5%, ±10%) ?", "faq_3_a": "Il indique l'écart d'encrage entre chaque échantillon. ±5% est la norme industrielle, ±2% pour l'accord parfait de teintes institutionnelles.", "faq_4_q": "Qu'est-ce que la charge d'encre maximale (TAC) ?", "faq_4_a": "C'est la somme des pourcentages CMJN. Elle ne doit pas dépasser 300-320% sur couché pour éviter les problèmes de séchage."}, "de": {"title": "TintaPerfetta — CMYK-Farbmatrix & Druckkalibrierung", "badge": "OmniGraph", "hero_title": "CMYK-Bracketing-Matrix & Farbangleich", "hero_desc": "Farbmatrix-Generator für präzise Farbübereinstimmung beim ersten Drucklauf. Verhindert Makulatur und spart teure Rollenmeter auf Rotativa- und Digitaldrucksystemen.", "input_section_title": "1. Zielfarbe (Ausgangswert)", "input_section_sub": "Geben Sie die geschätzten Farbwerte ein oder wählen Sie ein Muster", "preset_label": "Schnellmuster", "mode_cmyk": "Direkt CMYK", "mode_hex": "HEX / RGB / Pipette", "c_label": "Cyan (C)", "m_label": "Magenta (M)", "y_label": "Gelb (Y)", "k_label": "Schwarz (K)", "hex_label": "Farbcode (HEX oder RGB)", "config_section_title": "2. Matrix- und Maschineneinstellungen", "layout_mode_label": "Druckausgabeformat", "layout_sheet": " Einzelbogen (A4 / A3 / SRA3)", "layout_strip": " Rotativa-Rollenstreifen (Endlosbahn)", "step_label": "Schrittweite (Empfindlichkeit)", "step_fine": "Fein (±2%) — Feinabstimmung", "step_medium": "Mittel (±5%) — Industriestandard", "step_coarse": "Grob (±10%) — Grobe Annäherung", "axis_label": "Farbvariationsachse", "axis_temp": "Farbton / Temperatur (C/M/Y)", "axis_density": "Dichte / Helligkeit (Farbauftrag & K)", "strip_width_label": "Bahnenbreite (Rolle)", "job_name_label": "Kunde / Auftrag", "job_press_label": "Druckmaschine (z.B. Rotativa Bobina)", "job_paper_label": "Bedruckstoff / Material", "grid_title": "Generierte Kalibriermatrix", "grid_sub": "Drucken Sie diesen Bogen auf Ihrer Maschine und vergleichen Sie das Original direkt mit den Farbfeldern", "btn_print": "Prüfbogen Drucken", "btn_recenter": "Auf dieses Farbfeld zentrieren", "btn_copy": "CMYK-Rezeptur kopieren", "tac_label": "Gesamtfarbauftrag (TAC)", "tac_safe": "Sicher (für alle Papiere)", "tac_warn": "Achtung (nahe Grenzwert)", "selected_tile_title": "Ausgewähltes Farbfeld", "selected_none": "Klicken Sie auf ein beliebiges Farbfeld, um die exakten CMYK-Werte und Maschinenkoordinaten anzuzeigen.", "print_sheet_title": "TintaPerfetta — Technisches Farbprüfblatt", "print_legend": "Drucker-Anweisung: 1) Auf Originalmaterial drucken; 2) Unter D50-Normlicht abgleichen; 3) Passendes Feld ermitteln und Werte ins RIP übernehmen.", "share_title": "Ist TintaPerfetta hilfreich?", "share_sub": "Teilen Sie dieses Werkzeug mit Kollegen in Druckerei und Vorstufe", "share_copy": "Link kopieren", "share_copied": "Kopiert!", "rights_reserved": "© 2026 OmniTools Lab — OmniGraph. Alle Rechte vorbehalten.", "legal_disclaimer": "<strong>Drucktechnischer Hinweis:</strong> Diese Werte stellen mathematische CMYK-Prozentwerte dar. Das Druckergebnis hängt von ICC-Profilen, Tonerverhalten und Bedruckstoff ab.", "support_type_label": "Zuführung / Bedruckstoff", "support_sheet": " Einzelbogen", "support_roll": " Endlosrolle / Rollenbahn", "sheet_format_label": "Bogenformat", "sheet_sra3": "SRA3 (33 x 48 cm)", "sheet_custom": "Benutzerdefiniert...", "width_cm_label": "Breite (cm)", "height_cm_label": "Höhe (cm)", "orientation_label": "Ausrichtung", "orient_portrait": "Hochformat", "orient_landscape": "Querformat", "roll_width_label": "Rollenbreite (Papierlauf)", "roll_custom": "Benutzerdefinierte Breite...", "strip_height_label": "Streifenhöhe (Makulatur-Lauf)", "btn_download_pdf": "Vektor-Druck-PDF Herunterladen", "mode_dropper": " Pipette & Foto", "dropper_btn_screen": "Bildschirm-Pipette", "dropper_dropzone_title": "Bild hier ablegen oder Einfügen (Strg+V)", "dropper_dropzone_sub": "Kundenfoto, Logo oder Katalog hochladen und auf die Zielfarbe klicken", "dropper_canvas_hint": "Fadenkreuz mit Lupe bewegen und auf den gewünschten Pixel klicken", "dropper_picked_msg": "Farbe erfolgreich abgetastet", "roll_rows_label": "Prüfreihen (Rollen-Vorschub)", "faq_title": "Häufig gestellte Fragen zu CMYK-Kalibrierung & Sonderfarben", "faq_1_q": "Warum weicht Bildschirm-RGB vom gedruckten CMYK ab?", "faq_1_a": "Monitore arbeiten mit additivem RGB-Farbraum, während der Druck subtraktive Pigmente nutzt. Auch Papiersorte und Veredelung beeinflussen das Druckergebnis.", "faq_2_q": "Wie wird die Testmatrix verwendet?", "faq_2_a": "Zielrezeptur eingeben, PDF auf Originalmaterial drucken, unter D50-Normlicht abmustern und die passende CMYK-Mischung im RIP hinterlegen.", "faq_3_q": "Was bedeutet die Schrittweite ±2%, ±5%, ±10%?", "faq_3_a": "Der Farbabstand zwischen den Feldern. ±5% ist Standard, ±2% dient der Feinabstimmung von CI-Farben.", "faq_4_q": "Was ist der Gesamtfarbauftrag (TAC)?", "faq_4_a": "Die Summe aller vier Kanäle (C+M+Y+K). Bei gestrichenem Papier sollte 300-320% nicht überschritten werden."}, "pt": {"title": "TintaPerfetta — Matriz de Calibração de Cor CMYK & Prova de Impressão", "badge": "OmniGraph", "hero_title": "Matriz de Variação CMYK & Acerto de Cor", "hero_desc": "Gerador de matrizes cromáticas de variação para acertar na cor logo na primeira impressão. Elimina arranques perdidos e poupa metros de bobina em rotativas Rotativa e digitais.", "input_section_title": "1. Cor Alvo de Partida", "input_section_sub": "Insira os valores estimados ou selecione uma amostra rápida", "preset_label": "Amostras Rápidas", "mode_cmyk": "CMYK Direto", "mode_hex": "HEX / RGB / Conta-gotas", "c_label": "Cyan (C)", "m_label": "Magenta (M)", "y_label": "Amarelo (Y)", "k_label": "Preto (K)", "hex_label": "Código de Cor (HEX ou RGB)", "config_section_title": "2. Configuração de Matriz e Máquina", "layout_mode_label": "Formato de Saída", "layout_sheet": " Folha Solta (A4 / A3 / SRA3)", "layout_strip": " Tira de Bobina Rotativa / Rotativa", "step_label": "Passo de Variação (Sensibilidade)", "step_fine": "Fino (±2%) — Ajuste Fino", "step_medium": "Médio (±5%) — Padrão Industrial", "step_coarse": "Amplo (±10%) — Procura Inicial", "axis_label": "Eixo de Variação Cromática", "axis_temp": "Tom / Temperatura (C/M/Y)", "axis_density": "Densidade / Luminosidade (Tinta e K)", "strip_width_label": "Largura da Bobina", "job_name_label": "Cliente / Trabalho", "job_press_label": "Impressora (ex. Rotativa Bobina)", "job_paper_label": "Suporte / Papel", "grid_title": "Matriz de Calibração Gerada", "grid_sub": "Imprima esta folha na sua máquina e compare fisicamente com a amostra do cliente", "btn_print": "Imprimir Folha de Prova", "btn_recenter": "Centrar Matriz nesta Cor", "btn_copy": "Copyr Receita CMYK", "tac_label": "Cobertura Total de Tinta (TAC)", "tac_safe": "Seguro (apto para qualquer papel)", "tac_warn": "Atenção (próximo do limite)", "selected_tile_title": "Detalhe da Cor Selecionada", "selected_none": "Clique em qualquer amostra para ver a sua receita CMYK e coordenadas exatas.", "print_sheet_title": "TintaPerfetta — Ficha Técnica de Calibração Cromática", "print_legend": "Instruções do Operador: 1) Imprimir no suporte final; 2) Comparar sob luz D50; 3) Identificar o tom coincidente e inserir no RIP.", "share_title": "Acha o TintaPerfetta útil?", "share_sub": "Partilhe esta ferramenta com colegas e técnicos de artes gráficas", "share_copy": "Copyr Ligação", "share_copied": "Copydo! ", "rights_reserved": "© 2026 OmniTools Lab — Divisão OmniGraph. Todos os direitos reservados.", "legal_disclaimer": "<strong>Notas Técnicas de Oficina:</strong> Os valores CMYK são matemáticos. A reprodução física depende do RIP, perfis ICC e absorção do suporte.", "support_type_label": "Tipo de Alimentação", "support_sheet": " Folha Solta", "support_roll": " Bobina Contínua", "sheet_format_label": "Formato de Folha", "sheet_sra3": "SRA3 (33 x 48 cm)", "sheet_custom": "Personalizado...", "width_cm_label": "Largura (cm)", "height_cm_label": "Altura (cm)", "orientation_label": "Orientação", "orient_portrait": "Vertical", "orient_landscape": "Horizontal", "roll_width_label": "Largura da Bobina (Passagem)", "roll_custom": "Largura Personalizada...", "strip_height_label": "Altura da Tira (Consumo Linear)", "btn_download_pdf": "Descarregar PDF Vetorial Pronto a Imprimir", "mode_dropper": " Conta-gotas & Foto", "dropper_btn_screen": "Conta-gotas Ecrã Inteiro", "dropper_dropzone_title": "Arraste a imagem ou Cole (Ctrl+V)", "dropper_dropzone_sub": "Carregue a foto do cliente, logótipo ou catálogo e clique na cor a reproduzir", "dropper_canvas_hint": "Mova a mira com lupa e clique no píxel pretendido", "dropper_picked_msg": "Cor capturada com sucesso", "roll_rows_label": "Linhas de Teste (Avanço de Bobina)", "faq_title": "Perguntas Frequentes sobre Calibração CMYK e Cores Diretas", "faq_1_q": "Por que as cores RGB no monitor diferem da impressão CMYK?", "faq_1_a": "Monitores emitem luz RGB com gama mais ampla, enquanto a impressão subtrai luz com tintas CMYK no papel. O substrato altera o tom final.", "faq_2_q": "Como utilizar a matriz TintaPerfetta?", "faq_2_a": "Insira a receita de cor, imprima o PDF vetorial no papel real, compare sob luz D50 e aplique os valores ideais no RIP.", "faq_3_q": "O que é o passo de sensibilidade ±2%, ±5%, ±10%?", "faq_3_a": "Variação percentual entre amostras vizinhas. ±5% é o padrão gráfico e ±2% para máxima precisão de marcas.", "faq_4_q": "O que é a Cobertura Total de Tinta (TAC)?", "faq_4_a": "É a soma dos quatro canais CMYK. Não deve ultrapassar 300-320% para evitar problemas de secagem."}};
+        const TRANSLATIONS = {"en": {"title": "TintaPerfetta — CMYK Color Bracketing Matrix & Print Matcher", "badge": "OmniGraph", "hero_title": "CMYK Bracketing Matrix & Print Proofing", "hero_desc": "Generates chromatic bracketing test grids to match any target color on the first run. Eliminates wasted make-ready meters on Rotativa web presses, digital and offset.", "input_section_title": "1. Baseline Target Color", "input_section_sub": "Enter estimated color values or select a prepress sample", "preset_label": "Quick Prepress Presets", "mode_cmyk": "Direct CMYK", "mode_hex": "HEX / RGB / Eyedropper", "c_label": "Cyan (C)", "m_label": "Magenta (M)", "y_label": "Yellow (Y)", "k_label": "Black (K)", "hex_label": "Color Code (HEX or RGB)", "config_section_title": "2. Proof & Press Settings", "layout_mode_label": "Proof Output Format", "layout_sheet": " Sheet-fed (A4 / A3 / SRA3)", "layout_strip": " Rotativa Web Strip / Roll-to-Roll", "step_label": "Bracketing Step (Sensitivity)", "step_fine": "Fine (±2%) — Fine-tuning & Substrate Match", "step_medium": "Medium (±5%) — Industry Standard", "step_coarse": "Coarse (±10%) — Broad Search", "axis_label": "Chromatic Variation Axis", "axis_temp": "Hue / Temperature (C/M/Y)", "axis_density": "Density / Brightness (Ink & K)", "strip_width_label": "Web Width (Roll)", "job_name_label": "Job / Client Name", "job_press_label": "Press Model (e.g. Rotativa Bobina)", "job_paper_label": "Substrate / Stock", "grid_title": "Generated Calibration Matrix", "grid_sub": "Print this target on your machine and physically match your physical sample against swatches", "btn_print": "Print Test Target", "btn_recenter": "Zoom: Recenter on this Swatch", "btn_copy": "Copy CMYK Formula", "tac_label": "Total Area Coverage (TAC)", "tac_safe": "Safe (suitable for any stock)", "tac_warn": "High (close to press limits)", "selected_tile_title": "Selected Swatch Details", "selected_none": "Click any swatch on the grid to view its exact CMYK formula and press coordinates.", "print_sheet_title": "TintaPerfetta — Chromatic Proofing Calibration Sheet", "print_legend": "Press Operator Instructions: 1) Print this target sheet on job substrate; 2) Compare sample under D50 daylight; 3) Match best patch and feed exact recipe into RIP.", "share_title": "Finding TintaPerfetta useful?", "share_sub": "Share this tool with fellow press operators and prepress designers", "share_copy": "Copy Link", "share_copied": "Copied!", "rights_reserved": "© 2026 OmniTools Lab — OmniGraph Division. All rights reserved.", "legal_disclaimer": "<strong>Prepress Technical Notes:</strong> This tool produces pure mathematical CMYK values. Physical color reproduction depends on RIP ICC profiles, machine temperature, dot gain, and substrate absorbency.", "support_type_label": "Substrate / Feed Type", "support_sheet": " Sheet-fed", "support_roll": " Continuous Roll / Web", "sheet_format_label": "Sheet Size", "sheet_sra3": "SRA3 (33 x 48 cm / 13x19\")", "sheet_custom": "Custom Size...", "width_cm_label": "Width (cm)", "height_cm_label": "Height (cm)", "orientation_label": "Orientation", "orient_portrait": "Portrait", "orient_landscape": "Landscape", "roll_width_label": "Roll / Web Width (Paper Path)", "roll_custom": "Custom Width...", "strip_height_label": "Test Strip Height (Linear Web Waste)", "btn_download_pdf": "Download Ready-to-Print Vector PDF", "mode_dropper": "Eyedropper & Photo", "dropper_btn_screen": "Full Screen Eyedropper", "dropper_dropzone_title": "Drop image here or Paste (Ctrl+V)", "dropper_dropzone_sub": "Upload customer photo, logo or catalog, then click the exact color to match", "dropper_canvas_hint": "Hover crosshair with magnifying loupe and click the target pixel", "dropper_picked_msg": "Color sampled successfully", "roll_rows_label": "Number of Test Rows (Roll Feed)", "faq_title": "Frequently Asked Questions about CMYK Calibration & Spot Colors", "faq_1_q": "Why does RGB on screen differ from printed CMYK?", "faq_1_a": "Monitors use additive RGB light with a broader color gamut, while printing subtracts light using physical CMYK inks on paper. Paper absorption, coating, and press calibration also heavily impact the final hue.", "faq_2_q": "How do I use the TintaPerfetta calibration chart?", "faq_2_a": "Enter your target color (or sample it via eyedropper). Select your substrate size (sheet or roll) and print the vector PDF on your target press and actual substrate. Compare with your physical reference under D50 standard lighting and apply the winning CMYK values in your RIP.", "faq_3_q": "What does sensitivity step (±2%, ±5%, ±10%) mean?", "faq_3_a": "It defines the ink percentage difference between adjacent patches. ±10% is for broad matching, ±5% is standard production tolerance, and ±2% is for micro-calibration on critical brand colors.", "faq_4_q": "What is Total Area Coverage (TAC)?", "faq_4_a": "TAC is the sum of all 4 ink channels (C+M+Y+K). Coated papers typically max out at 300-320%, while uncoated or newsprint should stay below 260-280% to avoid ink bleeding and slow drying."}, "it": {"title": "TintaPerfetta — Matrice di Calibrazione Colore & Prova Print CMYK", "badge": "OmniGraph", "hero_title": "CMYK Bracketing Matrix & Color Proofing", "hero_desc": "Generatore di matrici cromatiche di scarto per azzeccare la tinta esatta al primo colpo di stampa. Elimina gli avviamenti a vuoto e azzera lo spreco di metri di bobina su Rotativa, digitali e offset.", "input_section_title": "1. Colore Target di Partenza", "input_section_sub": "Enter target color recipe or choose standard printing presets", "preset_label": "Quick Reference Color Presets", "mode_cmyk": "CMYK Diretto", "mode_hex": "HEX / RGB / Pipetta", "c_label": "Cyan (C)", "m_label": "Magenta (M)", "y_label": "Yellow (Y)", "k_label": "Black (K)", "hex_label": "Codice Colore (HEX o RGB)", "config_section_title": "2. Configurazione Matrice & Macchina", "layout_mode_label": "Formato di Print Prova", "layout_sheet": "Single Sheet (A4 / A3 / SRA3)", "layout_strip": "Striscia Bobina Rotativa / Roll (Nastro Continuo)", "step_label": "Bracketing Sensitivity Step", "step_fine": "Fine (±2%) — Rifinitura & Taratura", "step_medium": "Medio (±5%) — Standard Industriale", "step_coarse": "Ampio (±10%) — Ricerca Iniziale", "axis_label": "Tipo di Variazione Cromatica", "axis_temp": "Tonalità / Temperatura (C/M/Y)", "axis_density": "Densità / Luminosità (Inchiostro & K)", "strip_width_label": "Larghezza Striscia Bobina", "job_name_label": "Client / Job Order", "job_press_label": "Macchina di Print (es. Rotativa Bobina)", "job_paper_label": "Supporto / Supporto Bobina", "grid_title": "Matrice di Calibrazione Generata", "grid_sub": "Print questo foglio sulla tua macchina e confronta fisicamente il campione con i tasselli numerati", "btn_print": "Print Scheda Prova", "btn_recenter": "Zoom: Centra su questo Tassello", "btn_copy": "Copy Recipe CMYK", "tac_label": "Somma Inchiostri (TAC)", "tac_safe": "Sicuro (adatto a qualsiasi carta)", "tac_warn": "Attenzione (limite max tipografico)", "selected_tile_title": "Dettaglio Tassello Selezionato", "selected_none": "Clicca su qualsiasi tassello della matrice per visualizzare la formula esatta e le coordinate di macchina.", "print_sheet_title": "TintaPerfetta — Scheda Tecnica di Calibrazione Cromatica", "print_legend": "Istruzioni Operatore: 1) Print il presente foglio su supporto di commessa; 2) Appoggia il campione cliente alla luce standard D50; 3) Individua il tassello coincidente e imposta la formula corrispondente nel RIP di macchina.", "share_title": "Ti è utile TintaPerfetta?", "share_sub": "Condividilo con il tuo reparto stampa, tipografi o colleghi grafici", "share_copy": "Copy Link", "share_copied": "Copyto!", "rights_reserved": "© 2026 OmniTools Lab — Divisione OmniGraph. Tutti i diritti riservati.", "legal_disclaimer": "<strong>Note Tecniche di Laboratorio:</strong> La presente matrice genera valori percentuali CMYK matematici standard. La resa finale effettiva dipende dal profilo ICC di macchina, dalla calibrazione del RIP, dal punto termico e dalla porosità del supporto di stampa.", "support_type_label": "Substrate & Feed Type", "support_sheet": " Single Sheet", "support_roll": " Continuous Roll / Web Press Continua", "sheet_format_label": "Sheet Size", "sheet_sra3": "SRA3 (33 x 48 cm)", "sheet_custom": "Personalizzato...", "width_cm_label": "Width (cm)", "height_cm_label": "Height (cm)", "orientation_label": "Orientation", "orient_portrait": "Portrait", "orient_landscape": "Landscape", "roll_width_label": "Roll Width (Web Width)", "roll_custom": "Custom...", "strip_height_label": "Altezza Striscia (Consumo Lineare)", "btn_download_pdf": "Scarica PDF Vettoriale Pronto Print", "mode_dropper": "Pipetta & Foto", "dropper_btn_screen": "Pipetta Schermo Intero", "dropper_dropzone_title": "Trascina qui l'immagine o Incolla (Ctrl+V)", "dropper_dropzone_sub": "Carica la foto del cliente, un logo o un catalogo, poi clicca sul colore esatto da riprodurre", "dropper_canvas_hint": "Muovi il mirino per esplorare con la lente di ingrandimento e clicca sul pixel desiderato", "dropper_picked_msg": "Colore campionato con successo", "roll_rows_label": "Control Rows (Web Advance)", "faq_title": "Domande Frequenti sulla Calibrazione CMYK e Tinte Piatte", "faq_1_q": "Why does RGB on screen differ from printed CMYK?", "faq_1_a": "Monitors use additive RGB light with a broader color gamut, while printing subtracts light using physical CMYK inks on paper. Paper absorption, coating, and press calibration also heavily impact the final hue.", "faq_2_q": "How do I use the TintaPerfetta calibration chart?", "faq_2_a": "Enter your target color (or sample it via eyedropper). Select your substrate size (sheet or roll) and print the vector PDF on your target press and actual substrate. Compare with your physical reference under D50 standard lighting and apply the winning CMYK values in your RIP.", "faq_3_q": "What does sensitivity step (±2%, ±5%, ±10%) mean?", "faq_3_a": "It defines the ink percentage difference between adjacent patches. ±10% is for broad matching, ±5% is standard production tolerance, and ±2% is for micro-calibration on critical brand colors.", "faq_4_q": "What is Total Area Coverage (TAC)?", "faq_4_a": "TAC is the sum of all 4 ink channels (C+M+Y+K). Coated papers typically max out at 300-320%, while uncoated or newsprint should stay below 260-280% to avoid ink bleeding and slow drying."}};
 
         
 // Top DESK Dropdown
@@ -3649,7 +3652,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="flex items-center gap-2">
                         ${TOOL_ICONS_JS[id] || `<span class="w-4 h-4 rounded-none ${tool.color} text-white flex items-center justify-center text-[10px] font-bold">●</span>`}
                         <span class="text-xs font-bold tracking-tight">${tool.name}</span>
-                        <span class="text-[9px] font-mono px-1.5 py-0.2 bg-blue-600 rounded text-white font-bold">Finestra Staccata</span>
+                        <span class="text-[9px] font-mono tabular-nums px-1.5 py-0.2 bg-blue-600 rounded text-white font-bold">Finestra Staccata</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button onclick="window.OmniMultiWindow.dockBack('${id}')" title="Riancora nella barra delle schede in alto" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-400 hover:text-white text-[11px] font-bold transition flex items-center gap-1">
@@ -3665,7 +3668,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <iframe src="${(window.location.pathname.startsWith('/en/') && tool.url_en) ? ('/' + tool.url_en.replace(/^\/+/, '') + '.html') : ('/' + tool.url.replace(/^\/+/, '') + '.html')}" class="w-full flex-1 border-0"></iframe>
                     <!-- Resize grip bar at bottom -->
                     <div class="h-4 bg-slate-100 border-t border-slate-200/80 flex items-center justify-between px-2 text-[10px] text-slate-400 select-none">
-                        <span class="font-mono">Ridimensiona finestra trascinando i bordi</span>
+                        <span class="font-mono tabular-nums">Ridimensiona finestra trascinando i bordi</span>
                         <div class="window-resize-grip w-3.5 h-3.5 flex items-center justify-center cursor-se-resize text-slate-500 hover:text-slate-900 active:text-blue-600 transition" title="Trascina per ridimensionare larghezza e altezza">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 19H5m14-6H11m8-6H17"/></svg>
                         </div>
@@ -3804,7 +3807,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${iconMarkup}
                     <span class="truncate max-w-[100px] sm:max-w-[140px]">${tool.name}</span>
                 </a>
-                <button onclick="event.preventDefault(); event.stopPropagation(); window.OmniMultiWindow.detachTool('${id}')" title="Stacca in finestra affiancata" class="hover:text-amber-300 p-0.5 text-slate-300 hover:bg-slate-700/50 transition font-mono text-[10px]">
+                <button onclick="event.preventDefault(); event.stopPropagation(); window.OmniMultiWindow.detachTool('${id}')" title="Stacca in finestra affiancata" class="hover:text-amber-300 p-0.5 text-slate-300 hover:bg-slate-700/50 transition font-mono tabular-nums text-[10px]">
                     ↗
                 </button>
                 <button onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab text-[#94A3B8] hover:text-white hover:bg-rose-600/80 p-0.5 transition" style="border-radius: 0px;" title="Chiudi scheda">
@@ -4240,7 +4243,16 @@ function switchInputMode(mode) {
             if (val === 'CUSTOM') {
                 customBox.classList.remove('hidden');
             } else {
-                if (val === 'A4') {
+                if (val === 'LETTER') {
+                    document.getElementById('sheetWidthInput').value = 21.59;
+                    document.getElementById('sheetHeightInput').value = 27.94;
+                } else if (val === 'TABLOID') {
+                    document.getElementById('sheetWidthInput').value = 27.94;
+                    document.getElementById('sheetHeightInput').value = 43.18;
+                } else if (val === 'SUPERB') {
+                    document.getElementById('sheetWidthInput').value = 33.02;
+                    document.getElementById('sheetHeightInput').value = 48.26;
+                } else if (val === 'A4') {
                     document.getElementById('sheetWidthInput').value = 21.0;
                     document.getElementById('sheetHeightInput').value = 29.7;
                 } else if (val === 'A3') {
@@ -4320,7 +4332,7 @@ function switchInputMode(mode) {
                 const totalSamples = rollRows * colsCount;
                 const estEl = document.getElementById('rollAdvanceEstimate');
                 if (estEl) {
-                    estEl.textContent = `${totalSamples} campioni • ${calculatedHeightCm.toFixed(1)} cm`;
+                    estEl.textContent = `${totalSamples} swatches • ${(calculatedHeightCm / 2.54).toFixed(1)} in (${calculatedHeightCm.toFixed(1)} cm)`;
                 }
             }
 
@@ -4329,11 +4341,13 @@ function switchInputMode(mode) {
 
             const wCmStr = (wMm / 10).toFixed(1).replace('.0', '');
             const hCmStr = (hMm / 10).toFixed(1).replace('.0', '');
-            const dimText = `${wCmStr} × ${hCmStr} cm`;
+            const wInStr = (wMm / 25.4).toFixed(1).replace(/\.0$/, '');
+            const hInStr = (hMm / 25.4).toFixed(1).replace(/\.0$/, '');
+            const dimText = `${wInStr} × ${hInStr} in (${wCmStr} × ${hCmStr} cm)`;
 
             if (document.getElementById('liveSizeIndicator')) document.getElementById('liveSizeIndicator').textContent = dimText;
             if (document.getElementById('printFormatName')) document.getElementById('printFormatName').textContent = dimText;
-            if (document.getElementById('matrixDimFooter')) document.getElementById('matrixDimFooter').textContent = `Dimensioni Foglio: ${dimText} • FOGRA39`;
+            if (document.getElementById('matrixDimFooter')) document.getElementById('matrixDimFooter').textContent = `Sheet Size: ${dimText} • GRACoL / SWOP Coated`;
             const badgeEl = document.getElementById('badgeFormatIndicator');
             if (badgeEl) badgeEl.textContent = dimText;
 
@@ -4437,20 +4451,20 @@ function switchInputMode(mode) {
             const badge = document.getElementById('tacStatusBadge');
             if (tac > 320) {
                 badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-none bg-rose-50 text-rose-700 border border-rose-200";
-                badge.textContent = "Alto (>320%)";
+                badge.textContent = "High (>320%)";
             } else if (tac > 300) {
                 badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-none bg-amber-50 text-amber-700 border border-amber-200";
-                badge.textContent = "Limite (300%)";
+                badge.textContent = "Limit (300%)";
             } else {
                 badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-none bg-emerald-50 text-emerald-700 border border-emerald-200";
-                badge.textContent = "Sicuro (<300%)";
+                badge.textContent = "Safe (<300%)";
             }
         }
 
         function updatePrintMetadata() {
-            const job = document.getElementById('jobInput').value.trim() || 'Lavoro Campione';
-            const press = document.getElementById('pressInput').value.trim() || 'Rotativa a Bobina';
-            const paper = document.getElementById('paperInput').value.trim() || 'Patinata Lucida';
+            const job = document.getElementById('jobInput').value.trim() || 'Sample Job';
+            const press = document.getElementById('pressInput').value.trim() || 'Digital / Web Press';
+            const paper = document.getElementById('paperInput').value.trim() || 'Coated Gloss (80 lb / 120 gsm)';
 
             if (document.getElementById('printJobName')) document.getElementById('printJobName').textContent = job;
             if (document.getElementById('printPressName')) document.getElementById('printPressName').textContent = press;
@@ -4509,13 +4523,13 @@ function switchInputMode(mode) {
             trHead.className = "border-b border-slate-200";
             
             const thCorner = document.createElement('th');
-            thCorner.className = "p-1 text-slate-400 font-mono text-[9px] w-8";
+            thCorner.className = "p-1 text-slate-400 font-mono tabular-nums text-[9px] w-8";
             thCorner.textContent = "R/C";
             trHead.appendChild(thCorner);
 
             for (let c = 0; c < cols; c++) {
                 const th = document.createElement('th');
-                th.className = "p-1 sm:p-1.5 text-slate-700 font-mono text-[11px] sm:text-xs font-black";
+                th.className = "p-1 sm:p-1.5 text-slate-700 font-mono tabular-nums text-[11px] sm:text-xs font-black";
                 const deltaCol = (c - centerCol) * step;
                 th.innerHTML = `${c + 1}<br><span class="text-[9px] sm:text-[10px] font-bold text-slate-400">${deltaCol >= 0 ? '+' : ''}${deltaCol}%</span>`;
                 trHead.appendChild(th);
@@ -4531,7 +4545,7 @@ function switchInputMode(mode) {
 
                 const tdRowLabel = document.createElement('td');
                 const deltaRow = (r - centerRow) * step;
-                tdRowLabel.className = "p-1 sm:p-1.5 font-mono font-black text-slate-700 text-xs sm:text-sm w-8";
+                tdRowLabel.className = "p-1 sm:p-1.5 font-mono tabular-nums font-black text-slate-700 text-xs sm:text-sm w-8";
                 tdRowLabel.innerHTML = `${rowLetters[r]}<br><span class="text-[9px] sm:text-[10px] font-bold text-slate-400">${deltaRow >= 0 ? '+' : ''}${deltaRow}%</span>`;
                 tr.appendChild(tdRowLabel);
 
@@ -4608,10 +4622,10 @@ function switchInputMode(mode) {
 
                     swatchBtn.innerHTML = `
                         <div class="flex items-center justify-between leading-none" style="color: ${textColor}">
-                            <span class="font-mono font-black text-xs sm:text-sm tracking-wide">${coordName}</span>
+                            <span class="font-mono tabular-nums font-black text-xs sm:text-sm tracking-wide">${coordName}</span>
                             ${isCenter ? '<span class="text-xs sm:text-sm font-black px-1.5 py-0.5 rounded bg-amber-400 text-slate-900 shadow-2xs">BASE</span>' : ''}
                         </div>
-                        <div class="font-mono font-extrabold text-[10px] sm:text-xs leading-tight tracking-tight mt-auto" style="color: ${textColor}">
+                        <div class="font-mono tabular-nums font-extrabold text-[10px] sm:text-xs leading-tight tracking-tight mt-auto" style="color: ${textColor}">
                             <div class="bg-black/30 backdrop-blur-xs px-1.5 py-1 rounded-none inline-block w-full">
                                 C:${tileC} M:${tileM} Y:${tileY} K:${tileK}
                             </div>
