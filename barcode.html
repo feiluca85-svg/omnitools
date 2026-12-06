@@ -5,8 +5,8 @@
     <meta name="google-site-verification" content="MRdbDm9lLhokeD3I0FOpUSOhNaF_2WaveKvu52FxtG4">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Generatore Codici a Barre Online Vettoriale SVG & PDF — EAN-13, Tessera Sanitaria & Verifica GS1</title>
-    <meta name="description" content="Generatore professionale di codici a barre vettoriali SVG e PDF ad alta risoluzione (EAN-13, EAN-8, UPC-A, Code 128, Code 39 per Tessera Sanitaria, ITF-14). Include simulatore contrasto laser 670 nm conforme alle specifiche ufficiali GS1.">
+    <title>Generatore Codici a Barre EAN-13, Code 128 e GS1 | OmniTools</title>
+    <meta name="description" content="Genera gratis codici a barre vettoriali SVG e PNG (EAN-13, Code 128, ITF-14, Tessera Sanitaria) in mm con check-digit e verifica GS1 670 nm. Senza login.">
 
     <!-- Canonical & SEO Meta Tags -->
     <link rel="canonical" href="https://www.omnitoolslab.com/barcode" />
@@ -17,8 +17,8 @@
 
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="OmniBarcode Studio — Generatore Codici a Barre Vettoriale SVG & Verifica GS1">
-    <meta property="og:description" content="Genera codici a barre SVG vettoriali puri e PDF per packaging, editoria e sanità. Con simulatore laser GS1 a 670 nm, contagocce colori e preset Tessera Sanitaria.">
+    <meta property="og:title" content="Generatore Codici a Barre EAN-13, Code 128 e GS1 | OmniTools">
+    <meta property="og:description" content="Genera gratis codici a barre vettoriali SVG e PNG (EAN-13, Code 128, ITF-14, Tessera Sanitaria) in mm con check-digit e verifica GS1 670 nm. Senza login.">
     <meta property="og:url" content="https://www.omnitoolslab.com/barcode">
     <meta property="og:site_name" content="OmniTools Lab">
     <meta property="og:image" content="https://www.omnitoolslab.com/og-barcode.png">
@@ -140,7 +140,7 @@
             font-family: 'OCR-B';
             src: local('OCR-B 10 BT'), local('OCR-B'), local('OCRB'), local('Lucida Sans Typewriter'), local('Monaco'), local('Courier New');
         }
-        .num-tabular {
+        .num-tabular tabular-nums {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -241,7 +241,7 @@
         }
 
         /* --- TECHNICAL UI GLOBAL RULES (Task 1) --- */
-        input[type="number"], .font-mono, .result-val, [data-result] {
+        input[type="number"], .font-mono tabular-nums, .result-val, [data-result] {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -308,8 +308,8 @@
             border-color: #334155 !important;
             color: #e2e8f0 !important;
         }
-        html.omni-dark .no-print .font-mono[class*="bg-white"],
-        html.omni-dark .font-mono[class*="bg-white"] {
+        html.omni-dark .no-print .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .font-mono tabular-nums[class*="bg-white"] {
             background-color: #0f172a !important;
             border-color: #475569 !important;
             color: #38bdf8 !important;
@@ -332,23 +332,23 @@
             border-color: #334155 !important;
         }
                         /* Costola-specific glowing formula pills in dark mode */
-        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-amber-"] .font-mono,
-        html.omni-dark .no-print[class*="border-orange-"] .font-mono {
+        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-amber-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-orange-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(245, 158, 11, 0.45) !important;
             color: #fbbf24 !important;
         }
-        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-emerald-"] .font-mono,
-        html.omni-dark .no-print[class*="border-teal-"] .font-mono {
+        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-emerald-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-teal-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(16, 185, 129, 0.45) !important;
             color: #34d399 !important;
         }
-        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-rose-"] .font-mono,
-        html.omni-dark .no-print[class*="border-pink-"] .font-mono {
+        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono tabular-nums[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-rose-"] .font-mono tabular-nums,
+        html.omni-dark .no-print[class*="border-pink-"] .font-mono tabular-nums {
             background-color: #0f172a !important;
             border-color: rgba(244, 63, 94, 0.45) !important;
             color: #fb7185 !important;
@@ -1001,7 +1001,7 @@
                 <div id="topNewToolDropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-none shadow-2xl border border-slate-200 z-50 p-2 space-y-2 text-left max-h-[82vh] overflow-y-auto">
                     <div class="px-2 pt-1 pb-0.5 border-b border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-slate-400 uppercase">
                         <span id="topDropChooseCalc">Scegli Calcolatore</span>
-                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono">22 Tool</span>
+                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono tabular-nums">22 Tool</span>
                     </div>
 
                     <!-- Category: OmniBuilding -->
@@ -1018,7 +1018,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                     <span class="nav-tool-name font-bold">RampaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">DM 236/89</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">DM 236/89</span>
             </a>
             
             <a href="/scale" data-nav-tool-id="scale" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1026,7 +1026,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                     <span class="nav-tool-name font-bold">ScalaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Blondel</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Blondel</span>
             </a>
             
             <a href="/tubi" data-nav-tool-id="tubi" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1034,7 +1034,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                     <span class="nav-tool-name font-bold">TubiFacili</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Scarichi</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Scarichi</span>
             </a>
             
             <a href="/tetto" data-nav-tool-id="tetto" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1042,7 +1042,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                     <span class="nav-tool-name font-bold">TettoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Pendenza & Falda</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Pendenza & Falda</span>
             </a>
             
             <a href="/taglio" data-nav-tool-id="taglio" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1050,7 +1050,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                     <span class="nav-tool-name font-bold">TaglioOttimo</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Bin-Packing 1D</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Bin-Packing 1D</span>
             </a>
             
             <a href="/piastrelle" data-nav-tool-id="piastrelle" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1058,7 +1058,7 @@
                     <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Superfici & Posa</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Superfici & Posa</span>
             </a>
     </div>
 </details>
@@ -1077,7 +1077,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                     <span class="nav-tool-name font-bold">DorsoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Brossura</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Brossura</span>
             </a>
             
             <a href="/dpi" data-nav-tool-id="dpi" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1085,7 +1085,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                     <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">DPI / PPI</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">DPI / PPI</span>
             </a>
             
             <a href="/tinta" data-nav-tool-id="tinta" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1093,7 +1093,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                     <span class="nav-tool-name font-bold">TintaPerfetta</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Color Match</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Color Match</span>
             </a>
             
             <a href="/barcode" data-nav-tool-id="barcode" class="flex items-center justify-between p-2 rounded-none text-xs transition bg-blue-600 text-white font-bold">
@@ -1101,7 +1101,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                     <span class="nav-tool-name font-bold">OmniBarcode</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ISO/IEC 15420</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ISO/IEC 15420</span>
             </a>
             
             <a href="/copertura" data-nav-tool-id="copertura" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1109,7 +1109,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                     <span class="nav-tool-name font-bold">CoperturaFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">ISO 12647-2</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">ISO 12647-2</span>
             </a>
             
             <a href="/resa" data-nav-tool-id="resa" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1117,7 +1117,7 @@
                     <span class="w-4 h-4 rounded-none bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                     <span class="nav-tool-name font-bold">ResaCarta</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Fogli Macchina</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Fogli Macchina</span>
             </a>
     </div>
 </details>
@@ -1136,7 +1136,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                     <span class="nav-tool-name font-bold">MutuoFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Finanziario</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Finanziario</span>
             </a>
             
             <a href="/pac" data-nav-tool-id="pac" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1144,7 +1144,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                     <span class="nav-tool-name font-bold">InteresseComposto</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Piano Accumulo</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Piano Accumulo</span>
             </a>
             
             <a href="/margine" data-nav-tool-id="margine" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1152,7 +1152,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                     <span class="nav-tool-name font-bold">MargineFacile</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Markup / IVA</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Markup / IVA</span>
             </a>
             
             <a href="/estinzione" data-nav-tool-id="estinzione" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1160,7 +1160,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                     <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Bersani</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Bersani</span>
             </a>
             
             <a href="/risparmio" data-nav-tool-id="risparmio" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1168,7 +1168,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                     <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Sinking Fund</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Sinking Fund</span>
             </a>
             
             <a href="/fire" data-nav-tool-id="fire" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
@@ -1176,7 +1176,7 @@
                     <span class="w-4 h-4 rounded-none bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                     <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                 </div>
-                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Trinity Study</span>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Trinity Study</span>
             </a>
     </div>
 </details>
@@ -1194,28 +1194,28 @@
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                 <span class="nav-tool-name font-bold">ShelfLife Export</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">UE • FDA • CFIA</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">UE • FDA • CFIA</span>
                         </a>
 <a href="/nutriexport" data-nav-tool-id="nutriexport" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                 <span class="nav-tool-name font-bold">NutriExport Converter</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">FDA 21 CFR</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">FDA 21 CFR</span>
                         </a>
 <a href="/impasti" data-nav-tool-id="impasti" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                 <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Baker's %</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">Baker's %</span>
                         </a>
 <a href="/idratazione" data-nav-tool-id="idratazione" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                 <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                             </div>
-                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">T-Base &amp; Ghiaccio</span>
+                            <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono tabular-nums font-bold">T-Base &amp; Ghiaccio</span>
                         </a>
     </div>
 </details>
@@ -1245,7 +1245,7 @@
                 </div>
             </div>
             <div class="flex items-center gap-2.5">
-                <div class="text-right text-[10px] text-slate-600 font-mono leading-tight">
+                <div class="text-right text-[10px] text-slate-600 font-mono tabular-nums leading-tight">
                 <div id="omniUniversalPrintDate" class="font-bold text-slate-900">Data: --/--/----</div>
                 <div>Specifica: ISO/IEC 15420</div>
                 <div class="text-rose-700 font-bold">www.omnitoolslab.com/barcode</div>
@@ -1329,7 +1329,7 @@
                 <div id="mobileHeaderToolDropdown" class="hidden absolute left-0 top-full mt-1 w-72 max-w-[85vw] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[75vh] overflow-y-auto" style="border-radius: 0px;">
                     <div class="px-2 pt-1 pb-1 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                         <span>Tutti i Calcolatori</span>
-                        <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">22 Tool</span>
+                        <span class="text-blue-600 dark:text-blue-400 font-mono tabular-nums font-bold">22 Tool</span>
                     </div>
 
                     <!-- 1. OmniFinance (Active Division - First) -->
@@ -1347,42 +1347,42 @@
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                                     <span class="nav-tool-name font-bold">MutuoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Rata</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Rata</span>
                             </a>
                             <a href="/pac" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                                     <span class="nav-tool-name font-bold">InteresseComposto</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">PAC</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">PAC</span>
                             </a>
                             <a href="/margine" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">MargineFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Markup</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Markup</span>
                             </a>
                             <a href="/estinzione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                                     <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Bersani</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Bersani</span>
                             </a>
                             <a href="/risparmio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Goal</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Goal</span>
                             </a>
                             <a href="/fire" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                                     <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Trinity</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Trinity</span>
                             </a>
                         </div>
                     </details>
@@ -1402,42 +1402,42 @@
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                                     <span class="nav-tool-name font-bold">RampaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DM 236</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DM 236</span>
                             </a>
                             <a href="/scale" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                                     <span class="nav-tool-name font-bold">ScalaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Blondel</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Blondel</span>
                             </a>
                             <a href="/tubi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                                     <span class="nav-tool-name font-bold">TubiFacili</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Scarichi</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Scarichi</span>
                             </a>
                             <a href="/tetto" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                                     <span class="nav-tool-name font-bold">TettoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pendenza</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pendenza</span>
                             </a>
                             <a href="/taglio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                                     <span class="nav-tool-name font-bold">TaglioOttimo</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">1D Cut</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">1D Cut</span>
                             </a>
                             <a href="/piastrelle" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-amber-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Posa</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Posa</span>
                             </a>
                         </div>
                     </details>
@@ -1457,42 +1457,42 @@
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                                     <span class="nav-tool-name font-bold">DorsoFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">KDP</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">KDP</span>
                             </a>
                             <a href="/dpi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                                     <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DPI</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DPI</span>
                             </a>
                             <a href="/tinta" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                                     <span class="nav-tool-name font-bold">TintaPerfetta</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pantone</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pantone</span>
                             </a>
                             <a href="/barcode" class="flex items-center justify-between p-2 text-xs transition bg-blue-600 text-white font-bold" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                                     <span class="nav-tool-name">OmniBarcode</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono font-bold" style="border-radius: 0px;">Attivo</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono tabular-nums font-bold" style="border-radius: 0px;">Attivo</span>
                             </a>
                             <a href="/copertura" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                                     <span class="nav-tool-name font-bold">CoperturaFacile</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">CMYK</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">CMYK</span>
                             </a>
                             <a href="/resa" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ResaCarta</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Resa</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Resa</span>
                             </a>
                         </div>
                     </details>
@@ -1512,28 +1512,28 @@
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">ShelfLife Export</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">TMC</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">TMC</span>
                             </a>
                             <a href="/nutriexport" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                     <span class="nav-tool-name font-bold">NutriExport Converter</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">FDA</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">FDA</span>
                             </a>
                             <a href="/impasti" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                     <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Baker's %</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Baker's %</span>
                             </a>
                             <a href="/idratazione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                 <div class="flex items-center gap-2">
                                     <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                     <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                                 </div>
-                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Idratazione</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Idratazione</span>
                             </a>
                         </div>
                     </details>
@@ -1565,7 +1565,7 @@
                     <div id="headerToolDropdown" class="hidden absolute left-0 mt-1 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[80vh] overflow-y-auto" style="border-radius: 0px;">
                         <div class="px-2 pt-1 pb-1 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                             <span id="headerDropTitle">Tutti i Calcolatori</span>
-                            <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">22 Tool</span>
+                            <span class="text-blue-600 dark:text-blue-400 font-mono tabular-nums font-bold">22 Tool</span>
                         </div>
 
                         <!-- 1. OmniFinance (Active Division - First) -->
@@ -1583,42 +1583,42 @@
                                         <span class="w-4 h-4 bg-emerald-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></span>
                                         <span class="nav-tool-name">PiastrellaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono font-bold" style="border-radius: 0px;">Attivo</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono tabular-nums font-bold" style="border-radius: 0px;">Attivo</span>
                                 </a>
                                 <a href="/pac" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
                                         <span class="nav-tool-name font-bold">InteresseComposto</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">PAC</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">PAC</span>
                                 </a>
                                 <a href="/margine" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V5a2 2 0 012-2z"/></svg></span>
                                         <span class="nav-tool-name font-bold">MargineFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Markup</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Markup</span>
                                 </a>
                                 <a href="/estinzione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
                                         <span class="nav-tool-name font-bold">EstinzioneMutuo</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Bersani</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Bersani</span>
                                 </a>
                                 <a href="/risparmio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
                                         <span class="nav-tool-name font-bold">ObiettivoRisparmio</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Goal</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Goal</span>
                                 </a>
                                 <a href="/fire" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-emerald-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></span>
                                         <span class="nav-tool-name font-bold">FIRE & Rendita</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Trinity</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Trinity</span>
                                 </a>
                             </div>
                         </details>
@@ -1638,42 +1638,42 @@
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/></svg></span>
                                         <span class="nav-tool-name font-bold">RampaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DM 236</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DM 236</span>
                                 </a>
                                 <a href="/scale" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/></svg></span>
                                         <span class="nav-tool-name font-bold">ScalaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Blondel</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Blondel</span>
                                 </a>
                                 <a href="/tubi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/></svg></span>
                                         <span class="nav-tool-name font-bold">TubiFacili</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Scarichi</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Scarichi</span>
                                 </a>
                                 <a href="/tetto" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/></svg></span>
                                         <span class="nav-tool-name font-bold">TettoFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pendenza</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pendenza</span>
                                 </a>
                                 <a href="/taglio" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/></svg></span>
                                         <span class="nav-tool-name font-bold">TaglioOttimo</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">1D Cut</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">1D Cut</span>
                                 </a>
                                 <a href="/piastrelle" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-amber-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
                                         <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Posa</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Posa</span>
                                 </a>
                             </div>
                         </details>
@@ -1693,42 +1693,42 @@
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
                                         <span class="nav-tool-name font-bold">DorsoFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">KDP</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">KDP</span>
                                 </a>
                                 <a href="/dpi" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
                                         <span class="nav-tool-name font-bold">RisoluzioneFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">DPI</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">DPI</span>
                                 </a>
                                 <a href="/tinta" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4c0-2.5 4-8 4-8s4 5.5 4 8a4 4 0 01-4 4z"/></svg></span>
                                         <span class="nav-tool-name font-bold">TintaPerfetta</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Pantone</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Pantone</span>
                                 </a>
                                 <a href="/barcode" class="flex items-center justify-between p-2 text-xs transition bg-blue-600 text-white font-bold" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-600 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6v12M8 6v12M12 6v12M15 6v12M19 6v12"/></svg></span>
                                         <span class="nav-tool-name">OmniBarcode</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono font-bold" style="border-radius: 0px;">Attivo</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-white/20 font-mono tabular-nums font-bold" style="border-radius: 0px;">Attivo</span>
                                 </a>
                                 <a href="/copertura" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a7 7 0 01-7 7m7-7a7 7 0 00-7-7m0 14a7 7 0 01-7-7m7 7v4m0-18v4"/></svg></span>
                                         <span class="nav-tool-name font-bold">CoperturaFacile</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">CMYK</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">CMYK</span>
                                 </a>
                                 <a href="/resa" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-rose-700 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                         <span class="nav-tool-name font-bold">ResaCarta</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Resa</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Resa</span>
                                 </a>
                             </div>
                         </details>
@@ -1748,28 +1748,28 @@
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
                                         <span class="nav-tool-name font-bold">ShelfLife Export</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">TMC</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">TMC</span>
                                 </a>
                                 <a href="/nutriexport" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
                                         <span class="nav-tool-name font-bold">NutriExport Converter</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">FDA</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">FDA</span>
                                 </a>
                                 <a href="/impasti" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/></svg></span>
                                         <span class="nav-tool-name font-bold">BatchScaler Pro</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Baker's %</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Baker's %</span>
                                 </a>
                                 <a href="/idratazione" class="flex items-center justify-between p-2 text-xs transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" style="border-radius: 0px;">
                                     <div class="flex items-center gap-2">
                                         <span class="w-4 h-4 bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
                                         <span class="nav-tool-name font-bold">HygroBalance Lab</span>
                                     </div>
-                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono font-bold" style="border-radius: 0px;">Idratazione</span>
+                                    <span class="text-[9px] uppercase px-1.5 py-0.2 bg-black/10 dark:bg-white/10 font-mono tabular-nums font-bold" style="border-radius: 0px;">Idratazione</span>
                                 </a>
                             </div>
                         </details>
@@ -1822,7 +1822,7 @@
                         OMNIGRAPH · PACKAGING & EDITORIA
                     </span>
                 </div>
-                <h1 id="heroTitle" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">Generatore Codici a Barre Vettoriale & GS1</h1>
+                <h1 id="heroTitle" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">Generatore Codici a Barre Vettoriale (EAN-13, Code 128 &amp; GS1)</h1>
                 <p id="heroDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
                     Genera codici a barre SVG vettoriali puri e PDF per packaging, editoria e magazzino. Include preset per Tessera Sanitaria (Code 39), contagocce colori e simulatore contrasto laser 670 nm conforme alle specifiche GS1.
                 </p>
@@ -1893,12 +1893,12 @@
                                 <label id="inputLabel" class="text-xs font-bold text-slate-800 dark:text-slate-200">
                                     Codice / Dati da Codificare
                                 </label>
-                                <span id="checksumStatus" class="text-[10px] font-bold num-tabular text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800">
+                                <span id="checksumStatus" class="text-[10px] font-bold num-tabular tabular-nums text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800">
                                     Check-digit auto
                                 </span>
                             </div>
                             <div class="relative">
-                                <input type="text" id="barcodeValue" value="801234567890" oninput="updateBarcode()" placeholder="Es. 801234567890" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none px-3 py-2 text-base sm:text-sm font-mono num-tabular font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600 transition">
+                                <input type="text" id="barcodeValue" value="801234567890" oninput="updateBarcode()" placeholder="Es. 801234567890" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none px-3 py-2 text-base sm:text-sm font-mono tabular-nums num-tabular tabular-nums font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600 transition">
                                 <button type="button" onclick="randomizeCode()" class="absolute right-2 top-1.5 px-2 py-1 text-[10px] font-bold text-slate-600 dark:text-slate-300 hover:text-rose-700 dark:hover:text-rose-300 bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-slate-700 rounded-none border border-slate-200 dark:border-slate-700 transition inline-flex items-center gap-1 cursor-pointer" title="Genera codice casuale">
                                     <svg class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                                     <span>Random</span>
@@ -1922,7 +1922,7 @@
                                     <label for="bearerBarsCheck" class="text-xs font-bold text-slate-900 dark:text-white cursor-pointer block">
                                         Cornice Portante GS1 (Bearer Bars)
                                     </label>
-                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal num-tabular">Spessore 4.8 mm per evitare distorsioni su cartone ondulato</span>
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal num-tabular tabular-nums">Spessore 4.8 mm per evitare distorsioni su cartone ondulato</span>
                                 </div>
                                 <input type="checkbox" id="bearerBarsCheck" checked onchange="updateBarcode()" class="w-4 h-4 rounded-none text-rose-600 focus:ring-rose-500 cursor-pointer">
                             </div>
@@ -1932,21 +1932,21 @@
                                 <div>
                                     <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                         <span id="barWidthLabel">Spessore</span>
-                                        <span id="barWidthVal" class="font-mono num-tabular text-rose-600 dark:text-rose-400 font-bold">2 px</span>
+                                        <span id="barWidthVal" class="font-mono tabular-nums num-tabular tabular-nums text-rose-600 dark:text-rose-400 font-bold">2 px</span>
                                     </div>
                                     <input type="range" id="barWidth" min="1" max="4" step="0.5" value="2" oninput="updateBarcode()" class="w-full accent-rose-600 cursor-pointer">
                                 </div>
                                 <div>
                                     <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                         <span id="barHeightLabel">Altezza</span>
-                                        <span id="barHeightVal" class="font-mono num-tabular text-rose-600 dark:text-rose-400 font-bold">60 px</span>
+                                        <span id="barHeightVal" class="font-mono tabular-nums num-tabular tabular-nums text-rose-600 dark:text-rose-400 font-bold">60 px</span>
                                     </div>
                                     <input type="range" id="barHeight" min="30" max="120" step="5" value="60" oninput="updateBarcode()" class="w-full accent-rose-600 cursor-pointer">
                                 </div>
                                 <div>
                                     <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                         <span id="quietZoneLabel">Margine</span>
-                                        <span id="quietZoneVal" class="font-mono num-tabular text-rose-600 dark:text-rose-400 font-bold">10 px</span>
+                                        <span id="quietZoneVal" class="font-mono tabular-nums num-tabular tabular-nums text-rose-600 dark:text-rose-400 font-bold">10 px</span>
                                     </div>
                                     <input type="range" id="quietZone" min="0" max="30" step="5" value="10" oninput="updateBarcode()" class="w-full accent-rose-600 cursor-pointer">
                                 </div>
@@ -1963,7 +1963,7 @@
                         <h2 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wide truncate">
                             Anteprima Vettoriale
                         </h2>
-                        <span id="barcodeSpecsBadge" class="text-[9px] font-mono num-tabular font-bold px-1.5 py-0.5 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
+                        <span id="barcodeSpecsBadge" class="text-[9px] font-mono tabular-nums num-tabular tabular-nums font-bold px-1.5 py-0.5 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
                             EAN-13 · Vettoriale
                         </span>
                     </div>
@@ -1980,7 +1980,7 @@
                             </button>
                         </div>
                         <!-- Compact GS1 PCS Badge -->
-                        <span id="pcsBadge" class="text-[10px] font-mono num-tabular font-black px-2 py-1 rounded-none bg-emerald-950 text-emerald-300 border border-emerald-700">
+                        <span id="pcsBadge" class="text-[10px] font-mono tabular-nums num-tabular tabular-nums font-black px-2 py-1 rounded-none bg-emerald-950 text-emerald-300 border border-emerald-700">
                             PCS: 100%
                         </span>
                     </div>
@@ -2019,7 +2019,7 @@
                         <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     </span>
                     <div class="min-w-0 flex-1">
-                        <span id="gs1VerdictTitle" class="font-extrabold text-emerald-300 num-tabular block sm:inline">CONFORME GS1 — PCS Ottimale (100%)</span>
+                        <span id="gs1VerdictTitle" class="font-extrabold text-emerald-300 num-tabular tabular-nums block sm:inline">CONFORME GS1 — PCS Ottimale (100%)</span>
                         <span id="gs1VerdictDesc" class="text-[11px] text-slate-300 hidden sm:inline ml-1.5 border-l border-emerald-500/30 pl-2">Contrasto spettrale verificato a 670 nm.</span>
                     </div>
                 </div>
@@ -2044,19 +2044,19 @@
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                                 <button type="button" onclick="applyStylePreset('gs1')" class="p-2 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-rose-500 text-left transition active:scale-95 group cursor-pointer">
                                     <span class="text-[11px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 block truncate" id="presetStyleGs1">Standard GS1</span>
-                                    <span class="text-[9px] text-slate-500 dark:text-slate-400 block truncate num-tabular">OCR-B 14px</span>
+                                    <span class="text-[9px] text-slate-500 dark:text-slate-400 block truncate num-tabular tabular-nums">OCR-B 14px</span>
                                 </button>
                                 <button type="button" onclick="applyStylePreset('modern')" class="p-2 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-rose-500 text-left transition active:scale-95 group cursor-pointer">
                                     <span class="text-[11px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 block truncate" id="presetStyleModern">Moderno Clean</span>
-                                    <span class="text-[9px] text-slate-500 dark:text-slate-400 block truncate num-tabular">JetBrains 15px</span>
+                                    <span class="text-[9px] text-slate-500 dark:text-slate-400 block truncate num-tabular tabular-nums">JetBrains 15px</span>
                                 </button>
                                 <button type="button" onclick="applyStylePreset('compact')" class="p-2 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-rose-500 text-left transition active:scale-95 group cursor-pointer">
                                     <span class="text-[11px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 block truncate" id="presetStyleCompact">Compatto</span>
-                                    <span class="text-[9px] text-slate-500 dark:text-slate-400 block truncate num-tabular">Stretto 11px</span>
+                                    <span class="text-[9px] text-slate-500 dark:text-slate-400 block truncate num-tabular tabular-nums">Stretto 11px</span>
                                 </button>
                                 <button type="button" onclick="applyStylePreset('large')" class="p-2 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-rose-500 text-left transition active:scale-95 group cursor-pointer">
                                     <span class="text-[11px] font-bold text-slate-800 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 block truncate" id="presetStyleLarge">Cifre Grandi</span>
-                                    <span class="text-[9px] text-slate-500 dark:text-slate-400 block truncate num-tabular">Alta Leggibilità 18px</span>
+                                    <span class="text-[9px] text-slate-500 dark:text-slate-400 block truncate num-tabular tabular-nums">Alta Leggibilità 18px</span>
                                 </button>
                             </div>
                         </div>
@@ -2092,10 +2092,10 @@
                             <div>
                                 <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                     <span id="fontSizeLabel">Dimensione Cifre</span>
-                                    <span id="fontSizeVal" class="font-mono num-tabular text-rose-600 dark:text-rose-400 font-bold">14 px</span>
+                                    <span id="fontSizeVal" class="font-mono tabular-nums num-tabular tabular-nums text-rose-600 dark:text-rose-400 font-bold">14 px</span>
                                 </div>
                                 <input type="range" id="fontSizeRange" min="9" max="24" step="1" value="14" oninput="updateBarcode()" class="w-full accent-rose-600 cursor-pointer">
-                                <div class="flex justify-between text-[9px] text-slate-400 mt-1 font-mono num-tabular">
+                                <div class="flex justify-between text-[9px] text-slate-400 mt-1 font-mono tabular-nums num-tabular tabular-nums">
                                     <span>Piccolo (9px)</span>
                                     <span>Standard (14px)</span>
                                     <span>Grande (24px)</span>
@@ -2105,10 +2105,10 @@
                             <div>
                                 <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                     <span id="textMarginLabel">Distanza Cifre dalle Barre</span>
-                                    <span id="textMarginVal" class="font-mono num-tabular text-rose-600 dark:text-rose-400 font-bold">4 px</span>
+                                    <span id="textMarginVal" class="font-mono tabular-nums num-tabular tabular-nums text-rose-600 dark:text-rose-400 font-bold">4 px</span>
                                 </div>
                                 <input type="range" id="textMarginRange" min="0" max="15" step="1" value="4" oninput="updateBarcode()" class="w-full accent-rose-600 cursor-pointer">
-                                <div class="flex justify-between text-[9px] text-slate-400 mt-1 font-mono num-tabular">
+                                <div class="flex justify-between text-[9px] text-slate-400 mt-1 font-mono tabular-nums num-tabular tabular-nums">
                                     <span>Adiacente (0)</span>
                                     <span>Medio (4)</span>
                                     <span>Ampio (15)</span>
@@ -2125,7 +2125,7 @@
                                 <svg class="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
                                 <span id="colorsTitle">Colori & Verifica Contrasto Laser GS1 (670 nm)</span>
                             </h2>
-                            <span class="text-[9px] font-bold num-tabular px-2 py-0.5 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">670 nm Laser</span>
+                            <span class="text-[9px] font-bold num-tabular tabular-nums px-2 py-0.5 rounded-none bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">670 nm Laser</span>
                         </div>
 
                         <!-- Step 1: Select Active Target (Barre vs Sfondo) -->
@@ -2142,7 +2142,7 @@
                                         <span id="targetBarSwatch" class="w-5 h-5 rounded-none border border-slate-400 bg-black shrink-0 shadow-2xs"></span>
                                         <div class="text-left">
                                             <div class="font-bold text-slate-900 dark:text-white leading-tight">Colore Barre</div>
-                                            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono num-tabular" id="targetBarHex">#000000</div>
+                                            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono tabular-nums num-tabular tabular-nums" id="targetBarHex">#000000</div>
                                         </div>
                                     </div>
                                     <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-none bg-rose-600 text-white" id="badgeTargetBar">ATTIVO</span>
@@ -2154,7 +2154,7 @@
                                         <span id="targetBgSwatch" class="w-5 h-5 rounded-none border border-slate-300 bg-white shrink-0 shadow-2xs"></span>
                                         <div class="text-left">
                                             <div class="font-bold text-slate-900 dark:text-white leading-tight">Colore Sfondo</div>
-                                            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono num-tabular" id="targetBgHex">#FFFFFF</div>
+                                            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono tabular-nums num-tabular tabular-nums" id="targetBgHex">#FFFFFF</div>
                                         </div>
                                     </div>
                                     <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-none bg-rose-600 text-white hidden" id="badgeTargetBg">ATTIVO</span>
@@ -2187,7 +2187,7 @@
 
                                 <!-- Hex Input -->
                                 <div class="w-24">
-                                    <input type="text" id="activeColorHex" value="#000000" oninput="onActiveHexInput(this.value)" placeholder="#000000" class="w-full text-center font-mono num-tabular font-bold text-base sm:text-xs uppercase py-2 px-2 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                    <input type="text" id="activeColorHex" value="#000000" oninput="onActiveHexInput(this.value)" placeholder="#000000" class="w-full text-center font-mono tabular-nums num-tabular tabular-nums font-bold text-base sm:text-xs uppercase py-2 px-2 rounded-none border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
                                 </div>
                             </div>
 
@@ -2795,7 +2795,7 @@
     
     <!-- CORE LOGIC & I18N SCRIPT -->
     <script>
-        const TRANSLATIONS = {"it": {"title": "OmniBarcode Studio", "badge": "OMNIGRAPH · PACKAGING & EDITORIA", "hero_title": "Generatore Codici a Barre Vettoriale & GS1", "hero_desc": "Genera codici a barre SVG vettoriali puri e PDF per packaging, editoria e magazzino. Include preset per Tessera Sanitaria (Code 39) e simulatore contrasto laser 670 nm conforme alle specifiche ufficiali GS1.", "symbology_label": "Simbologia / Standard Barcode", "symbology_ean13": "EAN-13 (Commercio & GDO Europa)", "symbology_upca": "UPC-A (Standard USA & Nord America)", "symbology_code128": "Code 128 (Logistica, Magazzino & Pacchi)", "symbology_code39": "Code 39 (Industria & Tessera Sanitaria)", "ts_preset_btn": "Preset Tessera Sanitaria (Codice Fiscale)", "ts_preset_badge": "Standard SSN / Tessera Sanitaria", "input_label": "Codice / Dati da Codificare", "input_placeholder_ean": "Es. 801234567890 (12 o 13 cifre)", "input_placeholder_code": "Es. ABC-123456 o Codice Fiscale", "checksum_auto": "Calcolo automatico check-digit attivo", "checksum_err": "Codice non valido per questa simbologia", "display_value_label": "Mostra Testo sotto le Barre (Human Readable)", "bar_width_label": "Spessore Modulo Base (px)", "bar_height_label": "Altezza Barre (mm/px)", "quiet_zone_label": "Margine di Sicurezza / Quiet Zone", "colors_title": "Colori & Verifica Contrasto Laser GS1 (670 nm)", "bar_color_label": "Colore Barre", "bg_color_label": "Colore Sfondo", "gs1_presets_title": "Preset Colore Ufficiali GS1:", "preset_gs1_bw": "Nero su Bianco (Ottimale GS1)", "preset_gs1_blue": "Blu Scuro su Bianco (Approvato)", "preset_gs1_green": "Verde Scuro su Bianco (Approvato)", "preset_gs1_yellow": "Nero su Fondo Giallo (Approvato)", "preset_gs1_red_bg": "Nero su Fondo Rosso (Approvato GS1)", "preset_gs1_danger_red": "Barre Rosse (Vietato - Rifiuto Cassa)", "preset_gs1_danger_dark": "Barre Nere su Blu Scuro (Vietato)", "laser_simulator_title": "Visore Laser GS1 (Simulazione Spettrale 670 nm)", "laser_simulator_desc": "Come la fotocellula laser da cassa vede il tuo codice:", "status_gs1_ok_title": "CONFORME GS1 — PCS Ottimale (≥ 75%)", "status_gs1_ok_desc": "Contrasto spettrale perfetto. Il raggio laser a 670 nm distingue nettamente le barre dallo sfondo. Lettura istantanea garantita a tutte le casse.", "status_gs1_warn_title": "ATTENZIONE GS1 — Contrasto Limite", "status_gs1_warn_desc": "Il contrasto spettrale è vicino al limite minimo tollerato da GS1. Eseguire una scansione di prova prima della tiratura industriale.", "status_gs1_danger_title": "RIFIUTO CASSA — Non Conforme GS1", "status_gs1_danger_desc": "Il laser a 670 nm non rileva le barre! I pigmenti rossi o gialli riflettono la luce rossa, oppure il fondo scuro assorbe il raggio. Rischio di blocco merci e penali dalla GDO.", "export_svg_btn": "Scarica SVG Vettoriale", "export_png_btn": "Scarica PNG (300 DPI)", "copy_svg_btn": "Copia Codice SVG", "copied_svg_text": "SVG copiato negli appunti!", "print_btn": "Stampa Scheda", "install_btn": "App", "rule_tip": "<strong>La Fisica del Laser GS1 a 670 nm:</strong> Gli scanner da cassa e industriali emettono luce laser rossa (lunghezza d'onda ~670 nm). La luce rossa viene <em>riflessa</em> dai pigmenti caldi (rosso, arancio, giallo, oro) che quindi allo scanner appaiono <strong>BIANCHI</strong>. Viene invece <em>assorbita</em> dai pigmenti freddi e scuri (nero, blu scuro, verde scuro, marrone) che appaiono <strong>NERI</strong>. Ecco perché le barre rosse o gialle sono del tutto invisibili allo scanner!", "legal_disclaimer": "<strong>Specifiche Tecniche GS1 & ISO/IEC:</strong> Generatore conforme agli standard ISO/IEC 15420 (EAN/UPC), ISO/IEC 15417 (Code 128) e ISO/IEC 16388 (Code 39). Il calcolo del contrasto del simbolo (PCS) è simulato sulla curva di riflettanza spettrale standard a 670 nm. Si raccomanda di verificare sempre la Quiet Zone laterale (almeno 9 volte la larghezza del modulo X) per evitare scarti in cassa.", "faq_title": "Domande Frequenti su Codici a Barre, GS1 e Tessera Sanitaria", "faq_1_q": "Qual è la differenza tra EAN-13, Code 128 e Code 39?", "faq_1_a": "L'<strong>EAN-13</strong> (e la controparte americana UPC-A) è lo standard commerciale universale per la vendita al dettaglio nei supermercati e negozi, composto da sole 13 cifre numeriche con codice paese, prefisso aziendale e check-digit. Il <strong>Code 128</strong> è un codice alfanumerico ad altissima densità utilizzato nella logistica, magazzini e spedizioni corrieri (es. Amazon, Poste, DHL). Il <strong>Code 39</strong> è uno standard storico industriale e sanitario, capace di codificare lettere maiuscole e numeri, utilizzato in Italia per il codice a barre della <strong>Tessera Sanitaria</strong> e nelle cartelle cliniche ospedaliere.", "faq_2_q": "Perché le barre rosse o gialle non possono mai essere usate nei codici a barre?", "faq_2_a": "I lettori ottici e scanner delle casse utilizzano fasci laser a luce rossa (con lunghezza d'onda di circa 670 nanometri). Nel mondo ottico, un oggetto appare rosso perché <em>riflette</em> la luce rossa. Di conseguenza, quando il raggio laser colpisce una barra rossa o gialla, la luce viene rimbalzata esattamente come se colpisse uno sfondo bianco: per il sensore dello scanner le barre semplicemente <strong>non esistono</strong>! Al contrario, uno sfondo rosso o giallo riflette la luce rossa, quindi barre nere o blu scuro su sfondo rosso sono perfettamente leggibili secondo le specifiche GS1.", "faq_3_q": "Come funziona il codice a barre della Tessera Sanitaria (TS-CNS)?", "faq_3_a": "Sul retro della Tessera Sanitaria italiana (TS-CNS) è stampato un codice a barre con simbologia <strong>Code 39</strong> che codifica esattamente i 16 caratteri alfanumerici del <strong>Codice Fiscale</strong> dell'assistito (senza checksum aggiuntivo, delimitato dai caratteri di controllo asterisco). Quando il medico di famiglia, l'ospedale o il farmacista passano il lettore ottico sulla tessera, il software legge direttamente la stringa del codice fiscale per emettere ricette, referti o lo scontrino parlante.", "faq_4_q": "Cos'è la 'Quiet Zone' (zona di silenzio) e perché è obbligatoria?", "faq_4_a": "La Quiet Zone è lo spazio bianco libero obbligatorio che deve precedere la prima barra e seguire l'ultima barra del codice. Per lo standard GS1 EAN-13, la Quiet Zone deve essere larga almeno <strong>9 volte la larghezza della barra più sottile</strong> (circa 3 mm a scala 100%). Se grafici o impaginatori posizionano testi, cornici, fustelle o fotografie troppo vicine alle barre, il laser non riesce a capire dove inizia e dove finisce il codice, causando il tipico 'bip di errore' alla cassa del supermercato.", "symbology_gs1_128": "GS1-128 / EAN-128 (Pallet, Logistica & AI)", "symbology_itf14": "GS1 ITF-14 (Scatoloni, Imballaggi & Cartoni)", "bearer_bars_label": "Cornice Portante GS1 Bearer Bars (Cartone Ondulato)", "preset_gs1_128": "GS1-128 Pallet", "preset_itf14": "GS1 ITF-14 Cartoni", "style_card_title": "Tipografia & Grafica del Barcode", "font_family_label": "Stile Carattere (Font Cifre)", "font_size_label": "Dimensione Cifre", "text_margin_label": "Distanza Cifre dalle Barre", "font_weight_label": "Spessore Cifre", "font_ocrb": "OCR-B Ufficiale GS1 (Standard GDO)", "font_monospace": "JetBrains Mono (Moderno & Chiaro)", "font_sans": "Sans-Serif Tecnico (Helvetica / Arial)", "font_condensed": "Compatto / Condensed (Stretto)", "font_serif": "Serif Editoriale (Classico / Libri)", "weight_normal": "Normale (400)", "weight_bold": "Grassetto (Bold 700)", "style_preset_label": "Grafica Barcode Veloce", "preset_style_gs1": "Standard Ufficiale GS1 (OCR-B)", "preset_style_modern": "Moderno & Pulito (Proporzionato)", "preset_style_compact": "Compatto Salva-Spazio", "preset_style_large_text": "Cifre Grandi Alta Leggibilità"}, "en": {"title": "OmniBarcode Studio", "badge": "OMNIGRAPH · PACKAGING & PUBLISHING", "hero_title": "Vector Barcode Generator & GS1 Laser Verifier", "hero_desc": "Generate pure vector SVG and PDF barcodes for packaging, publishing, and inventory. Includes Health Card preset (Code 39) and GS1-compliant 670 nm laser contrast verification.", "symbology_label": "Barcode Symbology / Standard", "symbology_ean13": "EAN-13 (European Retail & Grocery)", "symbology_upca": "UPC-A (US & North American Retail)", "symbology_code128": "Code 128 (Logistics, Parcels & Warehousing)", "symbology_code39": "Code 39 (Industrial & Health Card)", "ts_preset_btn": "Health Card / Fiscal Code Preset", "ts_preset_badge": "Healthcare / ID Standard", "input_label": "Barcode Value / Data", "input_placeholder_ean": "E.g. 801234567890 (12 or 13 digits)", "input_placeholder_code": "E.g. ABC-123456 or Fiscal Code", "checksum_auto": "Automatic check-digit enabled", "checksum_err": "Invalid code for selected symbology", "display_value_label": "Show Human-Readable Text Below", "bar_width_label": "Module Width (px)", "bar_height_label": "Bar Height (mm/px)", "quiet_zone_label": "Quiet Zone (Safety Margin)", "colors_title": "Colors & GS1 Laser Contrast (670 nm)", "bar_color_label": "Bar Color", "bg_color_label": "Background Color", "gs1_presets_title": "Official GS1 Color Combinations:", "preset_gs1_bw": "Black on White (GS1 Gold Standard)", "preset_gs1_blue": "Dark Blue on White (Approved)", "preset_gs1_green": "Dark Green on White (Approved)", "preset_gs1_yellow": "Black on Yellow (Approved)", "preset_gs1_red_bg": "Black on Red (Approved by GS1)", "preset_gs1_danger_red": "Red Bars (Rejected at Checkout)", "preset_gs1_danger_dark": "Black on Dark Blue (Rejected)", "laser_simulator_title": "GS1 Laser Sensor View (670 nm Simulation)", "laser_simulator_desc": "How retail laser scanners perceive your barcode:", "status_gs1_ok_title": "GS1 COMPLIANT — Optimal PCS (≥ 75%)", "status_gs1_ok_desc": "High spectral contrast. The 670 nm laser easily distinguishes bars from the background. Reliable reading at all cash registers.", "status_gs1_warn_title": "GS1 WARNING — Borderline Contrast", "status_gs1_warn_desc": "Spectral contrast is near GS1 minimum limits. Conduct test scans prior to full commercial print run.", "status_gs1_danger_title": "REJECTED AT CHECKOUT — Non-Compliant", "status_gs1_danger_desc": "The 670 nm laser cannot detect the bars! Red/yellow pigments reflect red light, or dark background absorbs the beam. Retail rejection guaranteed.", "export_svg_btn": "Download Vector SVG", "export_png_btn": "Download PNG (300 DPI)", "copy_svg_btn": "Copy SVG Code", "copied_svg_text": "SVG copied to clipboard!", "print_btn": "Print Sheet", "install_btn": "App", "rule_tip": "<strong>The Physics of 670 nm GS1 Lasers:</strong> Retail scanners use red laser diodes (~670 nm). Warm pigments (red, orange, yellow) reflect red light and appear <strong>WHITE</strong> to the sensor. Cool and dark pigments (black, dark blue, dark green) absorb the light and appear <strong>BLACK</strong>. That is why red bars are completely invisible to scanners!", "legal_disclaimer": "<strong>GS1 & ISO/IEC Technical Standards:</strong> Conforms to ISO/IEC 15420 (EAN/UPC), ISO/IEC 15417 (Code 128), and ISO/IEC 16388 (Code 39). Always maintain minimum quiet zones.", "faq_title": "Frequently Asked Questions on Barcodes and GS1 Standards", "faq_1_q": "What is the difference between EAN-13, Code 128, and Code 39?", "faq_1_a": "<strong>EAN-13</strong> is the universal consumer retail standard with 13 numeric digits. <strong>Code 128</strong> is high-density alphanumeric used in shipping and warehouses. <strong>Code 39</strong> is an industrial and medical standard widely used on ID cards and European Health Cards.", "faq_2_q": "Why can red or yellow colors never be used for barcode bars?", "faq_2_a": "Retail scanners read with 670 nm red lasers. Red and yellow reflect red light, so to the scanner, red bars appear white—making them completely invisible.", "faq_3_q": "How does the European Health Insurance Card barcode work?", "faq_3_a": "It uses <strong>Code 39</strong> symbology encoding the 16-character alphanumeric Fiscal Identification Number directly without additional checksum digits.", "faq_4_q": "What is a 'Quiet Zone' and why is it mandatory?", "faq_4_a": "The Quiet Zone is the clear margin on both sides of the barcode. Without at least 9 to 10 module widths of blank space, scanners cannot detect the start and stop patterns.", "symbology_gs1_128": "GS1-128 / EAN-128 (Pallets, Logistics & AI)", "symbology_itf14": "GS1 ITF-14 (Cartons & Master Cases)", "bearer_bars_label": "GS1 Bearer Bars Frame (Corrugated Boxes)", "preset_gs1_128": "GS1-128 Pallet", "preset_itf14": "GS1 ITF-14 Cartons", "style_card_title": "Barcode Typography & Graphics", "font_family_label": "Digit Font Style", "font_size_label": "Digit Size", "text_margin_label": "Digit Distance from Bars", "font_weight_label": "Digit Weight", "font_ocrb": "Official GS1 OCR-B (Retail Standard)", "font_monospace": "JetBrains Mono (Modern & Clear)", "font_sans": "Technical Sans-Serif (Helvetica / Arial)", "font_condensed": "Condensed / Compact (Narrow)", "font_serif": "Editorial Serif (Classic / Books)", "weight_normal": "Regular (400)", "weight_bold": "Bold (700)", "style_preset_label": "Quick Graphic Presets", "preset_style_gs1": "Official GS1 Standard (OCR-B)", "preset_style_modern": "Modern & Clean (Proportioned)", "preset_style_compact": "Space-Saving Compact", "preset_style_large_text": "Large Digits High Legibility"}, "es": {"title": "OmniBarcode Studio", "badge": "OmniGraph", "hero_title": "Generador de Códigos de Barras Vectorial y GS1", "hero_desc": "Genera códigos de barras SVG vectoriales puros y PDF para empaques, editorial y logística. Incluye simulador de contraste láser a 670 nm según normas GS1.", "symbology_label": "Simbología / Estándar", "symbology_ean13": "EAN-13 (Comercio y Supermercados Europa)", "symbology_upca": "UPC-A (Estándar EE.UU. y Norteamérica)", "symbology_code128": "Code 128 (Logística y Almacenes)", "symbology_code39": "Code 39 (Industria y Tarjetas Sanitarias)", "ts_preset_btn": "Tarjeta Sanitaria / Código Fiscal", "ts_preset_badge": "Estándar Sanitario", "input_label": "Código o Datos", "input_placeholder_ean": "Ej. 801234567890 (12 o 13 dígitos)", "input_placeholder_code": "Ej. ABC-123456", "checksum_auto": "Dígito de control automático activado", "checksum_err": "Código no válido para esta simbología", "display_value_label": "Mostrar Texto Debajo (Legible por Humanos)", "bar_width_label": "Grosor Módulo (px)", "bar_height_label": "Altura Barras (mm/px)", "quiet_zone_label": "Zona de Silencio (Quiet Zone)", "colors_title": "Colores y Contraste Láser GS1 (670 nm)", "bar_color_label": "Color de Barras", "bg_color_label": "Color de Fondo", "gs1_presets_title": "Combinaciones Oficiales GS1:", "preset_gs1_bw": "Negro sobre Blanco (Óptimo GS1)", "preset_gs1_blue": "Azul Oscuro sobre Blanco (Aprobado)", "preset_gs1_green": "Verde Oscuro sobre Blanco (Aprobado)", "preset_gs1_yellow": "Negro sobre Amarillo (Aprobado)", "preset_gs1_red_bg": "Negro sobre Fondo Rojo (Aprobado GS1)", "preset_gs1_danger_red": "Barras Rojas (Rechazo en Caja)", "preset_gs1_danger_dark": "Negro sobre Azul Oscuro (Prohibido)", "laser_simulator_title": "Visor Láser GS1 (Simulación 670 nm)", "laser_simulator_desc": "Cómo percibe el escáner de caja tu código:", "status_gs1_ok_title": "CONFORME GS1 — Contraste Óptimo (≥ 75%)", "status_gs1_ok_desc": "Excelente contraste espectral. El láser a 670 nm lee las barras sin dificultad.", "status_gs1_warn_title": "ADVERTENCIA GS1 — Contraste Límite", "status_gs1_warn_desc": "El contraste está cerca del límite mínimo GS1. Realizar pruebas antes de imprimir.", "status_gs1_danger_title": "RECHAZO EN CAJA — No Conforme GS1", "status_gs1_danger_desc": "¡El láser a 670 nm no detecta las barras! Los pigmentos rojos/amarillos son invisibles.", "export_svg_btn": "Descargar SVG Vectorial", "export_png_btn": "Descargar PNG Alta Resolución (300 DPI)", "copy_svg_btn": "Copiar Código SVG", "copied_svg_text": "¡SVG copiado al portapapeles!", "print_btn": "Imprimir Ficha", "install_btn": "App", "rule_tip": "<strong>Física del Láser GS1 (670 nm):</strong> Los escáneres emiten luz láser roja. Los colores cálidos reflejan la luz y se ven <strong>BLANCOS</strong>. ¡Por eso las barras rojas son invisibles!", "legal_disclaimer": "<strong>Normativa GS1 e ISO/IEC:</strong> Conforme con ISO/IEC 15420, 15417 y 16388.", "faq_title": "Preguntas Frecuentes sobre Códigos de Barras y Normas GS1", "faq_1_q": "¿Cuál es la diferencia entre EAN-13, Code 128 y Code 39?", "faq_1_a": "EAN-13 se usa en tiendas minoristas; Code 128 en logística y paquetería; Code 39 en tarjetas sanitarias e industria.", "faq_2_q": "¿Por qué no se pueden usar barras rojas o amarillas?", "faq_2_a": "Porque el láser rojo a 670 nm las ve blancas, haciéndolas completamente invisibles para el lector.", "faq_3_q": "¿Cómo funciona el código de la Tarjeta Sanitaria?", "faq_3_a": "Utiliza la simbología Code 39 codificando directamente el código alfanumérico del paciente.", "faq_4_q": "¿Qué es la 'Quiet Zone' y por qué es obligatoria?", "faq_4_a": "Es el margen en blanco a ambos lados del código necesario para que el sensor identifique el inicio y fin.", "symbology_gs1_128": "GS1-128 / EAN-128 (Pallets y Logística AI)", "symbology_itf14": "GS1 ITF-14 (Cajas y Embalajes GS1)", "bearer_bars_label": "Marco Portante GS1 Bearer Bars", "preset_gs1_128": "GS1-128 Pallet", "preset_itf14": "GS1 ITF-14 Cajas", "style_card_title": "Tipografía y Estilo del Código de Barras", "font_family_label": "Estilo de Fuente de Cifras", "font_size_label": "Tamaño de Cifras", "text_margin_label": "Distancia Cifras a Barras", "font_weight_label": "Grosor de Cifras", "font_ocrb": "OCR-B Oficial GS1 (Estándar Comercial)", "font_monospace": "JetBrains Mono (Moderno y Claro)", "font_sans": "Sans-Serif Técnico (Helvetica / Arial)", "font_condensed": "Condensado / Compacto (Estrecho)", "font_serif": "Serif Editorial (Clásico / Libros)", "weight_normal": "Normal (400)", "weight_bold": "Negrita (Bold 700)", "style_preset_label": "Gráficos Rápidos de Código", "preset_style_gs1": "Estándar Oficial GS1 (OCR-B)", "preset_style_modern": "Moderno y Limpio (Proporcionado)", "preset_style_compact": "Compacto Ahorro de Espacio", "preset_style_large_text": "Cifras Grandes Alta Legibilidad"}, "fr": {"title": "OmniBarcode Studio", "badge": "OmniGraph", "hero_title": "Générateur de Codes-Barres Vectoriel & GS1", "hero_desc": "Générez des codes-barres SVG vectoriels purs et PDF pour le packaging et la logistique. Comprend la vérification du contraste laser 670 nm selon les normes GS1.", "symbology_label": "Symbologie / Standard", "symbology_ean13": "EAN-13 (Commerce & Grande Distribution)", "symbology_upca": "UPC-A (Standard USA)", "symbology_code128": "Code 128 (Logistique & Colis)", "symbology_code39": "Code 39 (Industrie & Carte Vitale/Santé)", "ts_preset_btn": "Carte de Santé / Numéro Fiscal", "ts_preset_badge": "Standard Médical", "input_label": "Code ou Données", "input_placeholder_ean": "Ex. 801234567890 (12 ou 13 chiffres)", "input_placeholder_code": "Ex. ABC-123456", "checksum_auto": "Clé de contrôle automatique", "checksum_err": "Code non valide pour cette symbologie", "display_value_label": "Afficher le Texte en Dessous", "bar_width_label": "Largeur Module (px)", "bar_height_label": "Hauteur des Barres (mm/px)", "quiet_zone_label": "Zone de Silence (Quiet Zone)", "colors_title": "Couleurs & Contraste Laser GS1 (670 nm)", "bar_color_label": "Couleur des Barres", "bg_color_label": "Couleur de Fond", "gs1_presets_title": "Combinaisons Officielles GS1 :", "preset_gs1_bw": "Noir sur Blanc (Standard GS1)", "preset_gs1_blue": "Bleu Foncé sur Blanc (Approuvé)", "preset_gs1_green": "Vert Foncé sur Blanc (Approuvé)", "preset_gs1_yellow": "Noir sur Jaune (Approuvé)", "preset_gs1_red_bg": "Noir sur Rouge (Approuvé GS1)", "preset_gs1_danger_red": "Barres Rouges (Rejet en Caisse)", "preset_gs1_danger_dark": "Noir sur Bleu Foncé (Interdit)", "laser_simulator_title": "Vision Laser GS1 (Simulation 670 nm)", "laser_simulator_desc": "Comment le scanner de caisse perçoit votre code :", "status_gs1_ok_title": "CONFORME GS1 — Contraste Parfait (≥ 75%)", "status_gs1_ok_desc": "Le laser 670 nm distingue parfaitement les barres du fond. Lecture garantie.", "status_gs1_warn_title": "ATTENTION GS1 — Contraste Limite", "status_gs1_warn_desc": "Contraste proche du seuil minimal. Effectuez des tests avant impression.", "status_gs1_danger_title": "REJET EN CAISSE — Non Conforme GS1", "status_gs1_danger_desc": "Le laser 670 nm ne voit pas les barres ! Les pigments rouges/jaunes sont invisibles.", "export_svg_btn": "Télécharger SVG Vectoriel", "export_png_btn": "Télécharger PNG Haute Résolution (300 DPI)", "copy_svg_btn": "Copier le Code SVG", "copied_svg_text": "SVG copié dans le presse-papiers !", "print_btn": "Imprimer Fiche", "install_btn": "App", "rule_tip": "<strong>Physique du Laser GS1 (670 nm) :</strong> Les lecteurs utilisent un laser rouge. Les couleurs chaudes réfléchissent la lumière et apparaissent <strong>BLANCHES</strong>. Les barres rouges sont invisibles !", "legal_disclaimer": "<strong>Normes GS1 & ISO/IEC :</strong> Conforme aux spécifications ISO/IEC 15420, 15417 et 16388.", "faq_title": "Questions Fréquentes sur les Codes-Barres et Normes GS1", "faq_1_q": "Quelle est la différence entre EAN-13, Code 128 et Code 39 ?", "faq_1_a": "EAN-13 est le standard du commerce de détail ; Code 128 est utilisé en logistique ; Code 39 est utilisé dans la santé et l'industrie.", "faq_2_q": "Pourquoi les barres rouges ou jaunes sont-elles interdites ?", "faq_2_a": "Le faisceau laser rouge à 670 nm les perçoit comme blanches, rendant le code totalement illisible.", "faq_3_q": "Comment fonctionne le code de la carte de santé / vitale ?", "faq_3_a": "Il s'appuie sur la symbologie Code 39 codant directement l'identifiant fiscal ou sanitaire de l'assuré.", "faq_4_q": "Qu'est-ce que la Quiet Zone ?", "faq_4_a": "C'est la marge blanche de sécurité requise de part et d'autre pour délimiter le code.", "symbology_gs1_128": "GS1-128 / EAN-128 (Palettes & Logistique AI)", "symbology_itf14": "GS1 ITF-14 (Cartons & Emballages GS1)", "bearer_bars_label": "Cadre Porteur GS1 Bearer Bars", "preset_gs1_128": "GS1-128 Palettes", "preset_itf14": "GS1 ITF-14 Cartons", "style_card_title": "Typographie & Graphisme du Code-Barres", "font_family_label": "Police des Chiffres", "font_size_label": "Taille des Chiffres", "text_margin_label": "Distance Chiffres aux Barres", "font_weight_label": "Graisse des Chiffres", "font_ocrb": "OCR-B Officiel GS1 (Standard GMS)", "font_monospace": "JetBrains Mono (Moderne & Net)", "font_sans": "Sans-Serif Technique (Helvetica / Arial)", "font_condensed": "Condensé / Compact (Étroit)", "font_serif": "Serif Éditorial (Classique / Livres)", "weight_normal": "Normal (400)", "weight_bold": "Gras (Bold 700)", "style_preset_label": "Styles Graphiques Rapides", "preset_style_gs1": "Standard Officiel GS1 (OCR-B)", "preset_style_modern": "Moderne & Propre (Proportionné)", "preset_style_compact": "Compact Gain de Place", "preset_style_large_text": "Grands Chiffres Haute Lisibilité"}, "de": {"title": "OmniBarcode Studio", "badge": "OmniGraph", "hero_title": "Vektorieller Barcode-Generator & GS1-Prüfung", "hero_desc": "Erstellen Sie reine Vektor-SVG- und PDF-Barcodes für Verpackungen und Logistik. Enthält GS1-Laserkontrastprüfung bei 670 nm.", "symbology_label": "Symbologie / Standard", "symbology_ean13": "EAN-13 (Einzelhandel & Supermärkte)", "symbology_upca": "UPC-A (US-Handelsstandard)", "symbology_code128": "Code 128 (Logistik, Versand & Lager)", "symbology_code39": "Code 39 (Industrie & Gesundheitskarten)", "ts_preset_btn": "Gesundheitskarte / Steuer-ID", "ts_preset_badge": "Gesundheitswesen-Standard", "input_label": "Code-Inhalt / Daten", "input_placeholder_ean": "Z.B. 801234567890 (12 oder 13 Ziffern)", "input_placeholder_code": "Z.B. ABC-123456", "checksum_auto": "Automatische Prüfziffer aktiviert", "checksum_err": "Ungültiger Code für diese Symbologie", "display_value_label": "Klartext darunter anzeigen", "bar_width_label": "Modulbreite (px)", "bar_height_label": "Strichhöhe (mm/px)", "quiet_zone_label": "Ruhezone (Quiet Zone)", "colors_title": "Farben & GS1-Laserkontrast (670 nm)", "bar_color_label": "Strichfarbe", "bg_color_label": "Hintergrundfarbe", "gs1_presets_title": "Offizielle GS1-Farbkombinationen:", "preset_gs1_bw": "Schwarz auf Weiß (GS1-Standard)", "preset_gs1_blue": "Dunkelblau auf Weiß (Zugelassen)", "preset_gs1_green": "Dunkelgrün auf Weiß (Zugelassen)", "preset_gs1_yellow": "Schwarz auf Gelb (Zugelassen)", "preset_gs1_red_bg": "Schwarz auf Rot (Von GS1 zugelassen)", "preset_gs1_danger_red": "Rote Striche (Kassenabweisung)", "preset_gs1_danger_dark": "Schwarz auf Dunkelblau (Verboten)", "laser_simulator_title": "GS1-Lasersensor-Ansicht (670 nm)", "laser_simulator_desc": "So sieht der Kassenscanner Ihren Barcode:", "status_gs1_ok_title": "GS1-KONFORM — Optimaler Kontrast (≥ 75%)", "status_gs1_ok_desc": "Ausgezeichneter spektraler Kontrast. Der 670-nm-Laser erkennt die Striche sofort.", "status_gs1_warn_title": "GS1-WARNUNG — Grenzwertiger Kontrast", "status_gs1_warn_desc": "Der Kontrast liegt nahe am Minimum. Vor dem Druck Testscans durchführen.", "status_gs1_danger_title": "KASSENABWEISUNG — Nicht GS1-konform", "status_gs1_danger_desc": "Der 670-nm-Laser sieht keine Striche! Rote und gelbe Pigmente reflektieren rot.", "export_svg_btn": "Vektor-SVG herunterladen", "export_png_btn": "Hochauflösendes PNG (300 DPI)", "copy_svg_btn": "SVG-Code kopieren", "copied_svg_text": "SVG in Zwischenablage kopiert!", "print_btn": "Datenblatt drucken", "install_btn": "App", "rule_tip": "<strong>Physik des GS1-Lasers (670 nm):</strong> Scanner nutzen rotes Laserlicht. Warme Farben reflektieren und erscheinen <strong>WEISS</strong>. Rote Striche sind unsichtbar!", "legal_disclaimer": "<strong>GS1- & ISO-Normen:</strong> Konform mit ISO/IEC 15420, 15417 und 16388.", "faq_title": "Häufige Fragen zu Barcodes und GS1-Standards", "faq_1_q": "Was ist der Unterschied zwischen EAN-13, Code 128 und Code 39?", "faq_1_a": "EAN-13 ist der globale Standard für den Einzelhandel; Code 128 für Versandlogistik; Code 39 für Industrie und Gesundheitskarten.", "faq_2_q": "Warum dürfen rote oder gelbe Striche nicht verwendet werden?", "faq_2_a": "Der 670-nm-Laser sieht rote und gelbe Striche als weiß an, wodurch sie unsichtbar werden.", "faq_3_q": "Wie funktioniert der Barcode auf Gesundheitskarten?", "faq_3_a": "Er nutzt Code 39 zur Kodierung der Steuernummer bzw. Versichertennummer.", "faq_4_q": "Was ist die Quiet Zone?", "faq_4_a": "Der freie Rand links und rechts, der für die Erkennung von Start- und Stoppzeichen unerlässlich ist.", "symbology_gs1_128": "GS1-128 / EAN-128 (Paletten & Logistik AI)", "symbology_itf14": "GS1 ITF-14 (Kartons & Umverpackungen)", "bearer_bars_label": "GS1 Bearer Bars Schutzrahmen", "preset_gs1_128": "GS1-128 Paletten", "preset_itf14": "GS1 ITF-14 Kartons", "style_card_title": "Typografie & Barcode-Grafikstil", "font_family_label": "Schriftart der Ziffern", "font_size_label": "Zifferngröße", "text_margin_label": "Abstand Ziffern zu Balken", "font_weight_label": "Schriftschnitt der Ziffern", "font_ocrb": "Offizieller GS1 OCR-B (Handelsstandard)", "font_monospace": "JetBrains Mono (Modern & Klar)", "font_sans": "Technisches Sans-Serif (Helvetica / Arial)", "font_condensed": "Schmal / Condensed (Kompakt)", "font_serif": "Serif Redaktionell (Klassisch / Bücher)", "weight_normal": "Normal (400)", "weight_bold": "Fett (Bold 700)", "style_preset_label": "Grafik-Schnellauswahl", "preset_style_gs1": "Offizieller GS1-Standard (OCR-B)", "preset_style_modern": "Modern & Sauber (Proportioniert)", "preset_style_compact": "Platzsparend Kompakt", "preset_style_large_text": "Große Ziffern Hohe Lesbarkeit"}, "pt": {"title": "OmniBarcode Studio", "badge": "OmniGraph", "hero_title": "Gerador de Código de Barras Vetorial & GS1", "hero_desc": "Gere códigos de barras vetoriais SVG e PDF para embalagens e inventário. Inclui verificação de contraste a laser 670 nm de acordo com as normas GS1.", "symbology_label": "Simbologia / Padrão", "symbology_ean13": "EAN-13 (Comércio & Supermercados Europa)", "symbology_upca": "UPC-A (Padrão EUA e América do Norte)", "symbology_code128": "Code 128 (Logística & Armazéns)", "symbology_code39": "Code 39 (Indústria & Cartão de Saúde)", "ts_preset_btn": "Cartão de Saúde / NIF", "ts_preset_badge": "Padrão Saúde", "input_label": "Código ou Dados", "input_placeholder_ean": "Ex. 801234567890 (12 ou 13 dígitos)", "input_placeholder_code": "Ex. ABC-123456", "checksum_auto": "Dígito de controlo automático", "checksum_err": "Código inválido para esta simbologia", "display_value_label": "Mostrar Texto Abaixo (Legível)", "bar_width_label": "Largura Módulo (px)", "bar_height_label": "Altura das Barras (mm/px)", "quiet_zone_label": "Zona de Silêncio (Quiet Zone)", "colors_title": "Cores & Contraste Laser GS1 (670 nm)", "bar_color_label": "Cor das Barras", "bg_color_label": "Cor de Fundo", "gs1_presets_title": "Combinações Oficiais GS1:", "preset_gs1_bw": "Preto no Branco (Ótimo GS1)", "preset_gs1_blue": "Azul Escuro no Branco (Aprovado)", "preset_gs1_green": "Verde Escuro no Branco (Aprovado)", "preset_gs1_yellow": "Preto no Amarelo (Aprovado)", "preset_gs1_red_bg": "Preto no Fundo Vermelho (Aprovado GS1)", "preset_gs1_danger_red": "Barras Vermelhas (Rejeição na Caixa)", "preset_gs1_danger_dark": "Preto no Azul Escuro (Proibido)", "laser_simulator_title": "Visor Laser GS1 (Simulação 670 nm)", "laser_simulator_desc": "Como o scanner de caixa percebe o seu código:", "status_gs1_ok_title": "CONFORME GS1 — Contraste Ótimo (≥ 75%)", "status_gs1_ok_desc": "O laser de 670 nm distingue com precisão as barras do fundo. Leitura garantida.", "status_gs1_warn_title": "AVISO GS1 — Contraste Limite", "status_gs1_warn_desc": "O contraste está perto do limite mínimo. Realize testes antes da impressão em massa.", "status_gs1_danger_title": "REJEIÇÃO NA CAIXA — Não Conforme GS1", "status_gs1_danger_desc": "O laser de 670 nm não detecta as barras! Pigmentos vermelhos/amarelos são invisíveis.", "export_svg_btn": "Descarregar SVG Vetorial", "export_png_btn": "Descarregar PNG Alta Resolução (300 DPI)", "copy_svg_btn": "Copiar Código SVG", "copied_svg_text": "SVG copiado para a área de transferência!", "print_btn": "Imprimir Ficha", "install_btn": "App", "rule_tip": "<strong>Física do Laser GS1 (670 nm):</strong> Os scanners usam laser vermelho. Cores quentes refletem a luz e parecem <strong>BRANCAS</strong>. Barras vermelhas são invisíveis!", "legal_disclaimer": "<strong>Normas GS1 e ISO/IEC:</strong> Em conformidade com ISO/IEC 15420, 15417 e 16388.", "faq_title": "Perguntas Frequentes sobre Códigos de Barras e Normas GS1", "faq_1_q": "Qual a diferença entre EAN-13, Code 128 e Code 39?", "faq_1_a": "EAN-13 é usado no retalho; Code 128 em logística e encomendas; Code 39 na saúde e indústria.", "faq_2_q": "Por que não se podem usar barras vermelhas ou amarelas?", "faq_2_a": "O laser vermelho de 670 nm vê as barras como brancas, tornando o código invisível.", "faq_3_q": "Como funciona o código do Cartão de Saúde?", "faq_3_a": "Usa Code 39 codificando diretamente o número de identificação fiscal ou de utente.", "faq_4_q": "O que é a Quiet Zone?", "faq_4_a": "É a margem livre de ambos os lados necessária para que o leitor reconheça os limites do código.", "symbology_gs1_128": "GS1-128 / EAN-128 (Paletes & Logística AI)", "symbology_itf14": "GS1 ITF-14 (Caixas & Embalagens GS1)", "bearer_bars_label": "Moldura Portante GS1 Bearer Bars", "preset_gs1_128": "GS1-128 Paletes", "preset_itf14": "GS1 ITF-14 Caixas", "style_card_title": "Tipografia e Estilo do Código de Barras", "font_family_label": "Estilo de Fonte dos Números", "font_size_label": "Tamanho dos Números", "text_margin_label": "Distância Números às Barras", "font_weight_label": "Espessura dos Números", "font_ocrb": "OCR-B Oficial GS1 (Padrão Retalho)", "font_monospace": "JetBrains Mono (Moderno e Claro)", "font_sans": "Sans-Serif Técnico (Helvetica / Arial)", "font_condensed": "Condensado / Compacto (Estreito)", "font_serif": "Serif Editorial (Clássico / Livros)", "weight_normal": "Normal (400)", "weight_bold": "Negrito (Bold 700)", "style_preset_label": "Predefinições Gráficas Rápidas", "preset_style_gs1": "Padrão Oficial GS1 (OCR-B)", "preset_style_modern": "Moderno e Limpo (Proporcional)", "preset_style_compact": "Compacto Poupa-Espaço", "preset_style_large_text": "Números Grandes Alta Legibilidade"}};
+        const TRANSLATIONS = {"it": {"title": "OmniBarcode Studio", "badge": "OMNIGRAPH · PACKAGING & EDITORIA", "hero_title": "Generatore Codici a Barre Vettoriale & GS1", "hero_desc": "Genera codici a barre SVG vettoriali puri e PDF per packaging, editoria e magazzino. Include preset per Tessera Sanitaria (Code 39) e simulatore contrasto laser 670 nm conforme alle specifiche ufficiali GS1.", "symbology_label": "Simbologia / Standard Barcode", "symbology_ean13": "EAN-13 (Commercio & GDO Europa)", "symbology_upca": "UPC-A (Standard USA & Nord America)", "symbology_code128": "Code 128 (Logistica, Magazzino & Pacchi)", "symbology_code39": "Code 39 (Industria & Tessera Sanitaria)", "ts_preset_btn": "Preset Tessera Sanitaria (Codice Fiscale)", "ts_preset_badge": "Standard SSN / Tessera Sanitaria", "input_label": "Codice / Dati da Codificare", "input_placeholder_ean": "Es. 801234567890 (12 o 13 cifre)", "input_placeholder_code": "Es. ABC-123456 o Codice Fiscale", "checksum_auto": "Calcolo automatico check-digit attivo", "checksum_err": "Codice non valido per questa simbologia", "display_value_label": "Mostra Testo sotto le Barre (Human Readable)", "bar_width_label": "Spessore Modulo Base (px)", "bar_height_label": "Altezza Barre (mm/px)", "quiet_zone_label": "Margine di Sicurezza / Quiet Zone", "colors_title": "Colori & Verifica Contrasto Laser GS1 (670 nm)", "bar_color_label": "Colore Barre", "bg_color_label": "Colore Sfondo", "gs1_presets_title": "Preset Colore Ufficiali GS1:", "preset_gs1_bw": "Nero su Bianco (Ottimale GS1)", "preset_gs1_blue": "Blu Scuro su Bianco (Approvato)", "preset_gs1_green": "Verde Scuro su Bianco (Approvato)", "preset_gs1_yellow": "Nero su Fondo Giallo (Approvato)", "preset_gs1_red_bg": "Nero su Fondo Rosso (Approvato GS1)", "preset_gs1_danger_red": "Barre Rosse (Vietato - Rifiuto Cassa)", "preset_gs1_danger_dark": "Barre Nere su Blu Scuro (Vietato)", "laser_simulator_title": "Visore Laser GS1 (Simulazione Spettrale 670 nm)", "laser_simulator_desc": "Come la fotocellula laser da cassa vede il tuo codice:", "status_gs1_ok_title": "CONFORME GS1 — PCS Ottimale (≥ 75%)", "status_gs1_ok_desc": "Contrasto spettrale perfetto. Il raggio laser a 670 nm distingue nettamente le barre dallo sfondo. Lettura istantanea garantita a tutte le casse.", "status_gs1_warn_title": "ATTENZIONE GS1 — Contrasto Limite", "status_gs1_warn_desc": "Il contrasto spettrale è vicino al limite minimo tollerato da GS1. Eseguire una scansione di prova prima della tiratura industriale.", "status_gs1_danger_title": "RIFIUTO CASSA — Non Conforme GS1", "status_gs1_danger_desc": "Il laser a 670 nm non rileva le barre! I pigmenti rossi o gialli riflettono la luce rossa, oppure il fondo scuro assorbe il raggio. Rischio di blocco merci e penali dalla GDO.", "export_svg_btn": "Scarica SVG Vettoriale", "export_png_btn": "Scarica PNG (300 DPI)", "copy_svg_btn": "Copia Codice SVG", "copied_svg_text": "SVG copiato negli appunti!", "print_btn": "Stampa Scheda", "install_btn": "App", "rule_tip": "<strong>La Fisica del Laser GS1 a 670 nm:</strong> Gli scanner da cassa e industriali emettono luce laser rossa (lunghezza d'onda ~670 nm). La luce rossa viene <em>riflessa</em> dai pigmenti caldi (rosso, arancio, giallo, oro) che quindi allo scanner appaiono <strong>BIANCHI</strong>. Viene invece <em>assorbita</em> dai pigmenti freddi e scuri (nero, blu scuro, verde scuro, marrone) che appaiono <strong>NERI</strong>. Ecco perché le barre rosse o gialle sono del tutto invisibili allo scanner!", "legal_disclaimer": "<strong>Specifiche Tecniche GS1 & ISO/IEC:</strong> Generatore conforme agli standard ISO/IEC 15420 (EAN/UPC), ISO/IEC 15417 (Code 128) e ISO/IEC 16388 (Code 39). Il calcolo del contrasto del simbolo (PCS) è simulato sulla curva di riflettanza spettrale standard a 670 nm. Si raccomanda di verificare sempre la Quiet Zone laterale (almeno 9 volte la larghezza del modulo X) per evitare scarti in cassa.", "faq_title": "Domande Frequenti su Codici a Barre, GS1 e Tessera Sanitaria", "faq_1_q": "Qual è la differenza tra EAN-13, Code 128 e Code 39?", "faq_1_a": "L'<strong>EAN-13</strong> (e la controparte americana UPC-A) è lo standard commerciale universale per la vendita al dettaglio nei supermercati e negozi, composto da sole 13 cifre numeriche con codice paese, prefisso aziendale e check-digit. Il <strong>Code 128</strong> è un codice alfanumerico ad altissima densità utilizzato nella logistica, magazzini e spedizioni corrieri (es. Amazon, Poste, DHL). Il <strong>Code 39</strong> è uno standard storico industriale e sanitario, capace di codificare lettere maiuscole e numeri, utilizzato in Italia per il codice a barre della <strong>Tessera Sanitaria</strong> e nelle cartelle cliniche ospedaliere.", "faq_2_q": "Perché le barre rosse o gialle non possono mai essere usate nei codici a barre?", "faq_2_a": "I lettori ottici e scanner delle casse utilizzano fasci laser a luce rossa (con lunghezza d'onda di circa 670 nanometri). Nel mondo ottico, un oggetto appare rosso perché <em>riflette</em> la luce rossa. Di conseguenza, quando il raggio laser colpisce una barra rossa o gialla, la luce viene rimbalzata esattamente come se colpisse uno sfondo bianco: per il sensore dello scanner le barre semplicemente <strong>non esistono</strong>! Al contrario, uno sfondo rosso o giallo riflette la luce rossa, quindi barre nere o blu scuro su sfondo rosso sono perfettamente leggibili secondo le specifiche GS1.", "faq_3_q": "Come funziona il codice a barre della Tessera Sanitaria (TS-CNS)?", "faq_3_a": "Sul retro della Tessera Sanitaria italiana (TS-CNS) è stampato un codice a barre con simbologia <strong>Code 39</strong> che codifica esattamente i 16 caratteri alfanumerici del <strong>Codice Fiscale</strong> dell'assistito (senza checksum aggiuntivo, delimitato dai caratteri di controllo asterisco). Quando il medico di famiglia, l'ospedale o il farmacista passano il lettore ottico sulla tessera, il software legge direttamente la stringa del codice fiscale per emettere ricette, referti o lo scontrino parlante.", "faq_4_q": "Cos'è la 'Quiet Zone' (zona di silenzio) e perché è obbligatoria?", "faq_4_a": "La Quiet Zone è lo spazio bianco libero obbligatorio che deve precedere la prima barra e seguire l'ultima barra del codice. Per lo standard GS1 EAN-13, la Quiet Zone deve essere larga almeno <strong>9 volte la larghezza della barra più sottile</strong> (circa 3 mm a scala 100%). Se grafici o impaginatori posizionano testi, cornici, fustelle o fotografie troppo vicine alle barre, il laser non riesce a capire dove inizia e dove finisce il codice, causando il tipico 'bip di errore' alla cassa del supermercato.", "symbology_gs1_128": "GS1-128 / EAN-128 (Pallet, Logistica & AI)", "symbology_itf14": "GS1 ITF-14 (Scatoloni, Imballaggi & Cartoni)", "bearer_bars_label": "Cornice Portante GS1 Bearer Bars (Cartone Ondulato)", "preset_gs1_128": "GS1-128 Pallet", "preset_itf14": "GS1 ITF-14 Cartoni", "style_card_title": "Tipografia & Grafica del Barcode", "font_family_label": "Stile Carattere (Font Cifre)", "font_size_label": "Dimensione Cifre", "text_margin_label": "Distanza Cifre dalle Barre", "font_weight_label": "Spessore Cifre", "font_ocrb": "OCR-B Ufficiale GS1 (Standard GDO)", "font_monospace": "JetBrains Mono (Moderno & Chiaro)", "font_sans": "Sans-Serif Tecnico (Helvetica / Arial)", "font_condensed": "Compatto / Condensed (Stretto)", "font_serif": "Serif Editoriale (Classico / Libri)", "weight_normal": "Normale (400)", "weight_bold": "Grassetto (Bold 700)", "style_preset_label": "Grafica Barcode Veloce", "preset_style_gs1": "Standard Ufficiale GS1 (OCR-B)", "preset_style_modern": "Moderno & Pulito (Proporzionato)", "preset_style_compact": "Compatto Salva-Spazio", "preset_style_large_text": "Cifre Grandi Alta Leggibilità"}, "en": {"title": "OmniBarcode Studio", "badge": "OMNIGRAPH · PACKAGING & PUBLISHING", "hero_title": "Vector Barcode Generator & GS1 Laser Verifier", "hero_desc": "Generate pure vector SVG and PDF barcodes for packaging, publishing, and inventory. Includes Health Card preset (Code 39) and GS1-compliant 670 nm laser contrast verification.", "symbology_label": "Barcode Symbology / Standard", "symbology_ean13": "EAN-13 (European Retail & Grocery)", "symbology_upca": "UPC-A (US & North American Retail)", "symbology_code128": "Code 128 (Logistics, Parcels & Warehousing)", "symbology_code39": "Code 39 (Industrial & Health Card)", "ts_preset_btn": "Health Card / Fiscal Code Preset", "ts_preset_badge": "Healthcare / ID Standard", "input_label": "Barcode Value / Data", "input_placeholder_ean": "E.g. 801234567890 (12 or 13 digits)", "input_placeholder_code": "E.g. ABC-123456 or Fiscal Code", "checksum_auto": "Automatic check-digit enabled", "checksum_err": "Invalid code for selected symbology", "display_value_label": "Show Human-Readable Text Below", "bar_width_label": "Module Width (px)", "bar_height_label": "Bar Height (mm/px)", "quiet_zone_label": "Quiet Zone (Safety Margin)", "colors_title": "Colors & GS1 Laser Contrast (670 nm)", "bar_color_label": "Bar Color", "bg_color_label": "Background Color", "gs1_presets_title": "Official GS1 Color Combinations:", "preset_gs1_bw": "Black on White (GS1 Gold Standard)", "preset_gs1_blue": "Dark Blue on White (Approved)", "preset_gs1_green": "Dark Green on White (Approved)", "preset_gs1_yellow": "Black on Yellow (Approved)", "preset_gs1_red_bg": "Black on Red (Approved by GS1)", "preset_gs1_danger_red": "Red Bars (Rejected at Checkout)", "preset_gs1_danger_dark": "Black on Dark Blue (Rejected)", "laser_simulator_title": "GS1 Laser Sensor View (670 nm Simulation)", "laser_simulator_desc": "How retail laser scanners perceive your barcode:", "status_gs1_ok_title": "GS1 COMPLIANT — Optimal PCS (≥ 75%)", "status_gs1_ok_desc": "High spectral contrast. The 670 nm laser easily distinguishes bars from the background. Reliable reading at all cash registers.", "status_gs1_warn_title": "GS1 WARNING — Borderline Contrast", "status_gs1_warn_desc": "Spectral contrast is near GS1 minimum limits. Conduct test scans prior to full commercial print run.", "status_gs1_danger_title": "REJECTED AT CHECKOUT — Non-Compliant", "status_gs1_danger_desc": "The 670 nm laser cannot detect the bars! Red/yellow pigments reflect red light, or dark background absorbs the beam. Retail rejection guaranteed.", "export_svg_btn": "Download Vector SVG", "export_png_btn": "Download PNG (300 DPI)", "copy_svg_btn": "Copy SVG Code", "copied_svg_text": "SVG copied to clipboard!", "print_btn": "Print Sheet", "install_btn": "App", "rule_tip": "<strong>The Physics of 670 nm GS1 Lasers:</strong> Retail scanners use red laser diodes (~670 nm). Warm pigments (red, orange, yellow) reflect red light and appear <strong>WHITE</strong> to the sensor. Cool and dark pigments (black, dark blue, dark green) absorb the light and appear <strong>BLACK</strong>. That is why red bars are completely invisible to scanners!", "legal_disclaimer": "<strong>GS1 & ISO/IEC Technical Standards:</strong> Conforms to ISO/IEC 15420 (EAN/UPC), ISO/IEC 15417 (Code 128), and ISO/IEC 16388 (Code 39). Always maintain minimum quiet zones.", "faq_title": "Frequently Asked Questions on Barcodes and GS1 Standards", "faq_1_q": "What is the difference between EAN-13, Code 128, and Code 39?", "faq_1_a": "<strong>EAN-13</strong> is the universal consumer retail standard with 13 numeric digits. <strong>Code 128</strong> is high-density alphanumeric used in shipping and warehouses. <strong>Code 39</strong> is an industrial and medical standard widely used on ID cards and European Health Cards.", "faq_2_q": "Why can red or yellow colors never be used for barcode bars?", "faq_2_a": "Retail scanners read with 670 nm red lasers. Red and yellow reflect red light, so to the scanner, red bars appear white—making them completely invisible.", "faq_3_q": "How does the European Health Insurance Card barcode work?", "faq_3_a": "It uses <strong>Code 39</strong> symbology encoding the 16-character alphanumeric Fiscal Identification Number directly without additional checksum digits.", "faq_4_q": "What is a 'Quiet Zone' and why is it mandatory?", "faq_4_a": "The Quiet Zone is the clear margin on both sides of the barcode. Without at least 9 to 10 module widths of blank space, scanners cannot detect the start and stop patterns.", "symbology_gs1_128": "GS1-128 / EAN-128 (Pallets, Logistics & AI)", "symbology_itf14": "GS1 ITF-14 (Cartons & Master Cases)", "bearer_bars_label": "GS1 Bearer Bars Frame (Corrugated Boxes)", "preset_gs1_128": "GS1-128 Pallet", "preset_itf14": "GS1 ITF-14 Cartons", "style_card_title": "Barcode Typography & Graphics", "font_family_label": "Digit Font Style", "font_size_label": "Digit Size", "text_margin_label": "Digit Distance from Bars", "font_weight_label": "Digit Weight", "font_ocrb": "Official GS1 OCR-B (Retail Standard)", "font_monospace": "JetBrains Mono (Modern & Clear)", "font_sans": "Technical Sans-Serif (Helvetica / Arial)", "font_condensed": "Condensed / Compact (Narrow)", "font_serif": "Editorial Serif (Classic / Books)", "weight_normal": "Regular (400)", "weight_bold": "Bold (700)", "style_preset_label": "Quick Graphic Presets", "preset_style_gs1": "Official GS1 Standard (OCR-B)", "preset_style_modern": "Modern & Clean (Proportioned)", "preset_style_compact": "Space-Saving Compact", "preset_style_large_text": "Large Digits High Legibility"}};
         let currentLang = 'it';
 
         // State for Active Color Target ('bar' vs 'bg')
@@ -3181,20 +3181,20 @@
                     const check = calculateEan13CheckDigit(cleanDigits);
                     finalValue = cleanDigits + check;
                     statusBadge.innerText = 'Check-digit auto: ' + check;
-                    statusBadge.className = 'text-[10px] font-bold num-tabular text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
+                    statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
                 } else if (cleanDigits.length === 13) {
                     const check = calculateEan13CheckDigit(cleanDigits.slice(0, 12));
                     if (parseInt(cleanDigits[12], 10) === check) {
                         statusBadge.innerText = 'Check-digit valido (' + check + ')';
-                        statusBadge.className = 'text-[10px] font-bold num-tabular text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
+                        statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
                     } else {
                         statusBadge.innerText = 'Check-digit errato (atteso ' + check + ')';
-                        statusBadge.className = 'text-[10px] font-bold num-tabular text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-none border border-rose-200 dark:border-rose-800';
+                        statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-none border border-rose-200 dark:border-rose-800';
                     }
                     finalValue = cleanDigits;
                 } else {
                     statusBadge.innerText = 'Richieste 12 o 13 cifre (' + cleanDigits.length + ')';
-                    statusBadge.className = 'text-[10px] font-bold num-tabular text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-none border border-amber-200 dark:border-amber-800';
+                    statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-none border border-amber-200 dark:border-amber-800';
                 }
             } else if (symb === 'EAN8') {
                 const cleanDigits = rawValue.replace(/\D/g, '');
@@ -3202,11 +3202,11 @@
                     const check = calculateEan8CheckDigit(cleanDigits);
                     finalValue = cleanDigits + check;
                     statusBadge.innerText = 'Check-digit auto: ' + check;
-                    statusBadge.className = 'text-[10px] font-bold num-tabular text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
+                    statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
                 } else {
                     finalValue = cleanDigits;
                     statusBadge.innerText = 'EAN-8 (' + cleanDigits.length + '/8)';
-                    statusBadge.className = 'text-[10px] font-bold num-tabular text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-none border border-slate-200 dark:border-slate-700';
+                    statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-none border border-slate-200 dark:border-slate-700';
                 }
             } else if (symb === 'UPC') {
                 const cleanDigits = rawValue.replace(/\D/g, '');
@@ -3214,10 +3214,10 @@
                     const check = calculateUpcCheckDigit(cleanDigits);
                     finalValue = cleanDigits + check;
                     statusBadge.innerText = 'Check-digit auto: ' + check;
-                    statusBadge.className = 'text-[10px] font-bold num-tabular text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
+                    statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
                 } else if (cleanDigits.length === 12) {
                     statusBadge.innerText = 'UPC 12 cifre';
-                    statusBadge.className = 'text-[10px] font-bold num-tabular text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
+                    statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
                     finalValue = cleanDigits;
                 }
             } else if (symb === 'ITF14' || symb === 'ITF') {
@@ -3226,29 +3226,29 @@
                     const check = calculateItf14CheckDigit(cleanDigits);
                     finalValue = cleanDigits + check;
                     statusBadge.innerText = 'ITF-14 Check auto: ' + check;
-                    statusBadge.className = 'text-[10px] font-bold num-tabular text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
+                    statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
                 } else if (cleanDigits.length === 14) {
                     const check = calculateItf14CheckDigit(cleanDigits.slice(0, 13));
                     if (parseInt(cleanDigits[13], 10) === check) {
                         statusBadge.innerText = 'ITF-14 Check valido (' + check + ')';
-                        statusBadge.className = 'text-[10px] font-bold num-tabular text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
+                        statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-none border border-emerald-200 dark:border-emerald-800';
                     } else {
                         statusBadge.innerText = 'ITF-14 Check errato (atteso ' + check + ')';
-                        statusBadge.className = 'text-[10px] font-bold num-tabular text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-none border border-rose-200 dark:border-rose-800';
+                        statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-none border border-rose-200 dark:border-rose-800';
                     }
                     finalValue = cleanDigits;
                 } else {
                     finalValue = cleanDigits;
                     statusBadge.innerText = 'ITF-14 (' + cleanDigits.length + '/14 cifre)';
-                    statusBadge.className = 'text-[10px] font-bold num-tabular text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-none border border-amber-200 dark:border-amber-800';
+                    statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-none border border-amber-200 dark:border-amber-800';
                 }
             } else if (symb === 'GS1_128') {
                 const isEnG = (document.documentElement.lang === 'en' || window.location.pathname.startsWith('/en/')); statusBadge.innerText = isEnG ? 'GS1-128 Pallet Compliant' : 'GS1-128 Conforme Pallet';
-                statusBadge.className = 'text-[10px] font-bold num-tabular text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-none border border-rose-200 dark:border-rose-800';
+                statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-none border border-rose-200 dark:border-rose-800';
                 finalValue = rawValue;
             } else {
                 const isEnB = (document.documentElement.lang === 'en' || window.location.pathname.startsWith('/en/')); statusBadge.innerText = symb === 'CODE39' ? (isEnB ? 'Code 39 Alphanumeric' : 'Code 39 Alfanumerico') : 'Code 128 Standard';
-                statusBadge.className = 'text-[10px] font-bold num-tabular text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-none border border-slate-200 dark:border-slate-700';
+                statusBadge.className = 'text-[10px] font-bold num-tabular tabular-nums text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-none border border-slate-200 dark:border-slate-700';
             }
 
             const fontFamilyKey = document.getElementById('fontFamilySelect') ? document.getElementById('fontFamilySelect').value : 'ocrb';
@@ -3410,7 +3410,7 @@
             const bgIsTooDark = rBg < 0.45;
 
             if (barsReflectRed) {
-                pcsBadge.className = 'text-[10px] font-mono num-tabular font-black px-2 py-0.5 rounded-none bg-rose-950 text-rose-300 border border-rose-700';
+                pcsBadge.className = 'text-[10px] font-mono tabular-nums num-tabular tabular-nums font-black px-2 py-0.5 rounded-none bg-rose-950 text-rose-300 border border-rose-700';
                 verdictBox.className = 'p-3 rounded-none bg-rose-950/90 border border-rose-500/50 text-rose-200 text-xs space-y-1';
                 if (verdictIcon) verdictIcon.innerHTML = SVG_ICON_DANGER;
                 verdictTitle.innerHTML = isEn
@@ -3420,7 +3420,7 @@
                     ? '<strong>Critical Error:</strong> Bar color contains warm pigments that reflect 670 nm red laser light. The checkout scanner perceives both background and bars as uniform white.'
                     : '<strong>Errore Critico:</strong> Il colore delle barre contiene pigmenti caldi che riflettono la luce rossa a 670 nm. Lo scanner laser della cassa "vede" sia lo sfondo che le barre come bianchi omogenei: il codice a barre scompare e la lettura fallisce al 100%.';
             } else if (bgIsTooDark) {
-                pcsBadge.className = 'text-[10px] font-mono num-tabular font-black px-2 py-0.5 rounded-none bg-rose-950 text-rose-300 border border-rose-700';
+                pcsBadge.className = 'text-[10px] font-mono tabular-nums num-tabular tabular-nums font-black px-2 py-0.5 rounded-none bg-rose-950 text-rose-300 border border-rose-700';
                 verdictBox.className = 'p-3 rounded-none bg-rose-950/90 border border-rose-500/50 text-rose-200 text-xs space-y-1';
                 if (verdictIcon) verdictIcon.innerHTML = SVG_ICON_DANGER;
                 verdictTitle.innerHTML = isEn
@@ -3430,7 +3430,7 @@
                     ? '<strong>GS1 Error:</strong> The background absorbs the red laser beam instead of reflecting it. Without a bright reflective background, the optical sensor cannot detect bar edges.'
                     : '<strong>Errore GS1:</strong> Lo sfondo assorbe il raggio laser rosso anziché rifletterlo. Senza un fondo riflettente chiaro, il sensore ottico non può rilevare i bordi delle barre.';
             } else if (pcs >= 75) {
-                pcsBadge.className = 'text-[10px] font-mono num-tabular font-black px-2 py-0.5 rounded-none bg-emerald-950 text-emerald-300 border border-emerald-700';
+                pcsBadge.className = 'text-[10px] font-mono tabular-nums num-tabular tabular-nums font-black px-2 py-0.5 rounded-none bg-emerald-950 text-emerald-300 border border-emerald-700';
                 verdictBox.className = 'p-3 rounded-none bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-xs space-y-1';
                 if (verdictIcon) verdictIcon.innerHTML = SVG_ICON_CHECK;
                 verdictTitle.innerHTML = (isEn ? 'GS1 COMPLIANT — Optimal PCS (' : 'CONFORME GS1 — PCS Ottimale (') + Math.round(pcs) + '%)';
@@ -3438,7 +3438,7 @@
                     ? 'High spectral contrast compliant with official GS1 specifications. The 670 nm laser easily distinguishes bars from the background. Reliable reading at all retail checkouts.'
                     : 'Contrasto spettrale perfetto secondo gli standard ufficiali GS1. Il laser a 670 nm distingue le barre con la massima ampiezza di segnale. Lettura garantita su tutti gli scanner lineari e a cassa.';
             } else if (pcs >= 60) {
-                pcsBadge.className = 'text-[10px] font-mono num-tabular font-black px-2 py-0.5 rounded-none bg-amber-950 text-amber-300 border border-amber-700';
+                pcsBadge.className = 'text-[10px] font-mono tabular-nums num-tabular tabular-nums font-black px-2 py-0.5 rounded-none bg-amber-950 text-amber-300 border border-amber-700';
                 verdictBox.className = 'p-3 rounded-none bg-amber-950/80 border border-amber-500/40 text-amber-200 text-xs space-y-1';
                 if (verdictIcon) verdictIcon.innerHTML = SVG_ICON_WARN;
                 verdictTitle.innerHTML = (isEn ? 'GS1 WARNING — Borderline Contrast (' : 'ATTENZIONE GS1 — Contrasto Limite (') + Math.round(pcs) + '%)';
@@ -3446,7 +3446,7 @@
                     ? 'Contrast is near the minimum GS1 threshold (60%). Conduct test scans prior to full commercial print run.'
                     : "Il contrasto PCS è al limite minimo consentito dalle specifiche industriali. Si consiglia una prova di stampa o di aumentare l'opacità delle barre prima della tiratura finale.";
             } else {
-                pcsBadge.className = 'text-[10px] font-mono num-tabular font-black px-2 py-0.5 rounded-none bg-rose-950 text-rose-300 border border-rose-700';
+                pcsBadge.className = 'text-[10px] font-mono tabular-nums num-tabular tabular-nums font-black px-2 py-0.5 rounded-none bg-rose-950 text-rose-300 border border-rose-700';
                 verdictBox.className = 'p-3 rounded-none bg-rose-950/90 border border-rose-500/50 text-rose-200 text-xs space-y-1';
                 if (verdictIcon) verdictIcon.innerHTML = SVG_ICON_DANGER;
                 verdictTitle.innerHTML = (isEn ? 'NON-COMPLIANT GS1 — Insufficient Contrast (' : 'NON CONFORME GS1 — Contrasto Insufficiente (') + Math.round(pcs) + '%)';
@@ -4001,7 +4001,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="flex items-center gap-2">
                         ${TOOL_ICONS_JS[id] || `<span class="w-4 h-4 ${tool.color} text-white flex items-center justify-center text-[10px] font-bold" style="border-radius: 0px;">●</span>`}
                         <span class="text-xs font-bold tracking-tight">${tool.name}</span>
-                        <span class="text-[9px] font-mono px-1.5 py-0.2 bg-blue-600 text-white font-bold" style="border-radius: 0px;">Finestra Staccata</span>
+                        <span class="text-[9px] font-mono tabular-nums px-1.5 py-0.2 bg-blue-600 text-white font-bold" style="border-radius: 0px;">Finestra Staccata</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button onclick="window.OmniMultiWindow.dockBack('${id}')" title="Riancora nella barra delle schede in alto" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-sky-400 hover:text-white text-[11px] font-bold transition flex items-center gap-1 cursor-pointer border border-slate-700 hover:border-slate-600" style="border-radius: 0px;">
@@ -4016,7 +4016,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <iframe src="${(window.location.pathname.startsWith('/en/') && tool.url_en) ? ('/' + tool.url_en.replace(/^\/+/, '') + '.html') : ('/' + tool.url.replace(/^\/+/, '') + '.html')}" class="w-full flex-1 border-0"></iframe>
                     <!-- Resize grip bar at bottom -->
                     <div class="h-4 bg-slate-100 border-t border-slate-200/80 flex items-center justify-between px-2 text-[10px] text-slate-400 select-none">
-                        <span class="font-mono">Ridimensiona finestra trascinando i bordi</span>
+                        <span class="font-mono tabular-nums">Ridimensiona finestra trascinando i bordi</span>
                         <div class="window-resize-grip w-3.5 h-3.5 flex items-center justify-center cursor-se-resize text-slate-500 hover:text-slate-900 active:text-blue-600 transition" title="Trascina per ridimensionare larghezza e altezza">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 19H5m14-6H11m8-6H17"/></svg>
                         </div>
