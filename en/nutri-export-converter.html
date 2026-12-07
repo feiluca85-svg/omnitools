@@ -1752,14 +1752,14 @@
         <section id="calculatorArea" class="text-left space-y-1 no-print pt-1 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div>
                 <span class="text-xs font-semibold text-orange-600 dark:text-orange-400 tracking-wider uppercase select-none">
-                    OMNIFOOD · FDA 21 CFR 101.9 · EU REG. 1169/2011 · CFIA RACC
+                    OMNIFOOD · US FDA 21 CFR 101.9 · RACC 101.12 · % DAILY VALUE
                 </span>
             </div>
             <h1 id="heroTitle" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-                NutriExport Converter
+                FDA Nutrition Facts Generator
             </h1>
             <p id="heroSubtitle" class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm max-w-3xl leading-relaxed">
-                Export compliance converter: transform standard European <strong>100g</strong> nutrition data into official <strong>US FDA Nutrition Facts</strong> serving panels with legal rounding tiers and % DV.
+                Build compliant <strong>US FDA Nutrition Facts</strong> labels from your serving, <strong>1 oz</strong>, or <strong>100g</strong> lab data — with official 21 CFR 101.9 rounding rules, % Daily Value, and RACC serving sizes.
             </p>
         </section>
 
@@ -1825,24 +1825,28 @@
                         </div>
                     </div>
 
-                    <!-- EU 100g Values Form -->
+                    <!-- Nutrition Input Values Form (Default: Per Serving US) -->
                     <div class="space-y-4">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                                Average Lab Values per 100g (EU Standard)
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                            <h2 id="lblInputBasisTitle" class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                                Nutrition Values (Per Serving · US)
                             </h2>
-                            <span class="text-[10px] font-mono text-slate-500">Reg. 1169/2011</span>
+                            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-none border border-slate-200 text-[10px] font-bold no-print">
+                                <button type="button" id="btnBasisServing" onclick="setNutriBasis('serving')" class="px-2 py-0.5 rounded-none bg-orange-600 text-white cursor-pointer transition">Per Serving</button>
+                                <button type="button" id="btnBasisOz" onclick="setNutriBasis('oz')" class="px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition">Per 1 oz</button>
+                                <button type="button" id="btnBasis100g" onclick="setNutriBasis('100g')" class="px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition">Per 100g (Lab)</button>
+                            </div>
                         </div>
 
                         <!-- Group 1: Energy & Fats -->
                         <div class="space-y-2.5">
-                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">1. Energy &amp; Fats</div>
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">1. Calories &amp; Fats</div>
                             <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="text-[11px] font-bold text-slate-700 block">Energy (kcal / 100g)</label>
-                                <input type="number" inputmode="decimal" id="inpKcal100" value="480" min="0" step="1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-slate-50/50">
+                                <label id="lblEnergyKcal" class="text-[11px] font-bold text-slate-700 block">Calories (kcal / serving)</label>
+                                <input type="number" inputmode="decimal" id="inpKcal100" value="144" min="0" step="1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-slate-50/50">
                             </div>
-                            <div>
+                            <div id="boxEnergyKj" class="hidden">
                                 <label class="text-[11px] font-bold text-slate-700 block">Energy (kJ / 100g)</label>
                                 <input type="number" inputmode="decimal" id="inpKj100" value="2010" min="0" step="1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-slate-50/50">
                             </div>
@@ -1852,15 +1856,15 @@
                         <div class="grid grid-cols-3 gap-2 pt-1">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Total Fat (g)</label>
-                                <input type="number" inputmode="decimal" id="inpFat100" value="22" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpFat100" value="6.6" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Saturated Fat (g)</label>
-                                <input type="number" inputmode="decimal" id="inpSatFat100" value="10" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpSatFat100" value="3.0" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Trans Fat (g)</label>
-                                <input type="number" inputmode="decimal" id="inpTransFat100" value="0.1" min="0" step="0.05" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpTransFat100" value="0" min="0" step="0.05" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                         </div>
 
@@ -1873,15 +1877,15 @@
                         <div class="grid grid-cols-3 gap-2">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Cholesterol (mg)</label>
-                                <input type="number" inputmode="decimal" id="inpCholesterol100" value="15" min="0" step="1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpCholesterol100" value="5" min="0" step="1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-orange-700 block truncate">EU Salt (g)</label>
-                                <input type="number" inputmode="decimal" id="inpSalt100" value="0.75" min="0" step="0.01" oninput="syncFromSalt()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-orange-300 bg-orange-50/40">
+                                <label class="text-[10px] font-bold text-blue-700 block truncate">Sodium (mg)</label>
+                                <input type="number" inputmode="decimal" id="inpSodium100" value="90" min="0" step="1" oninput="syncFromSodium()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-blue-300 bg-blue-50/40">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-blue-700 block truncate">US Sodium (mg)</label>
-                                <input type="number" inputmode="decimal" id="inpSodium100" value="300" min="0" step="1" oninput="syncFromSodium()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-blue-300 bg-blue-50/40">
+                                <label class="text-[10px] font-bold text-slate-500 block truncate">Salt Equiv. (g)</label>
+                                <input type="number" inputmode="decimal" id="inpSalt100" value="0.23" min="0" step="0.01" oninput="syncFromSalt()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-slate-50/60">
                             </div>
                         </div>
 
@@ -1889,19 +1893,19 @@
                         <div class="grid grid-cols-4 gap-2">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Carbohydrate (g)</label>
-                                <input type="number" inputmode="decimal" id="inpCarb100" value="64" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpCarb100" value="19.2" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Dietary Fiber (g)</label>
-                                <input type="number" inputmode="decimal" id="inpFiber100" value="3.5" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpFiber100" value="1.1" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Total Sugars (g)</label>
-                                <input type="number" inputmode="decimal" id="inpSugar100" value="28" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpSugar100" value="8.4" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block truncate">Added Sugars (g)</label>
-                                <input type="number" inputmode="decimal" id="inpAddedSugar100" value="25" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <input type="number" inputmode="decimal" id="inpAddedSugar100" value="7.5" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                         </div>
 
@@ -1913,26 +1917,26 @@
                         <!-- Proteins & Mandatory Micronutrients -->
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="text-[11px] font-bold text-slate-700 block">Protein (g / 100g)</label>
-                                <input type="number" inputmode="decimal" id="inpProtein100" value="6.5" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <label class="text-[11px] font-bold text-slate-700 block">Protein (g)</label>
+                                <input type="number" inputmode="decimal" id="inpProtein100" value="2.0" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
-                                <label class="text-[11px] font-bold text-slate-700 block">Vitamin D (mcg / 100g)</label>
+                                <label class="text-[11px] font-bold text-slate-700 block">Vitamin D (mcg)</label>
                                 <input type="number" inputmode="decimal" id="inpVitD100" value="0" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Calcium (mg / 100g)</label>
-                                <input type="number" inputmode="decimal" id="inpCalcium100" value="85" min="0" step="1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Calcium (mg)</label>
+                                <input type="number" inputmode="decimal" id="inpCalcium100" value="26" min="0" step="1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Iron (mg / 100g)</label>
-                                <input type="number" inputmode="decimal" id="inpIron100" value="2.1" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Iron (mg)</label>
+                                <input type="number" inputmode="decimal" id="inpIron100" value="0.6" min="0" step="0.1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Potassium (mg / 100g)</label>
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Potassium (mg)</label>
                                 <input type="number" inputmode="decimal" id="inpPotassium100" value="180" min="0" step="1" oninput="calculateNutriExport()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200">
                             </div>
                         </div>
@@ -2288,6 +2292,61 @@
             return pct + '%';
         }
 
+        let currentNutriBasis = 'serving'; // 'serving' (default US), 'oz', or '100g'
+
+        function getServingGrams() {
+            const rawServing = parseFloat(document.getElementById('inpServingGrams').value) || (currentNutriUnit === 'us' ? 1.06 : 30);
+            return (currentNutriUnit === 'us') ? (rawServing * 28.349523) : rawServing;
+        }
+
+        function setNutriBasis(basis) {
+            if (basis === currentNutriBasis) return;
+            const prev = currentNutriBasis;
+            const servG = getServingGrams();
+            const basisGrams = (b) => b === 'serving' ? servG : (b === 'oz' ? 28.349523 : 100.0);
+            const scaleFactor = basisGrams(basis) / basisGrams(prev);
+            currentNutriBasis = basis;
+
+            const ids = ['inpKcal100','inpFat100','inpSatFat100','inpTransFat100','inpCholesterol100','inpSodium100','inpSalt100','inpCarb100','inpFiber100','inpSugar100','inpAddedSugar100','inpProtein100','inpVitD100','inpCalcium100','inpIron100','inpPotassium100'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const v = parseFloat(el.value);
+                if (!isNaN(v)) {
+                    const nv = v * scaleFactor;
+                    el.value = (id === 'inpKcal100' || id === 'inpCholesterol100' || id === 'inpSodium100' || id === 'inpCalcium100' || id === 'inpPotassium100')
+                        ? Math.round(nv)
+                        : Number(nv.toFixed(2));
+                }
+            });
+
+            const btns = { serving: 'btnBasisServing', oz: 'btnBasisOz', '100g': 'btnBasis100g' };
+            Object.entries(btns).forEach(([k, id]) => {
+                const b = document.getElementById(id);
+                if (b) b.className = k === basis
+                    ? 'px-2 py-0.5 rounded-none bg-orange-600 text-white cursor-pointer transition'
+                    : 'px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition';
+            });
+
+            const titleEl = document.getElementById('lblInputBasisTitle');
+            const kcalLbl = document.getElementById('lblEnergyKcal');
+            const kjBox = document.getElementById('boxEnergyKj');
+            if (basis === 'serving') {
+                if (titleEl) titleEl.textContent = 'Nutrition Values (Per Serving · US)';
+                if (kcalLbl) kcalLbl.textContent = 'Calories (kcal / serving)';
+                if (kjBox) kjBox.classList.add('hidden');
+            } else if (basis === 'oz') {
+                if (titleEl) titleEl.textContent = 'Nutrition Values (Per 1 oz / 28.35g)';
+                if (kcalLbl) kcalLbl.textContent = 'Calories (kcal / 1 oz)';
+                if (kjBox) kjBox.classList.add('hidden');
+            } else {
+                if (titleEl) titleEl.textContent = 'Average Lab Values per 100g (EU / Lab)';
+                if (kcalLbl) kcalLbl.textContent = 'Energy (kcal / 100g)';
+                if (kjBox) kjBox.classList.remove('hidden');
+            }
+            calculateNutriExport();
+        }
+
         function calculateNutriExport() {
             const rawServing = parseFloat(document.getElementById('inpServingGrams').value) || (currentNutriUnit === 'us' ? 1.06 : 30);
             const servingGrams = (currentNutriUnit === 'us') ? (rawServing * 28.349523) : rawServing;
@@ -2297,7 +2356,9 @@
                 : `${Math.round(servingGrams)}g`;
             const household = document.getElementById('inpHouseholdMeasure').value || defaultMeasure;
 
-            const ratio = servingGrams / 100.0;
+            const ratio = currentNutriBasis === 'serving'
+                ? 1.0
+                : (currentNutriBasis === 'oz' ? (servingGrams / 28.349523) : (servingGrams / 100.0));
 
             const kcal100 = parseFloat(document.getElementById('inpKcal100').value) || 0;
             const fat100 = parseFloat(document.getElementById('inpFat100').value) || 0;
