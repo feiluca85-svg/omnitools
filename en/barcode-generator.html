@@ -38,7 +38,7 @@
     "url": "https://www.omnitoolslab.com/barcode",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
-    "description": "Generatore vettoriale SVG/PDF di codici a barre EAN-13, UPC-A, Code 128 e Code 39 (Tessera Sanitaria) con verifica contrasto laser 670 nm conforme alle specifiche GS1.",
+    "description": "Vector SVG and high-DPI PNG barcode generator for UPC-A, EAN-13, Code 128, and Code 39 with 670 nm GS1 laser contrast verification.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -73,31 +73,31 @@
         "name": "What is the difference between UPC-A, EAN-13, and Code 128?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "L'EAN-13 (e la controparte americana UPC-A) è lo standard commerciale universale per la vendita al dettaglio nei supermercati e negozi, composto da sole 13 cifre numeriche con codice paese, prefisso aziendale e check-digit. Il Code 128 è un codice alfanumerico ad altissima densità utilizzato nella logistica, magazzini e spedizioni corrieri (es. Amazon, Poste, DHL). Il Code 39 è uno standard storico industriale e sanitario, capace di codificare lettere maiuscole e numeri, utilizzato in Italia per il codice a barre della Tessera Sanitaria e nelle cartelle cliniche ospedaliere."
+          "text": "UPC-A (12 digits) is the standard retail barcode across US and North American stores, while EAN-13 (13 digits) is used internationally. Code 128 is a compact alphanumeric barcode used for Amazon FBA labels, FedEx/UPS shipping, and warehouse logistics, and Code 39 is widely used in US manufacturing, automotive (AIAG), and defense/medical asset tracking."
         }
       },
       {
         "@type": "Question",
-        "name": "Perché le barre rosse o gialle non possono mai essere usate nei codici a barre?",
+        "name": "Why can red or yellow bars never be used on a retail barcode?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "I lettori ottici e scanner delle casse utilizzano fasci laser a luce rossa (con lunghezza d'onda di circa 670 nanometri). Nel mondo ottico, un oggetto appare rosso perché riflette la luce rossa. Di conseguenza, quando il raggio laser colpisce una barra rossa o gialla, la luce viene rimbalzata esattamente come se colpisse uno sfondo bianco: per il sensore dello scanner le barre semplicemente non esistono! Al contrario, uno sfondo rosso o giallo riflette la luce rossa, quindi barre nere o blu scuro su sfondo rosso sono perfettamente leggibili secondo le specifiche GS1."
+          "text": "Retail checkout scanners use 670 nm red lasers. Red and yellow pigments reflect red light just like white paper, making red bars invisible to the scanner. Dark cool colors (black, navy blue, dark green) absorb red light and scan reliably."
         }
       },
       {
         "@type": "Question",
-        "name": "Come funziona il codice a barre della Tessera Sanitaria (TS-CNS)?",
+        "name": "What is GS1-128 vs. ITF-14 for US shipping cartons and pallets?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sul retro della Tessera Sanitaria italiana (TS-CNS) è stampato un codice a barre con simbologia Code 39 che codifica esattamente i 16 caratteri alfanumerici del Codice Fiscale dell'assistito (senza checksum aggiuntivo, delimitato dai caratteri di controllo asterisco). Quando il medico di famiglia, l'ospedale o il farmacista passano il lettore ottico sulla tessera, il software legge direttamente la stringa del codice fiscale per emettere ricette, referti o lo scontrino parlante."
+          "text": "ITF-14 encodes the 14-digit GTIN on corrugated master cartons (with protective bearer bars), while GS1-128 encodes variable supply-chain data such as lot numbers, pack dates, and SSCC pallet IDs using Application Identifiers."
         }
       },
       {
         "@type": "Question",
-        "name": "Cos'è la 'Quiet Zone' (zona di silenzio) e perché è obbligatoria?",
+        "name": "What is the Quiet Zone and why is it mandatory?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "La Quiet Zone è lo spazio bianco libero obbligatorio che deve precedere la prima barra e seguire l'ultima barra del codice. Per lo standard GS1 EAN-13, la Quiet Zone deve essere larga almeno 9 volte la larghezza della barra più sottile (circa 3 mm a scala 100%). Se grafici o impaginatori posizionano testi, cornici, fustelle o fotografie troppo vicine alle barre, il laser non riesce a capire dove inizia e dove finisce il codice, causando il tipico 'bip di errore' alla cassa del supermercato."
+          "text": "The Quiet Zone is the clear blank margin on the left and right sides of the bars (at least 9x to 10x the narrowest module width, or roughly 1/8 inch at 100% scale). Placing borders, text, or graphics inside the Quiet Zone causes checkout scan failures."
         }
       }
     ]
@@ -1819,12 +1819,12 @@
             <div class="text-left space-y-1">
                 <div>
                     <span id="heroBadge" class="text-xs font-semibold text-rose-600 dark:text-rose-400 tracking-wider uppercase select-none">
-                        OMNIGRAPH · PACKAGING & EDITORIA
+                        OMNIGRAPH · PACKAGING &amp; PUBLISHING
                     </span>
                 </div>
                 <h1 id="heroTitle" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">Vector Barcode Generator — UPC-A, EAN-13 &amp; Code 128</h1>
                 <p id="heroDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-                    Genera codici a barre SVG vettoriali puri e PDF per packaging, editoria e magazzino. Include preset per Tessera Sanitaria (Code 39), contagocce colori e simulatore contrasto laser 670 nm conforme alle specifiche GS1.
+                    Generate pure vector SVG and high-DPI PNG barcodes for US retail (UPC-A), shipping (Code 128), and industrial tracking (Code 39) with 670 nm GS1 laser contrast verification.
                 </p>
             </div>
         </div>
@@ -2276,37 +2276,37 @@
                         <span class="text-slate-400 group-open:rotate-180 transition-transform duration-200">▾</span>
                     </summary>
                     <div id="faq1A" class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 pt-2.5 border-t border-slate-200/60 dark:border-slate-800 leading-relaxed">
-                        L'<strong>EAN-13</strong> (e la controparte americana UPC-A) è lo standard commerciale universale per la vendita al dettaglio nei supermercati e negozi, composto da sole 13 cifre numeriche con codice paese, prefisso aziendale e check-digit. Il <strong>Code 128</strong> è un codice alfanumerico ad altissima densità utilizzato nella logistica, magazzini e spedizioni corrieri (es. Amazon, Poste, DHL). Il <strong>Code 39</strong> è uno standard storico industriale e sanitario, capace di codificare lettere maiuscole e numeri, utilizzato in Italia per il codice a barre della <strong>Tessera Sanitaria</strong> e nelle cartelle cliniche ospedaliere.
+                        <strong>UPC-A</strong> (12 digits) is the standard retail barcode across US and North American stores, while <strong>EAN-13</strong> (13 digits) is used internationally. <strong>Code 128</strong> is a compact alphanumeric barcode used for Amazon FBA labels, FedEx/UPS shipping, and warehouse logistics, while <strong>Code 39</strong> is widely used in US manufacturing, automotive (AIAG), and asset tracking.
                     </div>
                 </details>
 
                 <details class="group bg-slate-50 dark:bg-slate-900 rounded-none p-3.5 border border-slate-200/80 dark:border-slate-800 transition">
                     <summary class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between">
-                        <span id="faq2Q">Perché le barre rosse o gialle non possono mai essere usate nei codici a barre?</span>
+                        <span id="faq2Q">Why can red or yellow bars never be used on a retail barcode?</span>
                         <span class="text-slate-400 group-open:rotate-180 transition-transform duration-200">▾</span>
                     </summary>
                     <div id="faq2A" class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 pt-2.5 border-t border-slate-200/60 dark:border-slate-800 leading-relaxed">
-                        I lettori ottici e scanner delle casse utilizzano fasci laser a luce rossa (con lunghezza d'onda di circa 670 nanometri). Nel mondo ottico, un oggetto appare rosso perché <em>riflette</em> la luce rossa. Di conseguenza, quando il raggio laser colpisce una barra rossa o gialla, la luce viene rimbalzata esattamente come se colpisse uno sfondo bianco: per il sensore dello scanner le barre semplicemente <strong>non esistono</strong>! Al contrario, uno sfondo rosso o giallo riflette la luce rossa, quindi barre nere o blu scuro su sfondo rosso sono perfettamente leggibili secondo le specifiche GS1.
+                        Retail checkout scanners emit 670 nm red lasers. Red and yellow pigments reflect red light just like white paper, making red bars invisible to the sensor. Dark cool pigments (black, navy blue, dark green) absorb red light and scan reliably.
                     </div>
                 </details>
 
                 <details class="group bg-slate-50 dark:bg-slate-900 rounded-none p-3.5 border border-slate-200/80 dark:border-slate-800 transition">
                     <summary class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between">
-                        <span id="faq3Q">Come funziona il codice a barre della Tessera Sanitaria (TS-CNS)?</span>
+                        <span id="faq3Q">What is GS1-128 vs. ITF-14 for US shipping cartons and pallets?</span>
                         <span class="text-slate-400 group-open:rotate-180 transition-transform duration-200">▾</span>
                     </summary>
                     <div id="faq3A" class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 pt-2.5 border-t border-slate-200/60 dark:border-slate-800 leading-relaxed">
-                        Sul retro della Tessera Sanitaria italiana (TS-CNS) è stampato un codice a barre con simbologia <strong>Code 39</strong> che codifica esattamente i 16 caratteri alfanumerici del <strong>Codice Fiscale</strong> dell'assistito (senza checksum aggiuntivo, delimitato dai caratteri di controllo asterisco). Quando il medico di famiglia, l'ospedale o il farmacista passano il lettore ottico sulla tessera, il software legge direttamente la stringa del codice fiscale per emettere ricette, referti o lo scontrino parlante.
+                        <strong>ITF-14</strong> encodes the 14-digit GTIN on corrugated master cases (with protective bearer bars), while <strong>GS1-128</strong> encodes variable supply-chain data such as lot numbers, expiration dates, and SSCC pallet IDs using Application Identifiers.
                     </div>
                 </details>
 
                 <details class="group bg-slate-50 dark:bg-slate-900 rounded-none p-3.5 border border-slate-200/80 dark:border-slate-800 transition">
                     <summary class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between">
-                        <span id="faq4Q">Cos'è la 'Quiet Zone' (zona di silenzio) e perché è obbligatoria?</span>
+                        <span id="faq4Q">What is the Quiet Zone and why is it mandatory?</span>
                         <span class="text-slate-400 group-open:rotate-180 transition-transform duration-200">▾</span>
                     </summary>
                     <div id="faq4A" class="text-xs text-slate-600 dark:text-slate-400 mt-2.5 pt-2.5 border-t border-slate-200/60 dark:border-slate-800 leading-relaxed">
-                        La Quiet Zone è lo spazio bianco libero obbligatorio che deve precedere la prima barra e seguire l'ultima barra del codice. Per lo standard GS1 EAN-13, la Quiet Zone deve essere larga almeno <strong>9 volte la larghezza della barra più sottile</strong> (circa 3 mm a scala 100%). Se grafici o impaginatori posizionano testi, cornici, fustelle o fotografie troppo vicine alle barre, il laser non riesce a capire dove inizia e dove finisce il codice, causando il tipico 'bip di errore' alla cassa del supermercato.
+                        The Quiet Zone is the clear blank margin on the left and right sides of the bars (at least <strong>9× to 10× the narrowest module width</strong>, or roughly 1/8 in at 100% scale). Placing borders, text, or graphics inside the Quiet Zone causes checkout scan failures.
                     </div>
                 </details>
             </div>
