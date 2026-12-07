@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omnitools-suite-v12';
+const CACHE_NAME = 'omnitools-suite-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -97,10 +97,14 @@ self.addEventListener('fetch', (e) => {
   }
 
   e.respondWith(
-    caches.match(e.request).then((res) => {
-      return res || fetch(e.request).then((networkRes) => {
+    fetch(e.request)
+      .then((networkRes) => {
+        if (networkRes && networkRes.status === 200) {
+          const clone = networkRes.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+        }
         return networkRes;
-      });
-    })
+      })
+      .catch(() => caches.match(e.request))
   );
 });
