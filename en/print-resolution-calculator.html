@@ -3570,8 +3570,9 @@ Generato su: ${url}`).then(() => {
     };
     document.addEventListener("DOMContentLoaded", () => {
         const sel = document.getElementById("langSelect");
-        const cur = (sel && sel.value) || localStorage.getItem("omnitools_lang") || document.documentElement.lang || "it";
+        const cur = (sel && sel.value) || localStorage.getItem("omnitools_lang") || document.documentElement.lang || "en";
         window.omniExtraLang(cur.slice(0, 2).toLowerCase());
+        if (typeof setUnit === "function") setUnit("in");
         if (sel) {
             sel.addEventListener("change", (e) => window.omniExtraLang(e.target.value));
         }
