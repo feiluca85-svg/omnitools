@@ -111,10 +111,10 @@
       },
       {
         "@type": "Question",
-        "name": "Esempio pratico 2a + p = 64 per dislivello da 270 a 300 cm",
+        "name": "Quanti gradini servono per una scala alta 3 metri (300 cm) o 270 cm?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Per un dislivello standard da 285 cm: con 16 gradini ottieni un'alzata a = 17,8 cm e una pedata p = 28,4 cm (2×17,8 + 28,4 = 64 cm). Per 300 cm: 17 gradini danno a = 17,6 cm e p = 28,7 cm, pienamente conformi al comfort abitativo."
+          "text": "Per una scala alta 3 metri (300 cm): con 17 alzate ottieni a = 17,6 cm e pedata p = 28,7 cm (2a+p = 63,9 cm); con 18 alzate scendi a 16,7 cm con pedata 30 cm. Per un dislivello di 270 cm servono in genere 15 o 16 gradini (a = 16,9–18,0 cm, pedata 28–30 cm)."
         }
       }
     ]
@@ -2753,7 +2753,11 @@
                 "faq_3_q": "Quanti gradini consecutivi si possono fare senza pianerottolo?",
                 "faq_3_a": "Le norme di sicurezza architettonica (D.M. 236/89) vietano rampe di scale continue con più di <strong>15 gradini consecutivi</strong>. Oltre questa soglia è obbligatorio inserire un pianerottolo di sosta orizzontale lungo almeno quanto la larghezza della rampa.",
                 "faq_4_q": "Qual è l'inclinazione ideale di una scala in gradi?",
-                "faq_4_a": "L'inclinazione ottimale per scale interne è compresa tra <strong>30° e 37°</strong>. Sotto i 26° la pendenza è troppo dolce (diventa rampa a gradoni), mentre sopra i 42° la scala diventa a pioli o marinara, inadatta all'uso residenziale quotidiano."
+                "faq_4_a": "L'inclinazione ottimale per scale interne è compresa tra <strong>30° e 37°</strong>. Sotto i 26° la pendenza è troppo dolce (diventa rampa a gradoni), mentre sopra i 42° la scala diventa a pioli o marinara, inadatta all'uso residenziale quotidiano.",
+                "faq_5_q": "Come si applica passo passo la formula di Blondel 2a + p = 64?",
+                "faq_5_a": "Dividi il dislivello totale in cm per un'alzata ideale (17–18 cm) per trovare il numero di gradini arrotondato all'intero. Poi ricalcola l'alzata esatta <strong>a = H / n</strong> e ricava la pedata ergonomica con <strong>p = 64 − 2a</strong> (intervallo ottimale 62–64 cm). Se stai progettando anche un accesso senza barriere, verifica le soglie sul nostro <a href=\"/rampe\" class=\"text-amber-700 dark:text-amber-400 underline font-semibold\">Calcolatore Pendenza Rampa DM 236/89</a>.",
+                "faq_6_q": "Quanti gradini servono per una scala alta 3 metri (300 cm) o 270 cm?",
+                "faq_6_a": "Per una scala alta <strong>3 metri (300 cm)</strong>: con 17 alzate ottieni <strong>a = 17,6 cm</strong> e pedata <strong>p = 28,7 cm</strong> (2a+p = 63,9 cm); con 18 alzate scendi a 16,7 cm con pedata 30 cm. Per un dislivello di <strong>270 cm</strong> servono in genere 15 o 16 gradini (a = 16,9–18,0 cm, pedata 28–30 cm)."
             },
             "en": {
                 "title": "StairMaster",
@@ -2848,7 +2852,11 @@
                 "faq_3_q": "What is the maximum number of steps allowed without a landing?",
                 "faq_3_a": "Building codes restrict continuous stair flights to a maximum of <strong>14 to 16 risers</strong> (or 12 feet / 3.6 meters vertical rise) before requiring a level rest landing equal to stair width.",
                 "faq_4_q": "What is the optimal stair pitch / slope angle in degrees?",
-                "faq_4_a": "The most comfortable internal stair pitch is between <strong>30° and 37°</strong>. Angles above 42° become too steep for safe everyday descent."
+                "faq_4_a": "The most comfortable internal stair pitch is between <strong>30° and 37°</strong>. Angles above 42° become too steep for safe everyday descent.",
+                "faq_5_q": "How do you apply Blondel's formula step by step?",
+                "faq_5_a": "Divide total vertical rise by an ideal riser height (6.7 to 7.1 in / 17 to 18 cm) and round to a whole number of risers. Then recalculate exact riser height and size tread run so <code>2 × Riser + Tread</code> stays between 24.5 and 25.5 in (62 to 64 cm). Need a barrier-free access check too? Open our <a href=\"/en/ramp-slope-calculator\" class=\"text-amber-700 dark:text-amber-400 underline font-semibold\">Ramp Slope &amp; ADA Calculator</a>.",
+                "faq_6_q": "How many stairs do you need for a 9 ft or 10 ft ceiling height?",
+                "faq_6_a": "For a <strong>10 ft (120 in / 305 cm)</strong> floor-to-floor height, 17 risers give a <strong>7.06 in (17.9 cm)</strong> rise and an <strong>11 in (27.9 cm)</strong> tread. For a <strong>9 ft (108 in / 274 cm)</strong> rise, 15 or 16 risers give a 6.75 to 7.20 in rise with comfortable 10.5 to 11 in treads."
             }
         };
 
@@ -4147,7 +4155,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             let html = '';
-            for (let i = 1; i <= 4; i++) {
+            for (let i = 1; i <= 6; i++) {
                 const q = t[`faq_${i}_q`];
                 const a = t[`faq_${i}_a`];
                 if (q && a) {
