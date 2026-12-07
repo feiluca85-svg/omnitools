@@ -1623,18 +1623,21 @@
                         <div>
                             <label id="lblPaperFormat" class="block text-xs font-bold text-slate-700 mb-1">Sheet Format</label>
                             <select id="paperFormat" onchange="onFormatChange()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-rose-500 focus:outline-none">
-                                <option value="a4" selected>A4 (210 × 297 mm)</option>
-                                <option value="a3">A3 (297 × 420 mm)</option>
-                                <option value="sra3">SRA3 (320 × 450 mm)</option>
+                                <option value="us_letter" selected>US Letter (8.5 × 11 in)</option>
+                                <option value="us_tabloid">US Tabloid (11 × 17 in)</option>
+                                <option value="us_superb">Super B / Arch B (13 × 19 in)</option>
                                 <option value="70x100">28 × 40 in (70×100 cm Offset)</option>
                                 <option value="64x88">25 × 35 in (64×88 cm Press)</option>
+                                <option value="a4">A4 (210 × 297 mm)</option>
+                                <option value="a3">A3 (297 × 420 mm)</option>
+                                <option value="sra3">SRA3 (320 × 450 mm)</option>
                                 <option value="custom">Custom...</option>
                             </select>
                         </div>
 
                         <!-- Copies Run -->
                         <div>
-                            <label id="lblCopies" class="block text-xs font-bold text-slate-700 mb-1">Tiratura (Numero Copie)</label>
+                            <label id="lblCopies" class="block text-xs font-bold text-slate-700 mb-1">Print Run (Copies)</label>
                             <input type="number" inputmode="decimal" id="copiesCount" value="1000" min="1" step="50" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 font-mono tabular-nums focus:ring-2 focus:ring-rose-500 focus:outline-none">
                         </div>
 
@@ -1643,19 +1646,19 @@
                             <div class="flex items-center justify-between pb-1 border-b border-rose-200/60">
                                 <span class="text-[11px] font-bold text-rose-900 uppercase tracking-wide">Custom Dimensions</span>
                                 <div class="inline-flex p-0.5 bg-white rounded-none border border-rose-200 gap-1 text-[10px] font-bold">
-                                    <button type="button" id="copUnitMm" onclick="setCopUnit('mm')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-extrabold">mm</button>
+                                    <button type="button" id="copUnitIn" onclick="setCopUnit('in')" class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-extrabold">in</button>
                                     <button type="button" id="copUnitCm" onclick="setCopUnit('cm')" class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900">cm</button>
-                                    <button type="button" id="copUnitIn" onclick="setCopUnit('in')" class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900">in</button>
+                                    <button type="button" id="copUnitMm" onclick="setCopUnit('mm')" class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900">mm</button>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Sheet Width (<span class="copUnitBadge">mm</span>)</label>
-                                    <input type="number" inputmode="decimal" id="customWidth" value="210" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Sheet Width (<span class="copUnitBadge">in</span>)</label>
+                                    <input type="number" inputmode="decimal" id="customWidth" value="8.5" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Sheet Height (<span class="copUnitBadge">mm</span>)</label>
-                                    <input type="number" inputmode="decimal" id="customHeight" value="297" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Sheet Height (<span class="copUnitBadge">in</span>)</label>
+                                    <input type="number" inputmode="decimal" id="customHeight" value="11" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
                                 </div>
                             </div>
                         </div>
@@ -1664,7 +1667,7 @@
                         <div>
                             <label id="lblTech" class="block text-xs font-bold text-slate-700 mb-1">Print Process & Ink Yield</label>
                             <select id="techPreset" onchange="onTechChange()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-rose-500 focus:outline-none">
-                                <option value="laser" selected>Laser Digitale Toner (~1.2 g/m² @ 100%)</option>
+                                <option value="laser" selected>Digital Laser Toner (~1.2 g/m² @ 100%)</option>
                                 <option value="inkjet">Water-Based Inkjet Plotter (~1.8 g/m² @ 100%)</option>
                                 <option value="offset">Sheetfed Offset (~1.5 g/m² @ 100%)</option>
                                 <option value="custom">Custom</option>
@@ -2954,7 +2957,7 @@
 
         // Global State & Units
         let currentImage = null;
-        let copUnit = 'mm';
+        let copUnit = 'in';
 
         function setCopUnit(u) {
             if (u === copUnit) return;
@@ -3001,12 +3004,15 @@
 
         // Paper area lookup (in square meters m²)
         const PAPER_AREAS = {
-            'a4': 0.210 * 0.297,      // 0.06237 m²
-            'a3': 0.297 * 0.420,      // 0.12474 m²
-            'sra3': 0.320 * 0.450,    // 0.14400 m²
-            '70x100': 0.700 * 1.000,  // 0.70000 m²
-            '64x88': 0.640 * 0.880,   // 0.56320 m²
-            'custom': 0.06237
+            'us_letter': 0.2159 * 0.2794,  // 0.06032 m²
+            'us_tabloid': 0.2794 * 0.4318, // 0.12064 m²
+            'us_superb': 0.3302 * 0.4826,  // 0.15935 m²
+            'a4': 0.210 * 0.297,           // 0.06237 m²
+            'a3': 0.297 * 0.420,           // 0.12474 m²
+            'sra3': 0.320 * 0.450,         // 0.14400 m²
+            '70x100': 0.700 * 1.000,       // 0.70000 m²
+            '64x88': 0.640 * 0.880,        // 0.56320 m²
+            'custom': 0.06032
         };
 
         // Technology specific consumption rates: grams of ink per m² at 100% solid coverage

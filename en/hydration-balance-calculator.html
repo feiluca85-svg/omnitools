@@ -1762,28 +1762,31 @@
                     
                     <!-- Section 1: Flours & Free Water -->
                     <div class="p-4 bg-slate-50/80 rounded-none border border-slate-200/80 space-y-3">
-                        <div class="flex items-center justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
                             <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
                                 Base Flour &amp; Free Liquid Water
                             </h2>
-                            <span class="text-[10px] font-mono text-slate-500">Base Formula</span>
+                            <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-none border border-slate-200 text-[10px] font-bold no-print">
+                                <button type="button" id="btnHygroUs" onclick="setHygroUnit('us')" class="px-2 py-0.5 rounded-none bg-white text-orange-600 shadow-xs cursor-pointer transition">US (oz / °F)</button>
+                                <button type="button" id="btnHygroMetric" onclick="setHygroUnit('metric')" class="px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition">Metric (g / °C)</button>
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="text-[11px] font-bold text-slate-700 block">Flour Added (g)</label>
+                                <label class="text-[11px] font-bold text-slate-700 block">Flour Added (<span class="hygro-w-unit">oz</span>)</label>
                                 <div class="flex items-center mt-1">
-                                    <button type="button" onclick="stepVal('inpFlourGrams', -100, 100)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
-                                    <input type="number" inputmode="decimal" id="inpFlourGrams" value="1000" min="100" step="50" oninput="calculateHygroBalance()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
-                                    <button type="button" onclick="stepVal('inpFlourGrams', 100, 100)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
+                                    <button type="button" onclick="stepVal('inpFlourGrams', currentHygroUnit==='us'?-1: -100, 1)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
+                                    <input type="number" inputmode="decimal" id="inpFlourGrams" value="35.0" min="1" step="0.5" oninput="calculateHygroBalance()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
+                                    <button type="button" onclick="stepVal('inpFlourGrams', currentHygroUnit==='us'?1: 100, 1)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
                                 </div>
                             </div>
                             <div>
-                                <label class="text-[11px] font-bold text-blue-700 block">Free Water Poured (g/ml)</label>
+                                <label class="text-[11px] font-bold text-blue-700 block">Free Water Poured (<span class="hygro-w-unit">oz</span>)</label>
                                 <div class="flex items-center mt-1">
-                                    <button type="button" onclick="stepVal('inpFreeWaterGrams', -25, 0)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
-                                    <input type="number" inputmode="decimal" id="inpFreeWaterGrams" value="600" min="0" step="25" oninput="calculateHygroBalance()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
-                                    <button type="button" onclick="stepVal('inpFreeWaterGrams', 25, 0)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
+                                    <button type="button" onclick="stepVal('inpFreeWaterGrams', currentHygroUnit==='us'?-1: -25, 0)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
+                                    <input type="number" inputmode="decimal" id="inpFreeWaterGrams" value="21.0" min="0" step="0.5" oninput="calculateHygroBalance()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
+                                    <button type="button" onclick="stepVal('inpFreeWaterGrams', currentHygroUnit==='us'?1: 25, 0)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
                                 </div>
                             </div>
                         </div>
@@ -1800,28 +1803,28 @@
 
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Whole Eggs (g) <span class="text-slate-400 font-normal">75% H2O</span></label>
-                                <input type="number" inputmode="decimal" id="inpHydroEggs" value="100" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Whole Eggs (<span class="hygro-w-unit">oz</span>) <span class="text-slate-400 font-normal">75% H2O</span></label>
+                                <input type="number" inputmode="decimal" id="inpHydroEggs" value="3.5" min="0" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Egg Yolks (g) <span class="text-slate-400 font-normal">50% H2O</span></label>
-                                <input type="number" inputmode="decimal" id="inpHydroYolk" value="0" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Egg Yolks (<span class="hygro-w-unit">oz</span>) <span class="text-slate-400 font-normal">50% H2O</span></label>
+                                <input type="number" inputmode="decimal" id="inpHydroYolk" value="0" min="0" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Butter (g) <span class="text-slate-400 font-normal">16% H2O</span></label>
-                                <input type="number" inputmode="decimal" id="inpHydroButter" value="80" min="0" step="10" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Butter (<span class="hygro-w-unit">oz</span>) <span class="text-slate-400 font-normal">16% H2O</span></label>
+                                <input type="number" inputmode="decimal" id="inpHydroButter" value="2.8" min="0" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Whole Milk (g) <span class="text-slate-400 font-normal">87.5% H2O</span></label>
-                                <input type="number" inputmode="decimal" id="inpHydroMilk" value="0" min="0" step="20" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Whole Milk (<span class="hygro-w-unit">oz</span>) <span class="text-slate-400 font-normal">87.5% H2O</span></label>
+                                <input type="number" inputmode="decimal" id="inpHydroMilk" value="0" min="0" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Heavy Cream (g) <span class="text-slate-400 font-normal">60% H2O</span></label>
-                                <input type="number" inputmode="decimal" id="inpHydroCream" value="0" min="0" step="20" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Heavy Cream (<span class="hygro-w-unit">oz</span>) <span class="text-slate-400 font-normal">60% H2O</span></label>
+                                <input type="number" inputmode="decimal" id="inpHydroCream" value="0" min="0" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Honey (g) <span class="text-slate-400 font-normal">18% H2O</span></label>
-                                <input type="number" inputmode="decimal" id="inpHydroHoney" value="20" min="0" step="5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Honey (<span class="hygro-w-unit">oz</span>) <span class="text-slate-400 font-normal">18% H2O</span></label>
+                                <input type="number" inputmode="decimal" id="inpHydroHoney" value="0.7" min="0" step="0.2" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
 
@@ -1836,8 +1839,8 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block">Levain Weight (g)</label>
-                                <input type="number" inputmode="decimal" id="inpHydroSourdoughGrams" value="0" min="0" step="25" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block">Levain Weight (<span class="hygro-w-unit">oz</span>)</label>
+                                <input type="number" inputmode="decimal" id="inpHydroSourdoughGrams" value="0" min="0" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
                     </div>
@@ -1846,23 +1849,23 @@
                     <div class="p-4 bg-slate-50/80 rounded-none border border-slate-200/80 border-l-2 border-l-orange-500 space-y-3">
                         <div class="flex items-center justify-between border-b border-slate-200/70 pb-1.5">
                             <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                                Thermodynamic T-Base &amp; Ice Scaling
+                                Thermodynamic DDT &amp; Ice Scaling
                             </h2>
-                            <span class="text-[10px] font-mono font-bold text-orange-700">T_water = 3×T_target - T_amb - T_flour - ΔT</span>
+                            <span class="text-[10px] font-mono font-bold text-orange-700">T_water = 3×DDT - T_amb - T_flour - ΔT</span>
                         </div>
 
                         <div class="grid grid-cols-3 gap-2">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Target Dough (°C)</label>
-                                <input type="number" inputmode="decimal" id="inpTempTarget" value="25.0" min="18" max="32" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Target Dough (<span class="hygro-t-unit">°F</span>)</label>
+                                <input type="number" inputmode="decimal" id="inpTempTarget" value="77.0" min="15" max="95" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Room Temp (°C)</label>
-                                <input type="number" inputmode="decimal" id="inpTempAmb" value="24.0" min="10" max="42" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Room Temp (<span class="hygro-t-unit">°F</span>)</label>
+                                <input type="number" inputmode="decimal" id="inpTempAmb" value="75.0" min="10" max="110" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block truncate">Flour Temp (°C)</label>
-                                <input type="number" inputmode="decimal" id="inpTempFlour" value="23.0" min="10" max="35" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block truncate">Flour Temp (<span class="hygro-t-unit">°F</span>)</label>
+                                <input type="number" inputmode="decimal" id="inpTempFlour" value="73.0" min="10" max="100" step="0.5" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
 
@@ -1870,16 +1873,16 @@
                             <div>
                                 <label class="text-[10px] font-bold text-slate-700 block">Mixer Type (Friction Heat)</label>
                                 <select id="selMixerFriction" onchange="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-bold p-1.5 rounded-none border border-slate-200 bg-white">
-                                    <option value="9">Spiral Mixer (+9°C / +16°F)</option>
-                                    <option value="4">Diving Arms (+4°C / +7°F)</option>
-                                    <option value="3">Fork Mixer (+3°C / +5°F)</option>
-                                    <option value="6">Planetary Mixer (+6°C / +11°F)</option>
-                                    <option value="1">Hand Kneading (+1°C / +2°F)</option>
+                                    <option value="9">Spiral Mixer (+16°F / +9°C)</option>
+                                    <option value="4">Diving Arms (+7°F / +4°C)</option>
+                                    <option value="3">Fork Mixer (+5°F / +3°C)</option>
+                                    <option value="6">Planetary Mixer (+11°F / +6°C)</option>
+                                    <option value="1">Hand Kneading (+2°F / +1°C)</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-700 block">Tap Water Temp (°C)</label>
-                                <input type="number" inputmode="decimal" id="inpTempTap" value="18.0" min="4" max="30" step="1" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
+                                <label class="text-[10px] font-bold text-slate-700 block">Tap Water Temp (<span class="hygro-t-unit">°F</span>)</label>
+                                <input type="number" inputmode="decimal" id="inpTempTap" value="64.0" min="4" max="90" step="1" oninput="calculateHygroBalance()" class="w-full mt-0.5 text-xs font-mono font-bold p-1.5 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
                     </div>
@@ -2118,19 +2121,63 @@
             calculateHygroBalance();
         }
 
-        function calculateHygroBalance() {
-            const flourAdded = parseFloat(document.getElementById('inpFlourGrams').value) || 1000;
-            const freeWater = parseFloat(document.getElementById('inpFreeWaterGrams').value) || 0;
+        let currentHygroUnit = 'us'; // 'us' (oz / °F) or 'metric' (g / °C)
 
-            const eggs = parseFloat(document.getElementById('inpHydroEggs').value) || 0;
-            const yolk = parseFloat(document.getElementById('inpHydroYolk').value) || 0;
-            const butter = parseFloat(document.getElementById('inpHydroButter').value) || 0;
-            const milk = parseFloat(document.getElementById('inpHydroMilk').value) || 0;
-            const cream = parseFloat(document.getElementById('inpHydroCream').value) || 0;
-            const honey = parseFloat(document.getElementById('inpHydroHoney').value) || 0;
+        function setHygroUnit(u) {
+            if (u === currentHygroUnit) return;
+            const prev = currentHygroUnit;
+            currentHygroUnit = u;
+            const bUs = document.getElementById('btnHygroUs');
+            const bMet = document.getElementById('btnHygroMetric');
+            if (bUs && bMet) {
+                bUs.className = u === 'us' ? 'px-2 py-0.5 rounded-none bg-white text-orange-600 shadow-xs cursor-pointer transition' : 'px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition';
+                bMet.className = u === 'metric' ? 'px-2 py-0.5 rounded-none bg-white text-orange-600 shadow-xs cursor-pointer transition' : 'px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition';
+            }
+            const weightIds = ['inpFlourGrams', 'inpFreeWaterGrams', 'inpHydroEggs', 'inpHydroYolk', 'inpHydroButter', 'inpHydroMilk', 'inpHydroCream', 'inpHydroHoney', 'inpHydroSourdoughGrams'];
+            const tempIds = ['inpTempTarget', 'inpTempAmb', 'inpTempFlour', 'inpTempTap'];
+            weightIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const val = parseFloat(el.value) || 0;
+                el.value = (u === 'metric' && prev === 'us') ? Math.round(val * 28.349523) : (val / 28.349523).toFixed(1);
+            });
+            tempIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const val = parseFloat(el.value) || 0;
+                el.value = (u === 'metric' && prev === 'us') ? ((val - 32) * 5 / 9).toFixed(1) : ((val * 9 / 5) + 32).toFixed(1);
+            });
+            document.querySelectorAll('.hygro-w-unit').forEach(el => el.textContent = u === 'us' ? 'oz' : 'g');
+            document.querySelectorAll('.hygro-t-unit').forEach(el => el.textContent = u === 'us' ? '°F' : '°C');
+            calculateHygroBalance();
+        }
+
+        function fmtHygroWeight(grams) {
+            if (currentHygroUnit === 'us') return (grams / 28.349523).toFixed(1) + ' oz';
+            return Math.round(grams) + ' g';
+        }
+
+        function fmtHygroTemp(c) {
+            if (currentHygroUnit === 'us') return ((c * 9 / 5) + 32).toFixed(1) + '°F';
+            return c.toFixed(1) + '°C';
+        }
+
+        function calculateHygroBalance() {
+            const toG = (val) => currentHygroUnit === 'us' ? val * 28.349523 : val;
+            const toC = (val) => currentHygroUnit === 'us' ? (val - 32) * 5 / 9 : val;
+
+            const flourAdded = toG(parseFloat(document.getElementById('inpFlourGrams').value) || (currentHygroUnit === 'us' ? 35 : 1000));
+            const freeWater = toG(parseFloat(document.getElementById('inpFreeWaterGrams').value) || 0);
+
+            const eggs = toG(parseFloat(document.getElementById('inpHydroEggs').value) || 0);
+            const yolk = toG(parseFloat(document.getElementById('inpHydroYolk').value) || 0);
+            const butter = toG(parseFloat(document.getElementById('inpHydroButter').value) || 0);
+            const milk = toG(parseFloat(document.getElementById('inpHydroMilk').value) || 0);
+            const cream = toG(parseFloat(document.getElementById('inpHydroCream').value) || 0);
+            const honey = toG(parseFloat(document.getElementById('inpHydroHoney').value) || 0);
 
             const sourdoughType = document.getElementById('selSourdoughType').value;
-            const sourdoughGrams = parseFloat(document.getElementById('inpHydroSourdoughGrams').value) || 0;
+            const sourdoughGrams = toG(parseFloat(document.getElementById('inpHydroSourdoughGrams').value) || 0);
 
             let sourdoughWater = 0;
             let sourdoughFlour = 0;
@@ -2157,13 +2204,16 @@
             const apparentHydrationPct = (freeWater / flourAdded) * 100.0;
             const realHydrationPct = (totalWaterReal / totalFlourReal) * 100.0;
 
-            // Thermodynamic T-Base
-            const tempOr = (id, def) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? def : v; };
-            const tTarget = tempOr('inpTempTarget', 25);
-            const tAmb = tempOr('inpTempAmb', 24);
-            const tFlour = tempOr('inpTempFlour', 23);
-            const deltaFriction = tempOr('selMixerFriction', 9);
-            const tTap = tempOr('inpTempTap', 18);
+            // Thermodynamic T-Base (computed in °C internally)
+            const tempOrC = (id, defC) => {
+                const v = parseFloat(document.getElementById(id).value);
+                return isNaN(v) ? defC : toC(v);
+            };
+            const tTarget = tempOrC('inpTempTarget', 25);
+            const tAmb = tempOrC('inpTempAmb', 24);
+            const tFlour = tempOrC('inpTempFlour', 23);
+            const deltaFriction = parseFloat(document.getElementById('selMixerFriction').value) || 9;
+            const tTap = tempOrC('inpTempTap', 18);
 
             const tWaterReq = (3 * tTarget) - tAmb - tFlour - deltaFriction;
 
@@ -2178,17 +2228,17 @@
 
             if (tWaterReq < 4.0 && freeWater > 0) {
                 // Calorimetry formula: M_ice = [M_water * (T_tap - T_calc)] / (80 + T_tap)
-                iceGrams = Math.round((freeWater * (tTap - tWaterReq)) / (80.0 + tTap));
+                iceGrams = (freeWater * (tTap - tWaterReq)) / (80.0 + tTap);
                 iceGrams = Math.min(freeWater, Math.max(0, iceGrams));
-                liquidWaterGrams = Math.round(freeWater - iceGrams);
+                liquidWaterGrams = freeWater - iceGrams;
 
                 if (badgeIce) badgeIce.classList.remove('hidden');
                 if (svgIceBox) {
                     svgIceBox.setAttribute('stroke', '#38bdf8');
                     svgIceBox.setAttribute('fill', 'rgba(2, 132, 199, 0.25)');
                 }
-                if (svgTxtIceTitle) svgTxtIceTitle.textContent = `Flake Ice Required: ${iceGrams} g`;
-                if (svgTxtIceDetails) svgTxtIceDetails.textContent = `Liquid Water: ${liquidWaterGrams}g | Ice: ${iceGrams}g`;
+                if (svgTxtIceTitle) svgTxtIceTitle.textContent = `Flake Ice Required: ${fmtHygroWeight(iceGrams)}`;
+                if (svgTxtIceDetails) svgTxtIceDetails.textContent = `Liquid Water: ${fmtHygroWeight(liquidWaterGrams)} | Ice: ${fmtHygroWeight(iceGrams)}`;
             } else {
                 if (badgeIce) badgeIce.classList.add('hidden');
                 if (svgIceBox) {
@@ -2196,27 +2246,27 @@
                     svgIceBox.setAttribute('fill', '#1e293b');
                 }
                 if (svgTxtIceTitle) svgTxtIceTitle.textContent = `Tap Water Dosage`;
-                if (svgTxtIceDetails) svgTxtIceDetails.textContent = `Pour ${freeWater}g a ${tWaterReq.toFixed(1)}°C (No ice needed)`;
+                if (svgTxtIceDetails) svgTxtIceDetails.textContent = `Pour ${fmtHygroWeight(freeWater)} at ${fmtHygroTemp(tWaterReq)} (No ice needed)`;
             }
 
             // Update UI Table
-            document.getElementById('resLiquidWaterGrams').textContent = liquidWaterGrams + ' g';
-            document.getElementById('resIceGrams').textContent = iceGrams + ' g';
-            document.getElementById('resBoundWaterGrams').textContent = Math.round(totalBoundWater) + ' g';
-            document.getElementById('resTotalWaterGrams').textContent = Math.round(totalWaterReal) + ' g';
+            document.getElementById('resLiquidWaterGrams').textContent = fmtHygroWeight(liquidWaterGrams);
+            document.getElementById('resIceGrams').textContent = fmtHygroWeight(iceGrams);
+            document.getElementById('resBoundWaterGrams').textContent = fmtHygroWeight(totalBoundWater);
+            document.getElementById('resTotalWaterGrams').textContent = fmtHygroWeight(totalWaterReal);
 
             // KPI Grid
-            document.getElementById('kpiCalculatedTemp').textContent = tWaterReq.toFixed(1) + '°C';
+            document.getElementById('kpiCalculatedTemp').textContent = fmtHygroTemp(tWaterReq);
             document.getElementById('kpiRealHydration').textContent = realHydrationPct.toFixed(1) + '%';
             const diffPct = realHydrationPct - apparentHydrationPct;
             document.getElementById('kpiBoundWaterPct').textContent = (diffPct >= 0 ? '+' : '') + diffPct.toFixed(1) + '%';
-            document.getElementById('kpiIceWeight').textContent = iceGrams + ' g';
+            document.getElementById('kpiIceWeight').textContent = fmtHygroWeight(iceGrams);
 
             // SVG Updates
             document.getElementById('svgTxtApparentPct').textContent = apparentHydrationPct.toFixed(1) + '%';
             document.getElementById('svgTxtRealPct').textContent = realHydrationPct.toFixed(1) + '%';
-            document.getElementById('svgTxtWaterTemp').textContent = `T: ${tWaterReq.toFixed(1)}°C`;
-            document.getElementById('svgTxtHydrationSplit').textContent = `Free: ${Math.round(freeWater)}g | Bound: ${Math.round(totalBoundWater)}g`;
+            document.getElementById('svgTxtWaterTemp').textContent = `T: ${fmtHygroTemp(tWaterReq)}`;
+            document.getElementById('svgTxtHydrationSplit').textContent = `Free: ${fmtHygroWeight(freeWater)} | Bound: ${fmtHygroWeight(totalBoundWater)}`;
 
             // Adjust thermometer fluid visual height
             const clampedTemp = Math.max(-5, Math.min(35, tWaterReq));
@@ -2252,10 +2302,10 @@
             const printSummary = document.getElementById('printInputsSummary');
             if (printSummary) {
                 printSummary.innerHTML = `
-                    <div><span class="text-slate-400 block">Total Flour:</span><strong>${Math.round(totalFlourReal)} g</strong></div>
+                    <div><span class="text-slate-400 block">Total Flour:</span><strong>${fmtHygroWeight(totalFlourReal)}</strong></div>
                     <div><span class="text-slate-400 block">Real Hydration:</span><strong>${realHydrationPct.toFixed(1)}%</strong></div>
-                    <div><span class="text-slate-400 block">Req. Water Temp:</span><strong>${tWaterReq.toFixed(1)}°C</strong></div>
-                    <div><span class="text-slate-400 block">Flake Ice Needed:</span><strong>${iceGrams} g</strong></div>
+                    <div><span class="text-slate-400 block">Req. Water Temp:</span><strong>${fmtHygroTemp(tWaterReq)}</strong></div>
+                    <div><span class="text-slate-400 block">Flake Ice Needed:</span><strong>${fmtHygroWeight(iceGrams)}</strong></div>
                 `;
             }
             const printTs = document.getElementById('printTimestamp');
@@ -2267,7 +2317,7 @@
             const real = document.getElementById('svgTxtRealPct').textContent;
             const tw = document.getElementById('kpiCalculatedTemp').textContent;
             const ice = document.getElementById('kpiIceWeight').textContent;
-            const txt = `HygroBalance Lab: Idratazione Apparente: ${app} | Idratazione Reale: ${real} | Temp. Acqua Impasto: ${tw} | Ghiaccio a Scaglie: ${ice}`;
+            const txt = `HygroBalance Lab: Apparent Hydration: ${app} | Real Hydration: ${real} | Req. Water Temp: ${tw} | Flake Ice: ${ice}`;
             navigator.clipboard.writeText(txt).then(() => {
                 const btn = document.getElementById('btnCopyHygro');
                 const old = btn.innerHTML;

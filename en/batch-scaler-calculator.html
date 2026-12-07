@@ -1755,9 +1755,15 @@
         <!-- Main Card: 2 Columns (Form Controls + CAD Layered Blueprint) -->
         <div class="bg-white rounded-none border border-slate-200 border-t-4 border-t-orange-600 shadow-sm p-4 sm:p-7 space-y-6">
 
-            <!-- 3 Scaling Modes Tabs -->
-            <div class="no-print">
-                <label class="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-2">Scaling Target Mode</label>
+            <!-- 3 Scaling Modes Tabs + US/Metric Unit Switch -->
+            <div class="no-print space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Scaling Target Mode</label>
+                    <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-none border border-slate-200 text-[11px] font-bold">
+                        <button type="button" id="btnUnitUs" onclick="setBatchUnit('us')" class="px-2.5 py-1 rounded-none bg-white text-orange-600 shadow-xs cursor-pointer transition">US (lb / oz)</button>
+                        <button type="button" id="btnUnitMetric" onclick="setBatchUnit('metric')" class="px-2.5 py-1 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition">Metric (kg / g)</button>
+                    </div>
+                </div>
                 <div class="grid grid-cols-3 gap-2 p-1.5 bg-slate-100 rounded-none border border-slate-200 text-xs font-bold">
                     <button type="button" id="tabModeDough" onclick="setScalerMode('dough')" class="py-2 px-3 rounded-none transition bg-white text-orange-600 shadow-xs text-center cursor-pointer">
                         Total Dough
@@ -1779,10 +1785,10 @@
                     <!-- Dynamic Scaling Target Input -->
                     <div class="p-4 bg-orange-50/60 rounded-none border border-orange-200/80 space-y-3">
                         <div id="targetDoughBox" class="space-y-1.5">
-                            <label class="text-[11px] font-bold text-slate-700 block">Desired Net Dough Batch (kg)</label>
+                            <label id="lblTargetDough" class="text-[11px] font-bold text-slate-700 block">Desired Net Dough Batch (lb)</label>
                             <div class="flex items-center">
                                 <button type="button" onclick="stepVal('inpTargetDoughKg', -0.5, 0.1)" class="w-9 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
-                                <input type="number" inputmode="decimal" id="inpTargetDoughKg" value="5.0" min="0.1" step="0.1" oninput="calculateBatchScaler()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
+                                <input type="number" inputmode="decimal" id="inpTargetDoughKg" value="10.0" min="0.1" step="0.5" oninput="calculateBatchScaler()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0 bg-white">
                                 <button type="button" onclick="stepVal('inpTargetDoughKg', 0.5, 0.1)" class="w-9 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
                             </div>
                         </div>
@@ -1793,8 +1799,8 @@
                                 <input type="number" inputmode="decimal" id="inpNumPieces" value="10" min="1" step="1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
                             </div>
                             <div>
-                                <label class="text-[11px] font-bold text-slate-700 block">Single Raw Piece Weight (g)</label>
-                                <input type="number" inputmode="decimal" id="inpPieceWeightRaw" value="550" min="10" step="10" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
+                                <label id="lblPieceWeightRaw" class="text-[11px] font-bold text-slate-700 block">Single Raw Piece Weight (oz)</label>
+                                <input type="number" inputmode="decimal" id="inpPieceWeightRaw" value="18.0" min="1" step="0.5" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
 
@@ -1809,8 +1815,8 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="text-[11px] font-bold text-slate-700 block">Quantity on Hand (g)</label>
-                                <input type="number" inputmode="decimal" id="inpLimitQtyGrams" value="1000" min="1" step="50" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
+                                <label id="lblLimitQty" class="text-[11px] font-bold text-slate-700 block">Quantity on Hand (oz)</label>
+                                <input type="number" inputmode="decimal" id="inpLimitQtyGrams" value="32.0" min="0.5" step="1" oninput="calculateBatchScaler()" class="w-full mt-1 text-xs font-mono font-bold p-2 rounded-none border border-slate-200 bg-white">
                             </div>
                         </div>
 
@@ -2183,6 +2189,55 @@
             calculateBatchScaler();
         }
 
+        let currentBatchUnit = 'us'; // 'us' (lb/oz) or 'metric' (kg/g)
+
+        function setBatchUnit(u) {
+            if (u === currentBatchUnit) return;
+            const prev = currentBatchUnit;
+            currentBatchUnit = u;
+            const bUs = document.getElementById('btnUnitUs');
+            const bMet = document.getElementById('btnUnitMetric');
+            if (bUs && bMet) {
+                bUs.className = u === 'us' ? 'px-2.5 py-1 rounded-none bg-white text-orange-600 shadow-xs cursor-pointer transition' : 'px-2.5 py-1 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition';
+                bMet.className = u === 'metric' ? 'px-2.5 py-1 rounded-none bg-white text-orange-600 shadow-xs cursor-pointer transition' : 'px-2.5 py-1 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition';
+            }
+            const td = document.getElementById('inpTargetDoughKg');
+            const pw = document.getElementById('inpPieceWeightRaw');
+            const lq = document.getElementById('inpLimitQtyGrams');
+            if (u === 'metric' && prev === 'us') {
+                if (td) td.value = ( (parseFloat(td.value) || 10) * 0.45359237 ).toFixed(2);
+                if (pw) pw.value = Math.round( (parseFloat(pw.value) || 18) * 28.349523 );
+                if (lq) lq.value = Math.round( (parseFloat(lq.value) || 32) * 28.349523 );
+            } else if (u === 'us' && prev === 'metric') {
+                if (td) td.value = ( (parseFloat(td.value) || 5) / 0.45359237 ).toFixed(1);
+                if (pw) pw.value = ( (parseFloat(pw.value) || 550) / 28.349523 ).toFixed(1);
+                if (lq) lq.value = ( (parseFloat(lq.value) || 1000) / 28.349523 ).toFixed(1);
+            }
+            const l1 = document.getElementById('lblTargetDough');
+            const l2 = document.getElementById('lblPieceWeightRaw');
+            const l3 = document.getElementById('lblLimitQty');
+            if (l1) l1.textContent = u === 'us' ? 'Desired Net Dough Batch (lb)' : 'Desired Net Dough Batch (kg)';
+            if (l2) l2.textContent = u === 'us' ? 'Single Raw Piece Weight (oz)' : 'Single Raw Piece Weight (g)';
+            if (l3) l3.textContent = u === 'us' ? 'Quantity on Hand (oz)' : 'Quantity on Hand (g)';
+            calculateBatchScaler();
+        }
+
+        function fmtSmallWeight(grams) {
+            if (currentBatchUnit === 'us') {
+                const oz = grams / 28.349523;
+                if (oz >= 32) return `${(grams / 453.59237).toFixed(2)} lb (${oz.toFixed(1)} oz)`;
+                return `${oz.toFixed(1)} oz`;
+            }
+            return `${Math.round(grams).toLocaleString('en-US')} g`;
+        }
+
+        function fmtLargeWeight(kg) {
+            if (currentBatchUnit === 'us') {
+                return `${(kg / 0.45359237).toFixed(2)} lb`;
+            }
+            return `${kg.toFixed(2)} kg`;
+        }
+
         function calculateBatchScaler() {
             const numOr = (id, def) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? def : v; };
             const flour1Pct = numOr('inpFlour1Pct', 100);
@@ -2204,14 +2259,17 @@
             let netDoughKg = 5.0;
 
             if (currentScalerMode === 'dough') {
-                netDoughKg = parseFloat(document.getElementById('inpTargetDoughKg').value) || 5.0;
+                const rawBatch = parseFloat(document.getElementById('inpTargetDoughKg').value) || (currentBatchUnit === 'us' ? 10.0 : 5.0);
+                netDoughKg = currentBatchUnit === 'us' ? rawBatch * 0.45359237 : rawBatch;
             } else if (currentScalerMode === 'pieces') {
                 const pieces = parseFloat(document.getElementById('inpNumPieces').value) || 1;
-                const rawGrams = parseFloat(document.getElementById('inpPieceWeightRaw').value) || 500;
+                const rawPiece = parseFloat(document.getElementById('inpPieceWeightRaw').value) || (currentBatchUnit === 'us' ? 18.0 : 500);
+                const rawGrams = currentBatchUnit === 'us' ? rawPiece * 28.349523 : rawPiece;
                 netDoughKg = (pieces * rawGrams) / 1000.0;
             } else if (currentScalerMode === 'limit') {
                 const limitIng = document.getElementById('selLimitIngredient').value;
-                const limitGrams = parseFloat(document.getElementById('inpLimitQtyGrams').value) || 1000;
+                const rawLimit = parseFloat(document.getElementById('inpLimitQtyGrams').value) || (currentBatchUnit === 'us' ? 32.0 : 1000);
+                const limitGrams = currentBatchUnit === 'us' ? rawLimit * 28.349523 : rawLimit;
                 let refPct = 100;
                 if (limitIng === 'flour') refPct = 100;
                 else if (limitIng === 'water') refPct = waterPct;
@@ -2227,48 +2285,48 @@
             const totalFlourGrams = (batchInBowlKg * 1000.0) / (sumBakerPct / 100.0);
 
             // Grams for each ingredient
-            const gFlour1 = Math.round(totalFlourGrams * (flour1Pct / 100.0));
-            const gFlour2 = Math.round(totalFlourGrams * (flour2Pct / 100.0));
-            const gWater = Math.round(totalFlourGrams * (waterPct / 100.0));
-            const gSalt = Math.round(totalFlourGrams * (saltPct / 100.0));
-            const gYeast = Math.round(totalFlourGrams * (yeastPct / 100.0));
-            const gFat = Math.round(totalFlourGrams * (fatPct / 100.0));
-            const gSugar = Math.round(totalFlourGrams * (sugarPct / 100.0));
+            const gFlour1 = totalFlourGrams * (flour1Pct / 100.0);
+            const gFlour2 = totalFlourGrams * (flour2Pct / 100.0);
+            const gWater = totalFlourGrams * (waterPct / 100.0);
+            const gSalt = totalFlourGrams * (saltPct / 100.0);
+            const gYeast = totalFlourGrams * (yeastPct / 100.0);
+            const gFat = totalFlourGrams * (fatPct / 100.0);
+            const gSugar = totalFlourGrams * (sugarPct / 100.0);
 
-            // Update Distinta Banco Table
-            document.getElementById('lblNetDoughHeader').textContent = `${netDoughKg.toFixed(2)} kg`;
-            document.getElementById('resFlour1Grams').textContent = gFlour1.toLocaleString('it-IT') + ' g';
-            document.getElementById('subFlour1').textContent = `${flour1Pct}% del blend farine`;
+            // Update Bench Scaling Table
+            document.getElementById('lblNetDoughHeader').textContent = fmtLargeWeight(netDoughKg);
+            document.getElementById('resFlour1Grams').textContent = fmtSmallWeight(gFlour1);
+            document.getElementById('subFlour1').textContent = `${flour1Pct}% of flour blend`;
 
-            document.getElementById('resFlour2Grams').textContent = gFlour2.toLocaleString('it-IT') + ' g';
-            document.getElementById('subFlour2').textContent = `${flour2Pct}% del blend farine`;
+            document.getElementById('resFlour2Grams').textContent = fmtSmallWeight(gFlour2);
+            document.getElementById('subFlour2').textContent = `${flour2Pct}% of flour blend`;
 
-            document.getElementById('resWaterGrams').textContent = gWater.toLocaleString('it-IT') + ' g';
-            document.getElementById('subWater').textContent = `${waterPct.toFixed(1)}% su farina`;
+            document.getElementById('resWaterGrams').textContent = fmtSmallWeight(gWater);
+            document.getElementById('subWater').textContent = `${waterPct.toFixed(1)}% baker's %`;
 
-            document.getElementById('resSaltGrams').textContent = gSalt.toLocaleString('it-IT') + ' g';
-            document.getElementById('subSalt').textContent = `${saltPct.toFixed(1)}% su farina`;
+            document.getElementById('resSaltGrams').textContent = fmtSmallWeight(gSalt);
+            document.getElementById('subSalt').textContent = `${saltPct.toFixed(1)}% baker's %`;
 
-            document.getElementById('resYeastGrams').textContent = gYeast.toLocaleString('it-IT') + ' g';
-            document.getElementById('subYeast').textContent = `${yeastPct.toFixed(1)}% su farina`;
+            document.getElementById('resYeastGrams').textContent = fmtSmallWeight(gYeast);
+            document.getElementById('subYeast').textContent = `${yeastPct.toFixed(1)}% baker's %`;
 
-            document.getElementById('resFatGrams').textContent = gFat.toLocaleString('it-IT') + ' g';
-            document.getElementById('subFat').textContent = `${fatPct.toFixed(1)}% su farina`;
+            document.getElementById('resFatGrams').textContent = fmtSmallWeight(gFat);
+            document.getElementById('subFat').textContent = `${fatPct.toFixed(1)}% baker's %`;
 
-            document.getElementById('resSugarGrams').textContent = gSugar.toLocaleString('it-IT') + ' g';
-            document.getElementById('subSugar').textContent = `${sugarPct.toFixed(1)}% su farina`;
+            document.getElementById('resSugarGrams').textContent = fmtSmallWeight(gSugar);
+            document.getElementById('subSugar').textContent = `${sugarPct.toFixed(1)}% baker's %`;
 
             // KPI Grid
-            document.getElementById('kpiTotalFlour').textContent = (totalFlourGrams / 1000.0).toFixed(2) + ' kg';
-            document.getElementById('kpiTotalBatch').textContent = batchInBowlKg.toFixed(2) + ' kg';
+            document.getElementById('kpiTotalFlour').textContent = fmtLargeWeight(totalFlourGrams / 1000.0);
+            document.getElementById('kpiTotalBatch').textContent = fmtLargeWeight(batchInBowlKg);
             const bakedYieldKg = netDoughKg * (1 - (bakeLossPct / 100.0));
-            document.getElementById('kpiBakedYield').textContent = bakedYieldKg.toFixed(2) + ' kg';
+            document.getElementById('kpiBakedYield').textContent = fmtLargeWeight(bakedYieldKg);
 
             let estPieces = Math.round((netDoughKg * 1000.0) / 500.0);
             if (currentScalerMode === 'pieces') {
                 estPieces = document.getElementById('inpNumPieces').value;
             }
-            document.getElementById('kpiEstimatedPieces').textContent = `~${estPieces} pz`;
+            document.getElementById('kpiEstimatedPieces').textContent = `~${estPieces} pcs`;
 
             // SVG CAD Layered Update
             const totalWidth = 440;
@@ -2292,25 +2350,25 @@
                 barOther.setAttribute('width', wOther);
 
                 document.getElementById('svgTxtFlour').setAttribute('x', 30 + (wFlour / 2));
-                document.getElementById('svgTxtFlour').textContent = `FARINA (${(totalFlourGrams/1000).toFixed(2)}kg)`;
+                document.getElementById('svgTxtFlour').textContent = `FLOUR (${fmtLargeWeight(totalFlourGrams / 1000.0)})`;
 
                 document.getElementById('svgTxtWater').setAttribute('x', 30 + wFlour + 2 + (wWater / 2));
-                document.getElementById('svgTxtWater').textContent = `ACQUA (${waterPct}%)`;
+                document.getElementById('svgTxtWater').textContent = `WATER (${waterPct}%)`;
 
                 document.getElementById('svgTxtOther').setAttribute('x', 30 + wFlour + wWater + 4 + (wOther / 2));
             }
 
-            document.getElementById('svgTxtTotalDough').textContent = `Mixer Batch: ${batchInBowlKg.toFixed(2)} kg (incl. ${wastePct}% sfrido)`;
-            document.getElementById('svgTxtBakedYield').textContent = `Baked Yield (-${bakeLossPct}% calo): ${bakedYieldKg.toFixed(2)} kg`;
+            document.getElementById('svgTxtTotalDough').textContent = `Mixer Batch: ${fmtLargeWeight(batchInBowlKg)} (incl. ${wastePct}% waste)`;
+            document.getElementById('svgTxtBakedYield').textContent = `Baked Yield (-${bakeLossPct}% loss): ${fmtLargeWeight(bakedYieldKg)}`;
 
             // Print summary update
             const printSummary = document.getElementById('printInputsSummary');
             if (printSummary) {
                 printSummary.innerHTML = `
-                    <div><span class="text-slate-400 block">Net Batch:</span><strong>${netDoughKg.toFixed(2)} kg</strong></div>
-                    <div><span class="text-slate-400 block">Base Flour:</span><strong>${(totalFlourGrams/1000).toFixed(2)} kg</strong></div>
+                    <div><span class="text-slate-400 block">Net Batch:</span><strong>${fmtLargeWeight(netDoughKg)}</strong></div>
+                    <div><span class="text-slate-400 block">Base Flour:</span><strong>${fmtLargeWeight(totalFlourGrams / 1000.0)}</strong></div>
                     <div><span class="text-slate-400 block">Hydration:</span><strong>${waterPct}%</strong></div>
-                    <div><span class="text-slate-400 block">Baked Yield:</span><strong>${bakedYieldKg.toFixed(2)} kg</strong></div>
+                    <div><span class="text-slate-400 block">Baked Yield:</span><strong>${fmtLargeWeight(bakedYieldKg)}</strong></div>
                 `;
             }
             const printTs = document.getElementById('printTimestamp');
