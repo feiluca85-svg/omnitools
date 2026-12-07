@@ -321,7 +321,7 @@
       }
       // If on home
       if (cleanPath === '/' || cleanPath === '/index') {
-        window.location.href = '/?lang=en';
+        window.location.href = '/en/' + currentSearch;
         return;
       }
     } else if (lang === 'it' && isEnPage) {
