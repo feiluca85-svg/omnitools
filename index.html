@@ -3242,8 +3242,9 @@
             try {
                 const params = new URLSearchParams(window.location.search);
                 const urlLang = params.get('lang');
-                if (urlLang && ['it','en'].includes(urlLang)) {
-                    return urlLang;
+                if (urlLang === 'en') {
+                    window.location.replace('/en/' + (window.location.hash || ''));
+                    return 'it';
                 }
             } catch(e) {}
             // Root index.html is strictly Italian by architectural rule. Never redirect or default to en based on browser or localStorage.
@@ -3254,7 +3255,8 @@
         let currentFilter = 'all';
 
         function changeLanguage(lang) {
-            if (!TRANSLATIONS[lang]) lang = 'en';
+            if (lang === 'en') { window.location.href = '/en/'; return; }
+            if (!TRANSLATIONS[lang]) lang = 'it';
             currentLang = lang; window.currentLang = lang;
             localStorage.setItem('omnitools_lang', lang);
             try { window.dispatchEvent(new CustomEvent('omnitools_lang_changed', { detail: { lang: lang } })); } catch(e) {}

@@ -155,8 +155,8 @@
   // Dual-Core 1-to-1 Static Route Mapping (Clean Direct Navigation between IT and EN)
   const DUAL_CORE_ROUTES = {
     // IT to EN
-    '/': '/?lang=en',
-    '/index.html': '/?lang=en',
+    '/': '/en/',
+    '/index.html': '/en/',
     '/shelflife': '/en/shelf-life-calculator',
     '/shelflife.html': '/en/shelf-life-calculator',
     '/scale': '/en/stair-calculator',
@@ -212,6 +212,26 @@
     }
     DUAL_CORE_ROUTES_REVERSE[enPath] = cleanIt;
   }
+  DUAL_CORE_ROUTES_REVERSE['/en'] = '/';
+  DUAL_CORE_ROUTES_REVERSE['/en/index'] = '/';
+  DUAL_CORE_ROUTES_REVERSE['/en/index.html'] = '/';
+
+  // Legacy ?lang=en on an Italian page that has a real /en/ mirror -> redirect to the US page
+  (function redirectLegacyLangParam() {
+    try {
+      const pn = window.location.pathname || '/';
+      if (pn === '/en' || pn.startsWith('/en/')) return;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('lang') !== 'en') return;
+      const clean = pn.replace(/\.html$/, '') || '/';
+      const dest = DUAL_CORE_ROUTES[pn] || DUAL_CORE_ROUTES[clean];
+      if (dest && dest.indexOf('/en/') === 0) {
+        params.delete('lang');
+        const qs = params.toString();
+        window.location.replace(dest + (qs ? '?' + qs : '') + (window.location.hash || ''));
+      }
+    } catch (e) {}
+  })();
 
   function getActiveLang() {
     try {
@@ -306,7 +326,7 @@
 
     const pathname = window.location.pathname || '/';
     const cleanPath = pathname.replace(/\.html$/, '') || '/';
-    const isEnPage = pathname.startsWith('/en/');
+    const isEnPage = (pathname === '/en' || pathname.startsWith('/en/'));
 
     const currentSearch = window.location.search || '';
     const bodyMirror = document.body && document.body.dataset && document.body.dataset.mirrorUrl;
