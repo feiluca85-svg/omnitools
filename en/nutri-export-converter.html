@@ -1777,30 +1777,36 @@
                             <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                                 FDA Standard Serving Size (RACC)
                             </h2>
-                            <span class="text-[10px] font-mono font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-none">21 CFR 101.12</span>
+                            <div class="inline-flex items-center gap-1.5">
+                                <div class="inline-flex items-center bg-white p-0.5 rounded-none border border-orange-200 text-[10px] font-bold no-print">
+                                    <button type="button" id="btnNutriUs" onclick="setNutriUnit('us')" class="px-2 py-0.5 rounded-none bg-orange-600 text-white cursor-pointer transition">US (oz / fl oz)</button>
+                                    <button type="button" id="btnNutriMetric" onclick="setNutriUnit('metric')" class="px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition">Metric (g / ml)</button>
+                                </div>
+                                <span class="text-[10px] font-mono font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-none">21 CFR 101.12</span>
+                            </div>
                         </div>
 
                         <div class="space-y-1.5">
                             <label class="text-[11px] font-bold text-slate-600 block">RACC Food Category Preset</label>
                             <select id="selRaccPreset" onchange="onRaccChange()" class="w-full text-xs font-bold p-2.5 rounded-none border border-slate-200 bg-white text-slate-800 focus:ring-2 focus:ring-orange-500">
-                                <option value="30|cookies|Cookies &amp; Biscuits (30g)">Cookies &amp; Biscuits (30g)</option>
-                                <option value="50|bread|Bread &amp; Yeast Rolls (50g)">Bread &amp; Yeast Rolls (50g)</option>
-                                <option value="56|pasta|Dry Pasta (56g) / Cooked (140g)">Dry Pasta (56g) / Cooked (140g)</option>
-                                <option value="30|cheese|Hard &amp; Semi-hard Cheeses (30g)">Hard Cheeses (30g)</option>
-                                <option value="15|oil|Olive Oil &amp; Dressings (15g - 1 tbsp)">Olive Oil (15g - 1 tbsp)</option>
-                                <option value="240|beverages|Beverages &amp; Juices (240ml / 8 fl oz)">Beverages &amp; Juices (240ml / 8 fl oz)</option>
-                                <option value="30|chocolate|Chocolate &amp; Confectionery (30g)">Chocolate &amp; Snacks (30g)</option>
+                                <option value="30|cookies|Cookies &amp; Biscuits (30g)">Cookies &amp; Biscuits (1.06 oz / 30g)</option>
+                                <option value="50|bread|Bread &amp; Yeast Rolls (50g)">Bread &amp; Yeast Rolls (1.76 oz / 50g)</option>
+                                <option value="56|pasta|Dry Pasta (56g) / Cooked (140g)">Dry Pasta (2 oz / 56g)</option>
+                                <option value="30|cheese|Hard &amp; Semi-hard Cheeses (30g)">Hard Cheeses (1.06 oz / 30g)</option>
+                                <option value="15|oil|Olive Oil &amp; Dressings (15g - 1 tbsp)">Olive Oil (0.5 fl oz / 15ml · 1 tbsp)</option>
+                                <option value="240|beverages|Beverages &amp; Juices (240ml / 8 fl oz)">Beverages &amp; Juices (8 fl oz / 240ml)</option>
+                                <option value="30|chocolate|Chocolate &amp; Confectionery (30g)">Chocolate &amp; Snacks (1.06 oz / 30g)</option>
                                 <option value="custom|custom|Custom Serving Size">Custom Serving Size</option>
                             </select>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 pt-1">
                             <div>
-                                <label class="text-[11px] font-bold text-slate-600 block">Serving Size (g/ml)</label>
+                                <label id="lblServingUnitTitle" class="text-[11px] font-bold text-slate-600 block">Serving Size (oz)</label>
                                 <div class="flex items-center mt-1">
-                                    <button type="button" onclick="stepVal('inpServingGrams', -1, 1)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
-                                    <input type="number" inputmode="decimal" id="inpServingGrams" value="30" min="1" step="0.5" oninput="calculateNutriExport()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0">
-                                    <button type="button" onclick="stepVal('inpServingGrams', 1, 1)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
+                                    <button type="button" onclick="stepVal('inpServingGrams', currentNutriUnit==='us'?-0.25:-1, 0.1)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">-</button>
+                                    <input type="number" inputmode="decimal" id="inpServingGrams" value="1.06" min="0.1" step="0.1" oninput="calculateNutriExport()" class="w-full h-9 text-center text-xs font-mono font-bold border-y border-slate-200 focus:ring-0">
+                                    <button type="button" onclick="stepVal('inpServingGrams', currentNutriUnit==='us'?0.25:1, 0.1)" class="w-8 h-9 bg-slate-200 hover:bg-slate-300 font-bold rounded-none text-slate-700">+</button>
                                 </div>
                             </div>
                             <div>
@@ -1815,7 +1821,7 @@
 
                         <div>
                             <label class="text-[11px] font-bold text-slate-600 block">Household Measure &amp; Unit</label>
-                            <input type="text" id="inpHouseholdMeasure" value="2 cookies (30g)" oninput="calculateNutriExport()" placeholder="E.g. 2 cookies (30g), 1 tbsp (15ml)" class="w-full mt-1 text-xs p-2 rounded-none border border-slate-200 bg-white font-medium">
+                            <input type="text" id="inpHouseholdMeasure" value="2 cookies (1.06 oz / 30g)" oninput="calculateNutriExport()" placeholder="E.g. 2 cookies (1.06 oz / 30g), 1 tbsp (15ml)" class="w-full mt-1 text-xs p-2 rounded-none border border-slate-200 bg-white font-medium">
                         </div>
                     </div>
 
@@ -2183,22 +2189,46 @@
             calculateNutriExport();
         }
 
+        let currentNutriUnit = 'us'; // 'us' (oz/fl oz) or 'metric' (g/ml)
+
+        function setNutriUnit(u) {
+            if (u === currentNutriUnit) return;
+            const prev = currentNutriUnit;
+            currentNutriUnit = u;
+            const bUs = document.getElementById('btnNutriUs');
+            const bMet = document.getElementById('btnNutriMetric');
+            if (bUs && bMet) {
+                bUs.className = u === 'us' ? 'px-2 py-0.5 rounded-none bg-orange-600 text-white cursor-pointer transition' : 'px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition';
+                bMet.className = u === 'metric' ? 'px-2 py-0.5 rounded-none bg-orange-600 text-white cursor-pointer transition' : 'px-2 py-0.5 rounded-none text-slate-600 hover:text-slate-900 cursor-pointer transition';
+            }
+            const inp = document.getElementById('inpServingGrams');
+            if (inp) {
+                const val = parseFloat(inp.value) || (prev === 'us' ? 1.06 : 30);
+                inp.value = (u === 'metric' && prev === 'us') ? Math.round(val * 28.349523) : (val / 28.349523).toFixed(2);
+            }
+            const lbl = document.getElementById('lblServingUnitTitle');
+            if (lbl) lbl.textContent = u === 'us' ? 'Serving Size (oz)' : 'Serving Size (g/ml)';
+            calculateNutriExport();
+        }
+
         function onRaccChange() {
             const sel = document.getElementById('selRaccPreset');
             const val = sel.value;
-            if (val === 'custom') return;
+            if (val === 'custom|custom|Custom Serving Size' || val === 'custom') return;
             const parts = val.split('|');
             const grams = parseFloat(parts[0]) || 30;
-            document.getElementById('inpServingGrams').value = grams;
+            const ozStr = (grams / 28.349523).toFixed(2);
+            document.getElementById('inpServingGrams').value = (currentNutriUnit === 'us') ? ozStr : grams;
             const measureInput = document.getElementById('inpHouseholdMeasure');
             if (measureInput) {
-                if (parts[1] === 'biscotti') measureInput.value = `2 biscotti (${grams}g)`;
-                else if (parts[1] === 'pane') measureInput.value = `1 fetta (${grams}g)`;
-                else if (parts[1] === 'pasta') measureInput.value = `1 porzione secca (${grams}g)`;
-                else if (parts[1] === 'formaggio') measureInput.value = `1 cubetto (${grams}g)`;
-                else if (parts[1] === 'olio') measureInput.value = `1 cucchiaio (${grams}ml)`;
-                else if (parts[1] === 'bevande') measureInput.value = `1 bicchiere (${grams}ml)`;
-                else if (parts[1] === 'cioccolato') measureInput.value = `3 quadretti (${grams}g)`;
+                const key = parts[1];
+                if (key === 'cookies' || key === 'biscotti') measureInput.value = `2 cookies (${ozStr} oz / ${grams}g)`;
+                else if (key === 'bread' || key === 'pane') measureInput.value = `1 slice (${ozStr} oz / ${grams}g)`;
+                else if (key === 'pasta') measureInput.value = `1 cup dry (${ozStr} oz / ${grams}g)`;
+                else if (key === 'cheese' || key === 'formaggio') measureInput.value = `1 cube (${ozStr} oz / ${grams}g)`;
+                else if (key === 'oil' || key === 'olio') measureInput.value = `1 tbsp (0.5 fl oz / ${grams}ml)`;
+                else if (key === 'beverages' || key === 'bevande') measureInput.value = `8 fl oz (${grams}ml)`;
+                else if (key === 'chocolate' || key === 'cioccolato') measureInput.value = `3 pieces (${ozStr} oz / ${grams}g)`;
             }
             calculateNutriExport();
         }
@@ -2259,9 +2289,13 @@
         }
 
         function calculateNutriExport() {
-            const servingGrams = parseFloat(document.getElementById('inpServingGrams').value) || 30;
+            const rawServing = parseFloat(document.getElementById('inpServingGrams').value) || (currentNutriUnit === 'us' ? 1.06 : 30);
+            const servingGrams = (currentNutriUnit === 'us') ? (rawServing * 28.349523) : rawServing;
             const servingsPerContainer = parseFloat(document.getElementById('inpServingsPerContainer').value) || 1;
-            const household = document.getElementById('inpHouseholdMeasure').value || `${servingGrams}g`;
+            const defaultMeasure = currentNutriUnit === 'us'
+                ? `${rawServing} oz (${Math.round(servingGrams)}g)`
+                : `${Math.round(servingGrams)}g`;
+            const household = document.getElementById('inpHouseholdMeasure').value || defaultMeasure;
 
             const ratio = servingGrams / 100.0;
 
