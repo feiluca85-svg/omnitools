@@ -95,7 +95,7 @@
     if (!currentVal || !currentVal.trim()) return;
 
     const parsedCurrent = normalizeAndExtract(currentVal);
-    const isEnPath = window.location.pathname.startsWith('/en/');
+    const isEnPath = (window.location.pathname === '/en' || window.location.pathname.startsWith('/en/'));
     if (!isEnPath && parsedCurrent && DICT[parsedCurrent.key]) {
       node.__omniIt = currentVal;
     }
@@ -219,8 +219,8 @@
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get('lang');
 
-      // 1. If currently in /en/ path -> page is ALWAYS English
-      if (pathname.startsWith('/en/')) {
+      // 1. If currently in /en or /en/ path -> page is ALWAYS English
+      if (pathname === '/en' || pathname.startsWith('/en/')) {
         return 'en';
       }
       // 2. Query param ?lang=en or ?lang=it
@@ -408,7 +408,7 @@
 
   let mutTimer = null;
   function initUniversalObserver() {
-    const isEnPath = window.location.pathname.startsWith('/en/');
+    const isEnPath = (window.location.pathname === '/en' || window.location.pathname.startsWith('/en/'));
     if (!isEnPath) {
       // Capture initial Italian text nodes before any switch happens
       applyUniversalTranslations('it');
