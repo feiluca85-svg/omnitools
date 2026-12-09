@@ -370,8 +370,8 @@
   }
 
   const FLAG_SVGS = {
-    it: '<svg data-omni-flag="1" width="16" height="11" viewBox="0 0 18 12" class="shrink-0 pointer-events-none border border-slate-300/80 dark:border-slate-600" style="width:16px;height:11px;min-width:16px;border-radius:0px;" aria-hidden="true"><rect x="0" y="0" width="6" height="12" fill="#009246"/><rect x="6" y="0" width="6" height="12" fill="#FFFFFF"/><rect x="12" y="0" width="6" height="12" fill="#CE2B37"/></svg>',
-    en: '<svg data-omni-flag="1" width="16" height="11" viewBox="0 0 18 12" class="shrink-0 pointer-events-none border border-slate-300/80 dark:border-slate-600" style="width:16px;height:11px;min-width:16px;border-radius:0px;" aria-hidden="true"><rect width="18" height="12" fill="#FFFFFF"/><rect y="0" width="18" height="1.7" fill="#B22234"/><rect y="3.4" width="18" height="1.7" fill="#B22234"/><rect y="6.8" width="18" height="1.7" fill="#B22234"/><rect y="10.2" width="18" height="1.8" fill="#B22234"/><rect width="8.5" height="6.8" fill="#3C3B6E"/><circle cx="2.2" cy="2" r="0.6" fill="#FFFFFF"/><circle cx="4.3" cy="2" r="0.6" fill="#FFFFFF"/><circle cx="6.4" cy="2" r="0.6" fill="#FFFFFF"/><circle cx="3.2" cy="3.5" r="0.6" fill="#FFFFFF"/><circle cx="5.4" cy="3.5" r="0.6" fill="#FFFFFF"/><circle cx="2.2" cy="5" r="0.6" fill="#FFFFFF"/><circle cx="4.3" cy="5" r="0.6" fill="#FFFFFF"/><circle cx="6.4" cy="5" r="0.6" fill="#FFFFFF"/></svg>'
+    it: '<svg data-omni-flag="1" width="18" height="12" viewBox="0 0 18 12" class="shrink-0 pointer-events-none" style="width:18px;height:12px;min-width:18px;border-radius:0px;display:block;margin-right:6px;box-shadow:0 0 0 1px rgba(15,23,42,0.12);" aria-hidden="true"><rect x="0" y="0" width="6" height="12" fill="#009246"/><rect x="6" y="0" width="6" height="12" fill="#FFFFFF"/><rect x="12" y="0" width="6" height="12" fill="#CE2B37"/></svg>',
+    en: '<svg data-omni-flag="1" width="18" height="12" viewBox="0 0 18 12" class="shrink-0 pointer-events-none" style="width:18px;height:12px;min-width:18px;border-radius:0px;display:block;margin-right:6px;box-shadow:0 0 0 1px rgba(15,23,42,0.12);" aria-hidden="true"><rect width="18" height="12" fill="#FFFFFF"/><rect y="0" width="18" height="1.7" fill="#B22234"/><rect y="3.4" width="18" height="1.7" fill="#B22234"/><rect y="6.8" width="18" height="1.7" fill="#B22234"/><rect y="10.2" width="18" height="1.8" fill="#B22234"/><rect width="8.5" height="6.8" fill="#3C3B6E"/><circle cx="2.2" cy="2" r="0.65" fill="#FFFFFF"/><circle cx="4.3" cy="2" r="0.65" fill="#FFFFFF"/><circle cx="6.4" cy="2" r="0.65" fill="#FFFFFF"/><circle cx="3.2" cy="3.5" r="0.65" fill="#FFFFFF"/><circle cx="5.4" cy="3.5" r="0.65" fill="#FFFFFF"/><circle cx="2.2" cy="5" r="0.65" fill="#FFFFFF"/><circle cx="4.3" cy="5" r="0.65" fill="#FFFFFF"/><circle cx="6.4" cy="5" r="0.65" fill="#FFFFFF"/></svg>'
   };
 
   function syncMarketFlagUI(lang) {
@@ -379,15 +379,24 @@
       const code = (lang === 'en') ? 'en' : 'it';
       const labelTxt = (code === 'en') ? 'USA' : 'ITA';
       const disp = document.getElementById('langDisplayLabel');
-      if (disp && disp.textContent !== labelTxt) disp.textContent = labelTxt;
+      if (disp) {
+        if (disp.textContent !== labelTxt) disp.textContent = labelTxt;
+        disp.style.fontSize = '12px';
+        disp.style.fontWeight = '700';
+        disp.style.letterSpacing = '0.02em';
+      }
       document.querySelectorAll('#langSelect, #langSelectMobile, select[data-lang-switcher]').forEach(function (sel) {
         const optIt = sel.querySelector('option[value="it"]');
         if (optIt && optIt.textContent !== 'ITA') optIt.textContent = 'ITA';
         const optEn = sel.querySelector('option[value="en"]');
         if (optEn && optEn.textContent !== 'USA') optEn.textContent = 'USA';
         const wrap = sel.parentElement;
+        if (wrap) {
+          wrap.style.display = 'inline-flex';
+          wrap.style.alignItems = 'center';
+        }
         const svg = wrap && wrap.querySelector('svg[data-omni-flag], svg:first-child');
-        if (svg && svg.dataset.omniLang !== code) {
+        if (svg) {
           svg.outerHTML = FLAG_SVGS[code].replace('data-omni-flag="1"', 'data-omni-flag="1" data-omni-lang="' + code + '"');
         }
       });
