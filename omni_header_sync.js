@@ -406,6 +406,39 @@
         }
     }
 
+    function syncNetworkFooter(isEn) {
+        const netSub = document.getElementById('footerNetSub');
+        if (netSub) {
+            netSub.textContent = isEn
+                ? `${TOOLS.length} Free Tools • Precision Utilities Suite`
+                : `${TOOLS.length} Strumenti Gratuiti • Precision Utilities Suite`;
+        }
+        const catBuild = document.getElementById('footerCatBuilding');
+        if (catBuild) {
+            const buildTools = TOOLS.filter(t => t.cat === 'building');
+            catBuild.textContent = isEn
+                ? `OmniBuilding (${buildTools.length} Construction & Fabrication)`
+                : `OmniBuilding (${buildTools.length} Cantiere & Fabbricazione)`;
+            const details = catBuild.closest('details');
+            const grid = details ? details.querySelector('div.grid') : null;
+            if (grid) {
+                const openLabel = isEn ? 'Open →' : 'Apri →';
+                grid.innerHTML = buildTools.map(t => {
+                    const url = isEn ? t.enUrl : t.itUrl;
+                    const name = isEn ? t.enName : t.itName;
+                    const sub = isEn ? t.enBadge : t.itBadge;
+                    return `<a href="${url}" onclick="if(window.openToolInTab) window.openToolInTab('${t.id}');" class="p-2 sm:p-2.5 rounded-none bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-500 flex items-center justify-between transition group">
+                        <div class="flex items-center gap-2 min-w-0 pr-1"><span class="w-4 h-4 ${t.color} text-white flex items-center justify-center p-0.5 shrink-0 rounded-none" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${t.svg}</svg></span><div class="min-w-0">
+                            <span class="font-bold text-slate-200 group-hover:text-white text-[11px] block truncate">${name}</span>
+                            <span class="text-[9px] text-slate-400 group-hover:text-slate-300 block truncate">${sub}</span>
+                        </div></div>
+                        <span class="footer-pill-open text-[9px] px-1.5 py-0.5 bg-slate-700/60 text-slate-300 group-hover:bg-slate-700 group-hover:text-white font-semibold rounded-none shrink-0">${openLabel}</span>
+                    </a>`;
+                }).join('');
+            }
+        }
+    }
+
     // Unified global tab functions (override legacy per-page inline versions)
     window.openToolInTab = function (toolId, targetUrl) {
         const tabs = getStoredTabs();
@@ -487,6 +520,8 @@
         const { isEn, current } = detectContext();
         syncHeader(isEn, current);
         renderUnifiedChromeTabs();
+        syncNetworkFooter(isEn);
+        setTimeout(() => syncNetworkFooter(isEn), 60);
     }
 
     if (document.readyState === 'loading') {
