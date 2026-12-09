@@ -2925,7 +2925,8 @@ input[type="range"] {
                 gcc: { label: 'Data Produzione GCC (DD/MM/YYYY)', ph: 'Es. 14/11/2026' },
                 jp: { label: 'Data Produzione Giappone (AAAA.MM.GG)', ph: 'Es. 2026.11.14' }
             };
-            const m = meta[origin] || meta.europa;
+            const normOrigin = ({ USA: 'usa', EU: 'europa', CA: 'canada', UK: 'uk', GCC: 'gcc', JP: 'jp' }[String(origin).toUpperCase()] || String(origin).toLowerCase());
+            const m = meta[normOrigin] || meta.usa;
             if (lbl) lbl.textContent = m.label;
             if (inpFmt) inpFmt.placeholder = m.ph;
 
