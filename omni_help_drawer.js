@@ -1,30 +1,30 @@
 // OmniTools Lab Universal Help Drawer (Desktop Slide-over & Mobile Bottom Sheet)
 (function() {
-    // Determine tool identifier from URL
+    // Determine tool identifier from URL (order matters: specific multi-word slugs first!)
     const pathname = window.location.pathname.toLowerCase();
     let toolId = 'rampe';
-    if (pathname.includes('scale') || pathname.includes('stair')) toolId = 'scale';
-    else if (pathname.includes('tubi') || pathname.includes('pipe')) toolId = 'tubi';
-    else if (pathname.includes('tetto') || pathname.includes('roof')) toolId = 'tetto';
-    else if (pathname.includes('taglio') || pathname.includes('cut-list')) toolId = 'taglio';
-    else if (pathname.includes('piastrelle') || pathname.includes('tile')) toolId = 'piastrelle';
-    else if (pathname.includes('calcestruzzo') || pathname.includes('concrete')) toolId = 'calcestruzzo';
-    else if (pathname.includes('dorso') || pathname.includes('book-spine')) toolId = 'dorso';
-    else if (pathname.includes('dpi')) toolId = 'dpi';
-    else if (pathname.includes('tinta') || pathname.includes('paint')) toolId = 'tinta';
-    else if (pathname.includes('barcode')) toolId = 'barcode';
-    else if (pathname.includes('copertura') || pathname.includes('ink-coverage')) toolId = 'copertura';
-    else if (pathname.includes('resa') || pathname.includes('sheet-yield')) toolId = 'resa';
+    if (pathname.includes('impasti') || pathname.includes('batch-scaler')) toolId = 'impasti';
+    else if (pathname.includes('idratazione') || pathname.includes('hydration')) toolId = 'idratazione';
+    else if (pathname.includes('shelflife') || pathname.includes('shelf-life')) toolId = 'shelflife';
+    else if (pathname.includes('nutriexport') || pathname.includes('nutri-export')) toolId = 'nutriexport';
+    else if (pathname.includes('estinzione') || pathname.includes('early-mortgage-payoff') || pathname.includes('early-payoff')) toolId = 'estinzione';
     else if (pathname.includes('mutuo') || pathname.includes('mortgage')) toolId = 'mutuo';
     else if (pathname.includes('pac') || pathname.includes('compound')) toolId = 'pac';
     else if (pathname.includes('margine') || pathname.includes('margin')) toolId = 'margine';
-    else if (pathname.includes('estinzione') || pathname.includes('early-payoff')) toolId = 'estinzione';
     else if (pathname.includes('risparmio') || pathname.includes('savings')) toolId = 'risparmio';
     else if (pathname.includes('fire')) toolId = 'fire';
-    else if (pathname.includes('shelflife') || pathname.includes('shelf-life')) toolId = 'shelflife';
-    else if (pathname.includes('nutriexport') || pathname.includes('nutri-export')) toolId = 'nutriexport';
-    else if (pathname.includes('impasti') || pathname.includes('batch-scaler')) toolId = 'impasti';
-    else if (pathname.includes('idratazione') || pathname.includes('hydration')) toolId = 'idratazione';
+    else if (pathname.includes('calcestruzzo') || pathname.includes('concrete')) toolId = 'calcestruzzo';
+    else if (pathname.includes('piastrelle') || pathname.includes('tile')) toolId = 'piastrelle';
+    else if (pathname.includes('taglio') || pathname.includes('cut-list')) toolId = 'taglio';
+    else if (pathname.includes('tetto') || pathname.includes('roof')) toolId = 'tetto';
+    else if (pathname.includes('tubi') || pathname.includes('pipe')) toolId = 'tubi';
+    else if (pathname.includes('scale') || pathname.includes('stair')) toolId = 'scale';
+    else if (pathname.includes('dorso') || pathname.includes('book-spine')) toolId = 'dorso';
+    else if (pathname.includes('dpi') || pathname.includes('print-resolution')) toolId = 'dpi';
+    else if (pathname.includes('tinta') || pathname.includes('pantone') || pathname.includes('paint')) toolId = 'tinta';
+    else if (pathname.includes('barcode')) toolId = 'barcode';
+    else if (pathname.includes('copertura') || pathname.includes('ink-coverage')) toolId = 'copertura';
+    else if (pathname.includes('resa') || pathname.includes('paper-cutting-yield') || pathname.includes('sheet-yield')) toolId = 'resa';
     else if (pathname.includes('rampe') || pathname.includes('ramp')) toolId = 'rampe';
 
     const HELP_DATABASE = {
@@ -68,7 +68,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — RampCalc',
+                title: 'Quick Guide — RampMaster',
                 subtitle: 'Formulas, grades & ADA standards',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -143,7 +143,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — StairCalc',
+                title: 'Quick Guide — StairMaster',
                 subtitle: 'Blondel\'s Law & Ergonomics',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -182,7 +182,7 @@
             themeColor: 'amber',
             it: {
                 btn: 'Guida',
-                title: 'Guida Rapida — ScaricoFacile',
+                title: 'Guida Rapida — TubiFacili',
                 subtitle: 'Pendenze e Autopulizia UNI EN 12056',
                 faqBtn: '↓ Vai alle FAQ complete',
                 closeBtn: 'Chiudi',
@@ -259,7 +259,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — RoofPitch',
+                title: 'Quick Guide — RoofSlope',
                 subtitle: 'Roof Pitch & Rafter Length',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -303,7 +303,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — CutOptimizer',
+                title: 'Quick Guide — CutListOptimizer',
                 subtitle: '1D Linear Cut Optimization',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -340,7 +340,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — TileCalc',
+                title: 'Quick Guide — TileGrout',
                 subtitle: 'Tile Area, Adhesive & Grout Estimator',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -445,7 +445,7 @@
             themeColor: 'rose',
             it: {
                 btn: 'Guida',
-                title: 'Guida Rapida — RisoluzioneFacile',
+                title: 'Guida Rapida — Risoluzione',
                 subtitle: 'DPI, Pixel e Distanza di Visione',
                 faqBtn: '↓ Vai alle FAQ complete',
                 closeBtn: 'Chiudi',
@@ -462,7 +462,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — ResolutionCalc',
+                title: 'Quick Guide — PrintDPI',
                 subtitle: 'DPI, Pixels & Visual Distance',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -528,7 +528,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — BarcodeGen',
+                title: 'Quick Guide — OmniBarcode',
                 subtitle: 'GS1 Compliant Barcode Generator',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -548,7 +548,7 @@
             themeColor: 'rose',
             it: {
                 btn: 'Guida',
-                title: 'Guida Rapida — CoperturaFacile',
+                title: 'Guida Rapida — Copertura',
                 subtitle: 'Copertura Inchiostro CMYK & TAC',
                 faqBtn: '↓ Vai alle FAQ complete',
                 closeBtn: 'Chiudi',
@@ -624,7 +624,7 @@
             en: {
                 btn: 'Guide',
                 title: 'Quick Guide — MortgageCalc',
-                subtitle: 'Fixed-Rate French Amortization',
+                subtitle: 'Fixed-Rate US Amortization (P&I & DTI)',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
                 html: `
@@ -643,7 +643,7 @@
             themeColor: 'emerald',
             it: {
                 btn: 'Guida',
-                title: 'Guida Rapida — InteresseComposto',
+                title: 'Guida Rapida — Interesse',
                 subtitle: 'Piano di Accumulo (PAC) & Rendimento',
                 faqBtn: '↓ Vai alle FAQ complete',
                 closeBtn: 'Chiudi',
@@ -659,7 +659,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — CompoundInterest',
+                title: 'Quick Guide — CompoundPro',
                 subtitle: 'DCA Investment & Compounding Growth',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -721,7 +721,7 @@
             themeColor: 'emerald',
             it: {
                 btn: 'Guida',
-                title: 'Guida Rapida — EstinzioneAnticipata',
+                title: 'Guida Rapida — Estinzione',
                 subtitle: 'Riduzione Durata vs Riduzione Rata',
                 faqBtn: '↓ Vai alle FAQ complete',
                 closeBtn: 'Chiudi',
@@ -738,7 +738,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — PrepaymentCalc',
+                title: 'Quick Guide — PayoffSim',
                 subtitle: 'Mortgage Prepayment & Term Shortening',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -757,7 +757,7 @@
             themeColor: 'emerald',
             it: {
                 btn: 'Guida',
-                title: 'Guida Rapida — ObiettivoRisparmio',
+                title: 'Guida Rapida — Risparmio',
                 subtitle: 'Pianificazione Sinking Fund',
                 faqBtn: '↓ Vai alle FAQ complete',
                 closeBtn: 'Chiudi',
@@ -770,7 +770,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — SavingsGoal',
+                title: 'Quick Guide — SavingsTarget',
                 subtitle: 'Sinking Fund Target Planning',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -786,7 +786,7 @@
             themeColor: 'emerald',
             it: {
                 btn: 'Guida',
-                title: 'Guida Rapida — Calcolatore FIRE',
+                title: 'Guida Rapida — FIRE & Rendita',
                 subtitle: 'Indipendenza Finanziaria & Regola del 4%',
                 faqBtn: '↓ Vai alle FAQ complete',
                 closeBtn: 'Chiudi',
@@ -802,7 +802,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — FIRECalculator',
+                title: 'Quick Guide — FIRE & 4% Rule',
                 subtitle: 'Financial Independence & 4% Rule',
                 faqBtn: '↓ Jump to full FAQ',
                 closeBtn: 'Close',
@@ -872,7 +872,7 @@
             themeColor: 'orange',
             it: {
                 btn: 'Guida',
-                title: 'Guida Rapida — NutriExport Converter',
+                title: 'Guida Rapida — NutriExport FDA',
                 subtitle: 'Conversione UE 1169/2011 ↔ USA FDA 21 CFR 101.9',
                 faqBtn: '↓ Vai alle FAQ complete',
                 closeBtn: 'Chiudi',
@@ -901,7 +901,7 @@
             },
             en: {
                 btn: 'Guide',
-                title: 'Quick Guide — NutriExport Converter',
+                title: 'Quick Guide — NutriExport FDA',
                 subtitle: 'EU Reg 1169/2011 to US FDA 21 CFR 101.9 Conversion',
                 faqBtn: '↓ Jump to Full FAQ',
                 closeBtn: 'Close',
