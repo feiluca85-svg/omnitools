@@ -1,9 +1,11 @@
 /**
- * OmniTools Lab — Centralized Header, Icon, Active Tab & Tool Switcher Sync
- * Ensures 100% visual and functional parity across all IT and EN calculator pages.
+ * OmniTools Lab — Centralized Top Tab Bar, Header, Icon & Tool Switcher Engine
+ * Single source of truth across ALL 54 IT & EN pages (hub, calculators, utilities).
  */
 (function () {
     'use strict';
+
+    const TABS_KEY = 'omni_open_tabs_v1';
 
     const CATEGORIES = [
         { key: 'building', label: 'OmniBuilding', dot: 'bg-orange-500', text: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500' },
@@ -180,8 +182,10 @@
         }
     ];
 
-    function detectCurrentTool() {
-        const path = (window.location.pathname || '').replace(/\.html$/, '').toLowerCase();
+    const TOOLS_BY_ID = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+
+    function detectContext() {
+        const path = (window.location.pathname || '').replace(/\.html$/, '').replace(/\/+$/, '').toLowerCase() || '/';
         const isEn = path === '/en' || path.startsWith('/en/');
         let current = null;
         for (const t of TOOLS) {
@@ -190,7 +194,26 @@
                 break;
             }
         }
-        return { isEn, current };
+        return { path, isEn, current };
+    }
+
+    function getStoredTabs() {
+        try {
+            const raw = localStorage.getItem(TABS_KEY) || sessionStorage.getItem(TABS_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed.filter(id => !!TOOLS_BY_ID[id]) : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveStoredTabs(tabs) {
+        try {
+            const clean = Array.from(new Set(tabs.filter(id => !!TOOLS_BY_ID[id])));
+            const data = JSON.stringify(clean);
+            localStorage.setItem(TABS_KEY, data);
+            sessionStorage.setItem(TABS_KEY, data);
+        } catch (e) {}
     }
 
     function buildDropdownHTML(isEn, currentTool) {
@@ -209,7 +232,7 @@
                 const rowClass = isActive
                     ? 'flex items-center justify-between p-2 rounded-none text-xs transition bg-slate-900 text-white dark:bg-blue-600 font-semibold'
                     : 'flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
-                return `<a href="${url}" data-nav-tool-id="${t.id}" class="${rowClass}">
+                return `<a href="${url}" onclick="if(window.openToolInTab) window.openToolInTab('${t.id}');" data-nav-tool-id="${t.id}" class="${rowClass}">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="w-4 h-4 rounded-none ${t.color} text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${t.svg}</svg></span>
                         <span class="nav-tool-name font-bold truncate">${name}</span>
@@ -236,7 +259,81 @@
         </div>${sections}`;
     }
 
+    function renderUnifiedChromeTabs() {
+        const { isEn, current } = detectContext();
+        let tabs = getStoredTabs();
+
+        if (current && !tabs.includes(current.id)) {
+            tabs.push(current.id);
+            saveStoredTabs(tabs);
+        }
+
+        const track = document.getElementById('omniChromeTabsTrack');
+        if (!track) return;
+
+        // Clean any previous dynamic or legacy active tabs
+        track.querySelectorAll('.omni-dyn-tab, #omniTabActive').forEach(el => el.remove());
+
+        // Style Home Tab consistently
+        const homeTab = document.getElementById('omniTabHome');
+        const isHome = !current;
+        if (homeTab) {
+            homeTab.href = isEn ? '/en/' : '/';
+            homeTab.className = isHome
+                ? 'flex items-center gap-1.5 px-3 h-[34px] bg-[#FFFFFF] dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 font-bold border-t-2 border-blue-600 shrink-0 text-[12px] border-r border-slate-300 dark:border-slate-800 shadow-xs select-none group'
+                : 'flex items-center gap-1.5 px-3 h-[34px] bg-[#F8FAFC] dark:bg-[#0B1120] hover:bg-slate-100 dark:hover:bg-slate-800 text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white font-medium border-t-2 border-transparent transition shrink-0 text-[12px] border-r border-slate-200 dark:border-slate-800 select-none group';
+            homeTab.style.borderRadius = '0px';
+        }
+
+        // Render every open tool tab uniformly across all 54 pages
+        tabs.forEach(id => {
+            const tool = TOOLS_BY_ID[id];
+            if (!tool) return;
+            const isActive = current && current.id === id;
+            const targetUrl = isEn ? tool.enUrl : tool.itUrl;
+            const name = isEn ? tool.enName : tool.itName;
+            const detachTitle = isEn ? 'Detach tab into floating window' : 'Stacca scheda in finestra mobile';
+            const closeTitle = isEn ? 'Close tab' : 'Chiudi scheda';
+
+            const tab = document.createElement('div');
+            tab.className = `omni-dyn-tab group flex items-center gap-2 px-3 h-[34px] text-[12px] border-t-2 border-r transition shrink-0 cursor-pointer ${
+                isActive
+                    ? 'bg-[#FFFFFF] dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 border-t-blue-600 border-r-slate-300 dark:border-r-slate-800 font-bold shadow-xs active-tab'
+                    : 'bg-[#F8FAFC] dark:bg-[#0B1120] hover:bg-slate-100 dark:hover:bg-slate-800 text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white border-t-transparent border-r-slate-200 dark:border-r-slate-800 font-medium inactive-tab'
+            }`;
+            tab.style.borderRadius = '0px';
+            if (isActive) tab.id = 'omniTabActive';
+
+            tab.innerHTML = `
+                <a href="${targetUrl}" class="flex items-center gap-1.5 text-inherit no-underline pr-1">
+                    <span class="w-4 h-4 ${tool.color} text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${tool.svg}</svg></span>
+                    <span class="truncate max-w-[110px] sm:max-w-[140px]">${name}</span>
+                </a>
+                <div class="flex items-center gap-0.5 ml-1 pl-1 border-l border-slate-200 dark:border-slate-700">
+                    ${typeof window.OmniMultiWindow !== 'undefined' ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.OmniMultiWindow.detachTool('${id}')" title="${detachTitle}" class="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-amber-500 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition cursor-pointer font-bold text-[11px]" style="border-radius: 0px;">↗</button>` : ''}
+                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab w-5 h-5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-rose-600 transition cursor-pointer" style="border-radius: 0px;" title="${closeTitle}">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            `;
+            track.appendChild(tab);
+        });
+    }
+
     function syncHeader(isEn, currentTool) {
+        // Sync top-right New Tool button icon & dropdown on ALL pages
+        const topDrop = document.getElementById('topNewToolDropdown');
+        if (topDrop) {
+            topDrop.innerHTML = buildDropdownHTML(isEn, currentTool);
+        }
+        const topNewBtn = document.getElementById('topNewToolBtn');
+        if (topNewBtn) {
+            const firstSpan = topNewBtn.querySelector('span:first-child');
+            if (firstSpan && !firstSpan.textContent.trim() && !firstSpan.querySelector('svg')) {
+                firstSpan.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>';
+            }
+        }
+
         if (!currentTool) return;
         const header = document.querySelector('header.hidden.md\\:flex, header');
         if (!header) return;
@@ -285,7 +382,7 @@
             }
         }
 
-        // 2. Always sync the tool-specific SVG icon (replaces legacy wrench icon)
+        // 2. Always sync the tool-specific SVG icon
         if (btn) {
             const svgEl = btn.querySelector('div svg');
             if (svgEl) {
@@ -298,39 +395,38 @@
         if (drop) {
             drop.innerHTML = buildDropdownHTML(isEn, currentTool);
         }
-
-        // 4. Sync #topNewToolDropdown & #topNewToolBtn '+' icon if present
-        const topDrop = document.getElementById('topNewToolDropdown');
-        if (topDrop) {
-            topDrop.innerHTML = buildDropdownHTML(isEn, currentTool);
-        }
-        const topNewBtn = document.getElementById('topNewToolBtn');
-        if (topNewBtn) {
-            const firstSpan = topNewBtn.querySelector('span:first-child');
-            if (firstSpan && !firstSpan.textContent.trim() && !firstSpan.querySelector('svg')) {
-                firstSpan.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>';
-            }
-        }
-
-        // 5. Ensure active tab in #omniChromeTabsTrack
-        const track = document.getElementById('omniChromeTabsTrack');
-        if (track && !document.getElementById('omniTabActive')) {
-            const tab = document.createElement('div');
-            tab.id = 'omniTabActive';
-            tab.className = 'flex items-center gap-2 px-3 h-[34px] bg-white dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 border-t-2 border-t-blue-600 border-r border-slate-200 dark:border-slate-800 shrink-0 select-none';
-            tab.style.borderRadius = '0px';
-            const name = isEn ? currentTool.enName : currentTool.itName;
-            const homeUrl = isEn ? '/en/' : '/';
-            tab.innerHTML = `
-                <span class="w-4 h-4 ${currentTool.color} text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${currentTool.svg}</svg></span>
-                <span class="text-[12px] font-bold tracking-tight whitespace-nowrap">${name}</span>
-                <a href="${homeUrl}" class="ml-1 text-slate-400 hover:text-rose-500 text-[12px] leading-none" title="${isEn ? 'Close tab' : 'Chiudi scheda'}">&times;</a>
-            `;
-            track.appendChild(tab);
-        }
     }
 
-    // Global dropdown toggle if not defined or to unify behavior
+    // Unified global tab functions (override legacy per-page inline versions)
+    window.openToolInTab = function (toolId, targetUrl) {
+        const tabs = getStoredTabs();
+        if (toolId && TOOLS_BY_ID[toolId] && !tabs.includes(toolId)) {
+            tabs.push(toolId);
+            saveStoredTabs(tabs);
+        }
+        if (targetUrl) {
+            window.location.href = targetUrl;
+        }
+    };
+
+    window.closeToolTab = function (id) {
+        const { isEn, current } = detectContext();
+        const tabs = getStoredTabs().filter(x => x !== id);
+        saveStoredTabs(tabs);
+        if (current && current.id === id) {
+            const nextId = tabs.length ? tabs[tabs.length - 1] : '';
+            if (nextId && TOOLS_BY_ID[nextId]) {
+                window.location.href = isEn ? TOOLS_BY_ID[nextId].enUrl : TOOLS_BY_ID[nextId].itUrl;
+            } else {
+                window.location.href = isEn ? '/en/' : '/';
+            }
+        } else {
+            renderUnifiedChromeTabs();
+        }
+    };
+
+    window.renderChromeTabs = renderUnifiedChromeTabs;
+
     window.toggleHeaderToolMenu = function (e) {
         if (e) e.stopPropagation();
         const drop = document.getElementById('headerToolDropdown');
@@ -339,6 +435,13 @@
         const isHidden = drop.classList.contains('hidden');
         drop.classList.toggle('hidden', !isHidden);
         if (chev) chev.classList.toggle('rotate-180', isHidden);
+    };
+
+    window.toggleTopNewToolMenu = function (e) {
+        if (e) e.stopPropagation();
+        const drop = document.getElementById('topNewToolDropdown');
+        if (!drop) return;
+        drop.classList.toggle('hidden');
     };
 
     document.addEventListener('click', function (e) {
@@ -351,20 +454,30 @@
                 if (chev) chev.classList.remove('rotate-180');
             }
         }
+        const topDrop = document.getElementById('topNewToolDropdown');
+        const topBtn = document.getElementById('topNewToolBtn');
+        if (topDrop && !topDrop.classList.contains('hidden')) {
+            if (!topDrop.contains(e.target) && (!topBtn || !topBtn.contains(e.target))) {
+                topDrop.classList.add('hidden');
+            }
+        }
     });
 
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
             const drop = document.getElementById('headerToolDropdown');
             const chev = document.getElementById('headerToolMenuChevron');
+            const topDrop = document.getElementById('topNewToolDropdown');
             if (drop) drop.classList.add('hidden');
             if (chev) chev.classList.remove('rotate-180');
+            if (topDrop) topDrop.classList.add('hidden');
         }
     });
 
     function init() {
-        const { isEn, current } = detectCurrentTool();
+        const { isEn, current } = detectContext();
         syncHeader(isEn, current);
+        renderUnifiedChromeTabs();
     }
 
     if (document.readyState === 'loading') {
@@ -372,4 +485,8 @@
     } else {
         init();
     }
+    window.addEventListener('pageshow', renderUnifiedChromeTabs);
+    window.addEventListener('storage', function (e) {
+        if (e.key === TABS_KEY) renderUnifiedChromeTabs();
+    });
 })();
