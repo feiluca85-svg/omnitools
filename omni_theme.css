@@ -69,21 +69,15 @@ html.omni-dark #omniTabActive svg {
     color: #f8fafc !important;
 }
 
-/* Dark Mode: Top New Tool Button & Desk Dock */
-html.omni-dark #topNewToolBtn {
-    background-color: #0f172a !important;
-    color: #e2e8f0 !important;
-    border-color: #334155 !important;
-}
-
-html.omni-dark #topNewToolBtn:hover {
-    background-color: #1e293b !important;
-}
-
-html.omni-dark #deskDockBtn {
-    background-color: #1e1b18 !important;
-    color: #fbbf24 !important;
-    border-color: #78350f !important;
+/* Hide Top-Right DESK & New Tool controls as requested */
+#topDeskBtn,
+#deskDockBtn,
+#topNewToolBtn,
+#topNewToolDropdown,
+#omniChromeTabsBar > div:last-child:has(#topDeskBtn),
+#omniChromeTabsBar > div:last-child:has(#deskDockBtn),
+#omniChromeTabsBar > div:last-child:has(#topNewToolBtn) {
+    display: none !important;
 }
 
 /* Dark Mode: Header & Tool Dropdowns */

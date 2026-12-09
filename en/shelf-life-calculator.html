@@ -2192,7 +2192,7 @@ input[type="range"] {
             </div>
 
             <!-- Right: Badge Categoria Tool -->
-            <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 border bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800 shrink-0 select-none" style="border-radius: 0px;">UE 1169 • FDA</span>
+            <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 border bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800 shrink-0 select-none" style="border-radius: 0px;">EU 1169 • FDA</span>
         </div>
     </div>
 
@@ -2426,7 +2426,7 @@ input[type="range"] {
                 </div>
                 </div>
 
-                <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-0.5 border bg-orange-50 text-orange-700 border-orange-200 shrink-0" style="border-radius: 0px;">UE 1169 • FDA</span>
+                <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-0.5 border bg-orange-50 text-orange-700 border-orange-200 shrink-0" style="border-radius: 0px;">EU 1169 • FDA</span>
             </div>
 
             <!-- Right Side: Sharp Unified Language & Theme Control Pill -->
@@ -3008,7 +3008,7 @@ input[type="range"] {
             const inact = 'px-3 py-1 rounded-none text-slate-600 hover:text-slate-900 font-bold cursor-pointer';
             bd.className = unit === 'days' ? act : inact;
             bm.className = unit === 'months' ? act : inact;
-            document.getElementById('durUnitBadge').textContent = unit === 'days' ? 'giorni' : 'mesi';
+            document.getElementById('durUnitBadge').textContent = unit === 'days' ? 'days' : 'months';
             const rng = document.getElementById('rngDuration');
             if (unit === 'months') {
                 rng.max = 36;
@@ -3081,7 +3081,7 @@ input[type="range"] {
             }
             if (emptyEl) emptyEl.classList.add('hidden');
             grid.innerHTML = list.map((item, idx) => {
-                const unitLbl = item.unit === 'months' ? 'mesi' : 'giorni';
+                const unitLbl = item.unit === 'months' ? 'months' : 'days';
                 const notePart = item.note ? ` (${escapeHtml(item.note)})` : '';
                 return `
                     <div class="relative group p-2.5 pr-7 rounded-none border border-slate-200 bg-slate-50 hover:bg-orange-50 hover:border-orange-300 transition cursor-pointer" onclick="applyPreset(${item.val}, '${item.unit}', ${JSON.stringify(item.name).replace(/"/g, '&quot;')})">
@@ -3179,7 +3179,7 @@ input[type="range"] {
 
         function renderAutocompleteBox(box, matches) {
             box.innerHTML = matches.map((item, i) => {
-                const unitLbl = item.unit === 'months' ? 'mesi' : 'giorni';
+                const unitLbl = item.unit === 'months' ? 'months' : 'days';
                 const activeCls = i === acSelectedIdx ? 'bg-orange-50 text-orange-900' : 'hover:bg-orange-50/70 text-slate-800';
                 return `
                     <button type="button" onmousedown="event.preventDefault(); selectAutocompleteProduct(${i});" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left transition cursor-pointer ${activeCls}">
@@ -3519,7 +3519,7 @@ function calculate() {
                 const pYy = prodDate.getFullYear();
                 prodStr = `${pDd}/${pMm}/${pYy}`;
                 const gccProdFmt = isShortGcc ? prodStr : `${pMm}/${pYy}`;
-                const gccRuleTag = isShortGcc ? '<3 mesi' : '≥3 mesi';
+                const gccRuleTag = isShortGcc ? '<3 mo' : '≥3 mo';
                 document.getElementById('resGCCProd').textContent = `PROD ${gccProdFmt} • EXP ${gccExp} (${gccRuleTag})`;
             } else {
                 document.getElementById('resGCCProd').textContent = `GSO 9: ${mm}/${yyyy} (≥3m) o ${dd}/${mm}/${yyyy} (<3m)`;

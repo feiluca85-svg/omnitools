@@ -321,16 +321,16 @@
     }
 
     function syncHeader(isEn, currentTool) {
-        // Sync top-right New Tool button icon & dropdown on ALL pages
-        const topDrop = document.getElementById('topNewToolDropdown');
-        if (topDrop) {
-            topDrop.innerHTML = buildDropdownHTML(isEn, currentTool);
-        }
-        const topNewBtn = document.getElementById('topNewToolBtn');
-        if (topNewBtn) {
-            const firstSpan = topNewBtn.querySelector('span:first-child');
-            if (firstSpan && !firstSpan.textContent.trim() && !firstSpan.querySelector('svg')) {
-                firstSpan.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>';
+        // Hide top-right DESK & New Tool controls across all pages
+        ['topDeskBtn', 'deskDockBtn', 'topNewToolBtn', 'topNewToolDropdown'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+        const topBar = document.getElementById('omniChromeTabsBar');
+        if (topBar && topBar.children.length > 1) {
+            const rightBox = topBar.lastElementChild;
+            if (rightBox && (rightBox.querySelector('#topDeskBtn, #deskDockBtn, #topNewToolBtn'))) {
+                rightBox.style.display = 'none';
             }
         }
 
@@ -403,6 +403,23 @@
         const drop = document.getElementById('headerToolDropdown');
         if (drop) {
             drop.innerHTML = buildDropdownHTML(isEn, currentTool);
+        }
+
+        // 4. Enforce left-aligned hero (like MortgageCalc) on all calculator pages
+        const h1 = document.querySelector('main h1, h1#heroTitle, h1#mainTitle');
+        if (h1) {
+            const heroWrap = h1.closest('.text-center');
+            if (heroWrap) {
+                heroWrap.classList.remove('text-center', 'items-center', 'mx-auto');
+                heroWrap.classList.add('text-left', 'items-start');
+            }
+            h1.classList.remove('text-center', 'mx-auto');
+            h1.classList.add('text-left');
+            const p = h1.parentElement ? h1.parentElement.querySelector('p') : null;
+            if (p) {
+                p.classList.remove('text-center', 'mx-auto');
+                p.classList.add('text-left');
+            }
         }
     }
 

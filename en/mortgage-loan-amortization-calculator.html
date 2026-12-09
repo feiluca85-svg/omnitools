@@ -1697,7 +1697,7 @@
         </div>
 
         <!-- FAQ Section -->
-        <section class="bg-white dark:bg-slate-900 rounded-none p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 no-print card-box">
+        <section id="faqSection" class="bg-white dark:bg-slate-900 rounded-none p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 no-print card-box">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-none bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 flex items-center justify-center font-bold text-sm">
@@ -3072,13 +3072,13 @@
         if (pDate) pDate.textContent = new Date().toLocaleDateString('en-US');
 
         document.addEventListener('DOMContentLoaded', () => {
-            const savedLang = localStorage.getItem('omnitools_lang') || 'en';
+            const savedLang = 'en';
             if (TRANSLATIONS[savedLang]) currentLang = savedLang;
             const sel = document.getElementById('langSelect');
             if (sel) sel.value = currentLang;
             loadMortgageState();
             initFromUrl();
-            applyTranslations();
+            if (typeof applyTranslations === 'function') applyTranslations();
             calculateMortgage();
         });
 

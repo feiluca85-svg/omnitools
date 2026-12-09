@@ -4579,14 +4579,16 @@ document.addEventListener('DOMContentLoaded', () => {
         function updateShareUrls(L, slope, dropCm, diam) {
             const url = 'https://www.omnitoolslab.com/en/pipe-slope-calculator';
             const msg = `Pipe Slope Calculator: Length ${L}m, Slope ${slope.toFixed(1)}%, Drop ${dropCm.toFixed(1)}cm: ${url}`;
-            document.getElementById('shareWa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
-            document.getElementById('shareLi').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+            const wa = document.getElementById('shareWa');
+            if (wa) wa.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+            const li = document.getElementById('shareLi');
+            if (li) li.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
         }
 
         function copyShareUrl() {
             navigator.clipboard.writeText('https://www.omnitoolslab.com/en/pipe-slope-calculator').then(() => {
                 const el = document.getElementById('shareCopyText');
-                el.textContent = 'Copiato!';
+                el.textContent = 'Copied!';
                 setTimeout(() => { el.textContent = 'Copy Link'; }, 2000);
             });
         }
@@ -4715,7 +4717,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return urlLang;
                 }
             } catch(e) {}
-            return 'it';
+            return 'en';
         }
 
         document.addEventListener('DOMContentLoaded', () => {
