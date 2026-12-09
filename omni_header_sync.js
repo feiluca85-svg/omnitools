@@ -335,6 +335,7 @@
         }
 
         if (!currentTool) return;
+        document.body.setAttribute('data-omni-tool', currentTool.id);
         const header = document.querySelector('header.hidden.md\\:flex, header');
         if (!header) return;
 
