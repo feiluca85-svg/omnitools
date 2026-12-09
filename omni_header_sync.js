@@ -9,7 +9,7 @@
 
     const CATEGORIES = [
         { key: 'building', label: 'OmniBuilding', dot: 'bg-orange-500', text: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500' },
-        { key: 'graph', label: 'OmniGraph', dot: 'bg-rose-700', text: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-700' },
+        { key: 'graph', label: 'OmniGraph', dot: 'bg-rose-600', text: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-600' },
         { key: 'finance', label: 'OmniFinance', dot: 'bg-emerald-600', text: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-600' },
         { key: 'food', label: 'OmniFood', dot: 'bg-orange-600', text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-600' }
     ];
@@ -67,42 +67,42 @@
         },
         // OmniGraph (6)
         {
-            id: 'dorso', cat: 'graph', color: 'bg-rose-700',
+            id: 'dorso', cat: 'graph', color: 'bg-rose-600',
             itName: 'DorsoFacile', enName: 'SpineCalc',
             itUrl: '/dorso', enUrl: '/en/book-spine-calculator',
             itBadge: 'KDP & Stampa', enBadge: 'KDP & Print',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>'
         },
         {
-            id: 'dpi', cat: 'graph', color: 'bg-rose-700',
+            id: 'dpi', cat: 'graph', color: 'bg-rose-600',
             itName: 'Risoluzione', enName: 'PrintDPI',
             itUrl: '/dpi', enUrl: '/en/print-resolution-calculator',
             itBadge: '300 DPI', enBadge: '300 DPI',
             svg: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>'
         },
         {
-            id: 'tinta', cat: 'graph', color: 'bg-rose-700',
+            id: 'tinta', cat: 'graph', color: 'bg-rose-600',
             itName: 'TintaPerfetta', enName: 'ColorMatch',
             itUrl: '/tinta', enUrl: '/en/pantone-ink-mixing-calculator',
             itBadge: 'CMYK / Pantone', enBadge: 'CMYK / Pantone',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>'
         },
         {
-            id: 'barcode', cat: 'graph', color: 'bg-rose-700',
+            id: 'barcode', cat: 'graph', color: 'bg-rose-600',
             itName: 'OmniBarcode', enName: 'OmniBarcode',
             itUrl: '/barcode', enUrl: '/en/barcode-generator',
             itBadge: 'EAN-13 / Code128', enBadge: 'EAN-13 / Code128',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>'
         },
         {
-            id: 'copertura', cat: 'graph', color: 'bg-rose-700',
+            id: 'copertura', cat: 'graph', color: 'bg-rose-600',
             itName: 'Copertura', enName: 'InkCoverage',
             itUrl: '/copertura', enUrl: '/en/cmyk-ink-coverage-calculator',
             itBadge: 'TAC % & Costi', enBadge: 'TAC % & Cost',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>'
         },
         {
-            id: 'resa', cat: 'graph', color: 'bg-rose-700',
+            id: 'resa', cat: 'graph', color: 'bg-rose-600',
             itName: 'ResaCarta', enName: 'SheetYield',
             itUrl: '/resa', enUrl: '/en/paper-cutting-yield-calculator',
             itBadge: 'Imposizione', enBadge: 'Imposition',
@@ -382,11 +382,20 @@
             }
         }
 
-        // 2. Always sync the tool-specific SVG icon
+        // 2. Always sync the tool-specific SVG icon, division color, and canonical title
         if (btn) {
+            const iconBox = btn.querySelector('div.w-7, div.w-8');
+            if (iconBox) {
+                iconBox.className = `w-7 h-7 ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1 shadow-2xs`;
+                iconBox.style.borderRadius = '0px';
+            }
             const svgEl = btn.querySelector('div svg');
             if (svgEl) {
                 svgEl.innerHTML = currentTool.svg;
+            }
+            const titleEl = btn.querySelector('span.font-bold');
+            if (titleEl) {
+                titleEl.textContent = isEn ? currentTool.enName : currentTool.itName;
             }
         }
 
