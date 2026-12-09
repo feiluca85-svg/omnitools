@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omnitools-suite-v21';
+const CACHE_NAME = 'omnitools-suite-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -49,6 +49,8 @@ const ASSETS = [
   './en/nutri-export-converter.html',
   './en/batch-scaler-calculator.html',
   './en/hydration-balance-calculator.html',
+  './omni_theme.css',
+  './omni_header_sync.js',
   './manifest.json',
   './manifest-building.json',
   './manifest-graph.json',

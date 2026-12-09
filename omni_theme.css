@@ -1,0 +1,124 @@
+/* ==========================================================================
+   OmniTools Lab — Centralized Chrome Tab Bar, Header & Dark Mode Theme
+   Single source of truth for all IT & EN pages.
+   ========================================================================== */
+
+#omniChromeTabsBar {
+    background-color: #ffffff;
+    border-bottom-color: #e2e8f0;
+}
+
+#omniChromeTabsBar .omni-lab-pill {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    border-color: #BFDBFE;
+}
+
+/* Dark Mode: Chrome Tab Bar & #omniTabHome */
+html.omni-dark #omniChromeTabsBar {
+    background-color: #0b1120 !important;
+    border-bottom-color: #1e293b !important;
+}
+
+html.omni-dark #omniTabHome {
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+}
+
+html.omni-dark #omniTabHome,
+html.omni-dark #omniTabHome span,
+html.omni-dark #omniTabHome * {
+    color: #f1f5f9 !important;
+}
+
+html.omni-dark #omniTabHome:hover {
+    background-color: #334155 !important;
+}
+
+html.omni-dark #omniTabHome .omni-lab-pill,
+html.omni-dark #omniTabHome span.bg-\[\#EFF6FF\] {
+    background-color: #1e3a8a !important;
+    color: #dbeafe !important;
+    border-color: #3b82f6 !important;
+}
+
+html.omni-dark #omniTabActive {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+html.omni-dark #omniTabActive span,
+html.omni-dark #omniTabActive svg {
+    color: #f8fafc !important;
+}
+
+/* Dark Mode: Top New Tool Button & Desk Dock */
+html.omni-dark #topNewToolBtn {
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+html.omni-dark #topNewToolBtn:hover {
+    background-color: #1e293b !important;
+}
+
+html.omni-dark #deskDockBtn {
+    background-color: #1e1b18 !important;
+    color: #fbbf24 !important;
+    border-color: #78350f !important;
+}
+
+/* Dark Mode: Header & Tool Dropdowns */
+html.omni-dark header {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+}
+
+html.omni-dark #headerToolMenuBtn:hover {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+html.omni-dark #headerToolDropdown,
+html.omni-dark #topNewToolDropdown,
+html.omni-dark #suiteMenuDropdown {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html.omni-dark #headerToolDropdown a,
+html.omni-dark #topNewToolDropdown a,
+html.omni-dark #suiteMenuDropdown a {
+    color: #cbd5e1 !important;
+}
+
+html.omni-dark #headerToolDropdown a:hover,
+html.omni-dark #topNewToolDropdown a:hover,
+html.omni-dark #suiteMenuDropdown a:hover {
+    background-color: #1e293b !important;
+    color: #ffffff !important;
+}
+
+html.omni-dark #headerToolDropdown summary:hover,
+html.omni-dark #topNewToolDropdown summary:hover {
+    background-color: #1e293b !important;
+}
+
+html.omni-dark #headerToolDropdown .nav-tool-badge,
+html.omni-dark #topNewToolDropdown .nav-tool-badge {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #cbd5e1 !important;
+}
+
+/* Print: Hide Chrome Bar & Navigation */
+@media print {
+    #omniChromeTabsBar,
+    #headerToolDropdown,
+    #topNewToolDropdown {
+        display: none !important;
+    }
+}
