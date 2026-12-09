@@ -188,12 +188,118 @@ body[data-omni-tool] p#mainSubtitle {
 
 /* Unified Left-Aligned FAQ Standard across all calculators */
 body[data-omni-tool] #faqSection,
-body[data-omni-tool] #faqSection h2,
-body[data-omni-tool] #faqSection #faqTitle,
+body[data-omni-tool] #faqSection *,
 body[data-omni-tool] #faqContainer,
-body[data-omni-tool] #faqContainer summary,
-body[data-omni-tool] #faqContainer details,
-body[data-omni-tool] #faqContainer details > div,
-body[data-omni-tool] #faqContainer p {
+body[data-omni-tool] #faqContainer * {
     text-align: left !important;
+}
+
+/* ==========================================================================
+   Unified Single-Source Language + Flag + Dark Mode Pill (100% Pixel-Identical)
+   ========================================================================== */
+.omni-unified-lang-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 34px !important;
+    padding: 0 8px 0 10px !important;
+    background-color: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 0px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+}
+
+html.omni-dark .omni-unified-lang-pill {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+.omni-unified-lang-trigger {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    height: 100% !important;
+    cursor: pointer !important;
+    user-select: none !important;
+}
+
+.omni-unified-lang-trigger svg[data-omni-flag] {
+    width: 18px !important;
+    height: 12px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    min-height: 12px !important;
+    max-height: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    border-radius: 0px !important;
+    flex-shrink: 0 !important;
+}
+
+.omni-unified-lang-code {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
+    line-height: 1 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+}
+
+html.omni-dark .omni-unified-lang-code {
+    color: #f1f5f9 !important;
+}
+
+.omni-unified-lang-select {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+.omni-unified-pill-sep {
+    width: 1px !important;
+    height: 16px !important;
+    background-color: #cbd5e1 !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+}
+
+html.omni-dark .omni-unified-pill-sep {
+    background-color: #334155 !important;
+}
+
+.omni-unified-dark-btn {
+    width: 26px !important;
+    height: 26px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0px !important;
+    color: #475569 !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+.omni-unified-dark-btn:hover {
+    background-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+html.omni-dark .omni-unified-dark-btn {
+    color: #e2e8f0 !important;
 }

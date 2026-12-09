@@ -391,6 +391,7 @@
         if (optIt && optIt.textContent !== 'ITA') optIt.textContent = 'ITA';
         const optEn = sel.querySelector('option[value="en"]');
         if (optEn && optEn.textContent !== 'USA') optEn.textContent = 'USA';
+        if (sel.closest('[data-omni-shell-pill]')) return;
         const wrap = sel.parentElement;
         if (wrap) {
           wrap.style.display = 'inline-flex';

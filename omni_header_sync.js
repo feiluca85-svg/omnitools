@@ -1,6 +1,12 @@
 /**
- * OmniTools Lab — Centralized Top Tab Bar, Header, Icon & Tool Switcher Engine
- * Single source of truth across ALL 54 IT & EN pages (hub, calculators, utilities).
+ * OmniTools Lab — Unified Single-Source Application Shell (OmniShell)
+ * Replaces per-page diverging copies of:
+ *   1. Desktop Top Chrome Tab Strip (#omniChromeTabsBar)
+ *   2. Desktop Calculator Header (<header>) + Language/Flag/Dark-Mode Pill
+ *   3. Mobile Dual-Tier Header (#omniMobileDualHeader)
+ *   4. Hub Language/Flag/Dark-Mode Pill (index.html & en/index.html)
+ *   5. Footer OMNITOOLS NETWORK 23-Tool Directory
+ *   6. Hero & FAQ Left-Aligned Layout Standard
  */
 (function () {
     'use strict';
@@ -8,11 +14,41 @@
     const TABS_KEY = 'omni_open_tabs_v1';
 
     const CATEGORIES = [
-        { key: 'building', label: 'OmniBuilding', dot: 'bg-orange-500', text: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500' },
-        { key: 'graph', label: 'OmniGraph', dot: 'bg-rose-600', text: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-600' },
-        { key: 'finance', label: 'OmniFinance', dot: 'bg-emerald-600', text: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-600' },
-        { key: 'food', label: 'OmniFood', dot: 'bg-orange-600', text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-600' }
+        {
+            key: 'building', label: 'OmniBuilding',
+            dot: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500',
+            pillCls: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+            helpCls: 'text-amber-900 bg-amber-50 hover:bg-amber-100 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800',
+            itNetTitle: 'OmniBuilding (7 Cantiere & Fabbricazione)',
+            enNetTitle: 'OmniBuilding (7 Construction & Fabrication)'
+        },
+        {
+            key: 'graph', label: 'OmniGraph',
+            dot: 'bg-rose-600', text: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-600',
+            pillCls: 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
+            helpCls: 'text-rose-900 bg-rose-50 hover:bg-rose-100 border-rose-300 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800',
+            itNetTitle: 'OmniGraph (6 Grafica & Stampa)',
+            enNetTitle: 'OmniGraph (6 Print & Prepress)'
+        },
+        {
+            key: 'finance', label: 'OmniFinance',
+            dot: 'bg-emerald-600', text: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-600',
+            pillCls: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+            helpCls: 'text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800',
+            itNetTitle: 'OmniFinance (6 Finanza & Business)',
+            enNetTitle: 'OmniFinance (6 Finance & Business)'
+        },
+        {
+            key: 'food', label: 'OmniFood',
+            dot: 'bg-orange-600', text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-600',
+            pillCls: 'bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
+            helpCls: 'text-orange-900 bg-orange-50 hover:bg-orange-100 border-orange-300 dark:bg-orange-950/60 dark:text-orange-200 dark:border-orange-800',
+            itNetTitle: 'OmniFood (4 FoodTech & Export)',
+            enNetTitle: 'OmniFood (4 FoodTech & Export Compliance)'
+        }
     ];
+
+    const CAT_BY_KEY = Object.fromEntries(CATEGORIES.map(c => [c.key, c]));
 
     const TOOLS = [
         // OmniBuilding (7)
@@ -184,9 +220,18 @@
 
     const TOOLS_BY_ID = Object.fromEntries(TOOLS.map(t => [t.id, t]));
 
+    // Single canonical SVG flags (18x12 sharp, crisp 1px subtle outline)
+    const FLAG_SVG_IT = '<svg data-omni-flag="1" data-omni-lang="it" width="18" height="12" viewBox="0 0 18 12" style="width:18px;height:12px;min-width:18px;display:block;border-radius:0px;box-shadow:0 0 0 1px rgba(15,23,42,0.15);" aria-hidden="true"><rect x="0" y="0" width="6" height="12" fill="#009246"/><rect x="6" y="0" width="6" height="12" fill="#FFFFFF"/><rect x="12" y="0" width="6" height="12" fill="#CE2B37"/></svg>';
+    const FLAG_SVG_EN = '<svg data-omni-flag="1" data-omni-lang="en" width="18" height="12" viewBox="0 0 18 12" style="width:18px;height:12px;min-width:18px;display:block;border-radius:0px;box-shadow:0 0 0 1px rgba(15,23,42,0.15);" aria-hidden="true"><rect width="18" height="12" fill="#FFFFFF"/><rect y="0" width="18" height="1.7" fill="#B22234"/><rect y="3.4" width="18" height="1.7" fill="#B22234"/><rect y="6.8" width="18" height="1.7" fill="#B22234"/><rect y="10.2" width="18" height="1.8" fill="#B22234"/><rect width="8.5" height="6.8" fill="#3C3B6E"/><circle cx="2.1" cy="1.9" r="0.65" fill="#FFFFFF"/><circle cx="4.25" cy="1.9" r="0.65" fill="#FFFFFF"/><circle cx="6.4" cy="1.9" r="0.65" fill="#FFFFFF"/><circle cx="3.2" cy="3.4" r="0.65" fill="#FFFFFF"/><circle cx="5.35" cy="3.4" r="0.65" fill="#FFFFFF"/><circle cx="2.1" cy="4.9" r="0.65" fill="#FFFFFF"/><circle cx="4.25" cy="4.9" r="0.65" fill="#FFFFFF"/><circle cx="6.4" cy="4.9" r="0.65" fill="#FFFFFF"/></svg>';
+
+    const SUN_SVG = '<svg width="15" height="15" style="width:15px;height:15px;" class="text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg width="15" height="15" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    const BRAND_LOGO_SVG = '<svg width="18" height="18" style="width:18px;height:18px;display:block;" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="13.2" stroke="#ffffff" stroke-width="3.4"/><path d="M 7.5 11.5 H 24.5 M 16 11.5 V 24.5" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="11.5" r="2.1" fill="#38bdf8"/></svg>';
+
     function detectContext() {
         const path = (window.location.pathname || '').replace(/\.html$/, '').replace(/\/+$/, '').toLowerCase() || '/';
-        const isEn = path === '/en' || path.startsWith('/en/');
+        const isEn = path === '/en' || path.startsWith('/en/') || (window.location.search || '').includes('lang=en');
         let current = null;
         for (const t of TOOLS) {
             if (path === t.itUrl || path === t.enUrl || path.endsWith('/' + t.id)) {
@@ -214,6 +259,34 @@
             localStorage.setItem(TABS_KEY, data);
             sessionStorage.setItem(TABS_KEY, data);
         } catch (e) {}
+    }
+
+    // Single canonical Flag + USA/ITA + Dark Mode Pill HTML
+    function buildLangThemePillHTML(isEn, isMobile) {
+        const selectId = isMobile ? 'langSelectMobile' : 'langSelect';
+        const labelId = isMobile ? 'langDisplayLabelMobile' : 'langDisplayLabel';
+        const darkBtnId = isMobile ? 'darkModeBtnMobile' : 'darkModeBtn';
+        const flagSvg = isEn ? FLAG_SVG_EN : FLAG_SVG_IT;
+        const labelTxt = isEn ? 'USA' : 'ITA';
+        const isDark = document.documentElement.classList.contains('omni-dark');
+        const themeIcon = isDark ? SUN_SVG : MOON_SVG;
+        const themeTitle = isEn ? 'Toggle Light/Dark Theme' : 'Cambia Tema Chiaro/Scuro';
+
+        return `<div data-omni-shell-pill="1" class="omni-unified-lang-pill">
+            <div class="omni-unified-lang-trigger" title="${isEn ? 'Switch Language / Market' : 'Cambia Lingua / Mercato'}">
+                ${flagSvg}
+                <span id="${labelId}" class="omni-unified-lang-code">${labelTxt}</span>
+                <svg width="11" height="11" style="width:11px;height:11px;opacity:0.6;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                <select id="${selectId}" data-lang-switcher onchange="if(window.changeLanguage) window.changeLanguage(this.value)" class="omni-unified-lang-select" aria-label="Language Selector">
+                    <option value="it"${!isEn ? ' selected' : ''}>ITA</option>
+                    <option value="en"${isEn ? ' selected' : ''}>USA</option>
+                </select>
+            </div>
+            <span class="omni-unified-pill-sep"></span>
+            <button type="button" id="${darkBtnId}" onclick="window.toggleDarkMode()" class="omni-unified-dark-btn" title="${themeTitle}" aria-label="${themeTitle}">
+                ${themeIcon}
+            </button>
+        </div>`;
     }
 
     function buildDropdownHTML(isEn, currentTool) {
@@ -259,154 +332,160 @@
         </div>${sections}`;
     }
 
+    // 1. Replace Desktop Top Chrome Tab Strip (#omniChromeTabsBar) completely
     function renderUnifiedChromeTabs() {
         const { isEn, current } = detectContext();
         let tabs = getStoredTabs();
-
         if (current && !tabs.includes(current.id)) {
             tabs.push(current.id);
             saveStoredTabs(tabs);
         }
 
-        const track = document.getElementById('omniChromeTabsTrack');
-        if (!track) return;
+        let bar = document.getElementById('omniChromeTabsBar');
+        if (!bar) return;
 
-        // Clean any previous dynamic or legacy active tabs
-        track.querySelectorAll('.omni-dyn-tab, #omniTabActive').forEach(el => el.remove());
-
-        // Style Home Tab consistently
-        const homeTab = document.getElementById('omniTabHome');
+        const homeUrl = isEn ? '/en/' : '/';
         const isHome = !current;
-        if (homeTab) {
-            homeTab.href = isEn ? '/en/' : '/';
-            homeTab.className = isHome
-                ? 'flex items-center gap-1.5 px-3 h-[34px] bg-[#FFFFFF] dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 font-bold border-t-2 border-blue-600 shrink-0 text-[12px] border-r border-slate-300 dark:border-slate-800 shadow-xs select-none group'
-                : 'flex items-center gap-1.5 px-3 h-[34px] bg-[#F8FAFC] dark:bg-[#0B1120] hover:bg-slate-100 dark:hover:bg-slate-800 text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white font-medium border-t-2 border-transparent transition shrink-0 text-[12px] border-r border-slate-200 dark:border-slate-800 select-none group';
-            homeTab.style.borderRadius = '0px';
-        }
+        const homeCls = isHome
+            ? 'flex items-center gap-1.5 px-3 h-[34px] bg-[#FFFFFF] dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 font-bold border-t-2 border-blue-600 shrink-0 text-[12px] border-r border-slate-300 dark:border-slate-800 shadow-xs select-none group'
+            : 'flex items-center gap-1.5 px-3 h-[34px] bg-[#F8FAFC] dark:bg-[#1e293b] hover:bg-slate-100 dark:hover:bg-slate-800 text-[#475569] dark:text-slate-200 font-medium border-t-2 border-transparent transition shrink-0 text-[12px] border-r border-slate-200 dark:border-slate-700 select-none group';
 
-        // Render every open tool tab uniformly across all 54 pages
-        tabs.forEach(id => {
+        const tabsHTML = tabs.map(id => {
             const tool = TOOLS_BY_ID[id];
-            if (!tool) return;
+            if (!tool) return '';
             const isActive = current && current.id === id;
             const targetUrl = isEn ? tool.enUrl : tool.itUrl;
             const name = isEn ? tool.enName : tool.itName;
-            const detachTitle = isEn ? 'Detach tab into floating window' : 'Stacca scheda in finestra mobile';
             const closeTitle = isEn ? 'Close tab' : 'Chiudi scheda';
+            const cls = isActive
+                ? 'omni-dyn-tab active-tab group flex items-center gap-2 px-3 h-[34px] text-[12px] border-t-2 border-r transition shrink-0 cursor-pointer bg-[#FFFFFF] dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 border-t-blue-600 border-r-slate-300 dark:border-r-slate-700 font-bold shadow-xs'
+                : 'omni-dyn-tab inactive-tab group flex items-center gap-2 px-3 h-[34px] text-[12px] border-t-2 border-r transition shrink-0 cursor-pointer bg-[#F8FAFC] dark:bg-[#1e293b] hover:bg-slate-100 dark:hover:bg-slate-700 text-[#475569] dark:text-slate-300 border-t-transparent border-r-slate-200 dark:border-r-slate-700 font-medium';
 
-            const tab = document.createElement('div');
-            tab.className = `omni-dyn-tab group flex items-center gap-2 px-3 h-[34px] text-[12px] border-t-2 border-r transition shrink-0 cursor-pointer ${
-                isActive
-                    ? 'bg-[#FFFFFF] dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 border-t-blue-600 border-r-slate-300 dark:border-r-slate-800 font-bold shadow-xs active-tab'
-                    : 'bg-[#F8FAFC] dark:bg-[#0B1120] hover:bg-slate-100 dark:hover:bg-slate-800 text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white border-t-transparent border-r-slate-200 dark:border-r-slate-800 font-medium inactive-tab'
-            }`;
-            tab.style.borderRadius = '0px';
-            if (isActive) tab.id = 'omniTabActive';
-
-            tab.innerHTML = `
+            return `<div${isActive ? ' id="omniTabActive"' : ''} class="${cls}" style="border-radius:0px;">
                 <a href="${targetUrl}" class="flex items-center gap-1.5 text-inherit no-underline pr-1">
-                    <span class="w-4 h-4 ${tool.color} text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${tool.svg}</svg></span>
-                    <span class="truncate max-w-[110px] sm:max-w-[140px]">${name}</span>
+                    <span class="w-4 h-4 ${tool.color} text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius:0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${tool.svg}</svg></span>
+                    <span class="truncate max-w-[120px] sm:max-w-[150px]">${name}</span>
                 </a>
-                <div class="flex items-center gap-0.5 ml-1 pl-1 border-l border-slate-200 dark:border-slate-700">
-                    ${typeof window.OmniMultiWindow !== 'undefined' ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.OmniMultiWindow.detachTool('${id}')" title="${detachTitle}" class="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-amber-500 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 transition cursor-pointer font-bold text-[11px]" style="border-radius: 0px;">↗</button>` : ''}
-                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab w-5 h-5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-rose-600 transition cursor-pointer" style="border-radius: 0px;" title="${closeTitle}">
-                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
+                <button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab ml-0.5 w-4 h-4 flex items-center justify-center text-slate-400 hover:text-white hover:bg-rose-600 transition cursor-pointer" style="border-radius:0px;" title="${closeTitle}">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>`;
+        }).join('');
+
+        bar.className = 'hidden md:flex bg-white dark:bg-[#0b1120] px-3 pt-2 pb-0 items-center justify-start border-b border-slate-200 dark:border-slate-800 text-xs select-none sticky top-0 z-50 shadow-xs no-print';
+        bar.innerHTML = `<div id="omniChromeTabsTrack" class="flex items-center gap-1 overflow-x-auto no-scrollbar w-full">
+            <a href="${homeUrl}" id="omniTabHome" class="${homeCls}" style="border-radius:0px;" title="${isEn ? 'Back to Home' : 'Torna alla Home'}">
+                <div class="w-[20px] h-[20px] bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-2xs shrink-0" style="border-radius:0px;width:20px;height:20px;">
+                    ${BRAND_LOGO_SVG}
                 </div>
-            `;
-            track.appendChild(tab);
-        });
+                <div class="flex items-center gap-1 leading-none shrink-0">
+                    <span class="font-jakarta font-black text-[12px] tracking-tight leading-none">Omni<span class="text-blue-600 dark:text-blue-400">Tools</span></span>
+                    <span class="omni-lab-pill text-[9px] font-jakarta font-extrabold uppercase tracking-wider px-1 py-0.2 border leading-none" style="border-radius:0px;">LAB</span>
+                </div>
+            </a>
+            ${tabsHTML}
+        </div>`;
     }
 
-    function syncHeader(isEn, currentTool) {
-        // Hide top-right DESK & New Tool controls across all pages
-        ['topDeskBtn', 'deskDockBtn', 'topNewToolBtn', 'topNewToolDropdown'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.style.display = 'none';
-        });
-        const topBar = document.getElementById('omniChromeTabsBar');
-        if (topBar && topBar.children.length > 1) {
-            const rightBox = topBar.lastElementChild;
-            if (rightBox && (rightBox.querySelector('#topDeskBtn, #deskDockBtn, #topNewToolBtn'))) {
-                rightBox.style.display = 'none';
-            }
-        }
-
-        if (!currentTool) return;
-        document.body.setAttribute('data-omni-tool', currentTool.id);
-        const header = document.querySelector('header.hidden.md\\:flex, header');
-        if (!header) return;
-
-        // 1. Ensure #headerToolMenuBtn exists on desktop header
-        let btn = document.getElementById('headerToolMenuBtn');
-        if (!btn) {
-            const leftContainer = header.querySelector('.flex.items-center.gap-2\\.5');
-            if (leftContainer) {
-                const iconBox = leftContainer.querySelector('div.w-8, div.w-7');
-                const titleSpan = leftContainer.querySelector('span.font-bold');
-                if (iconBox && titleSpan) {
-                    const wrapper = document.createElement('div');
-                    wrapper.className = 'relative';
-                    btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.id = 'headerToolMenuBtn';
-                    btn.setAttribute('onclick', 'toggleHeaderToolMenu(event)');
-                    btn.className = 'flex items-center gap-2 px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer select-none border border-transparent hover:border-slate-300 dark:hover:border-slate-700';
-                    btn.style.borderRadius = '0px';
-                    btn.title = isEn ? 'Switch suite calculator' : 'Cambia calcolatore suite';
-
-                    iconBox.className = `w-7 h-7 ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1 shadow-2xs`;
-                    btn.appendChild(iconBox);
-                    btn.appendChild(titleSpan);
-
-                    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                    chevron.setAttribute('id', 'headerToolMenuChevron');
-                    chevron.setAttribute('class', 'w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-150 shrink-0');
-                    chevron.setAttribute('fill', 'none');
-                    chevron.setAttribute('stroke', 'currentColor');
-                    chevron.setAttribute('stroke-width', '2.5');
-                    chevron.setAttribute('viewBox', '0 0 24 24');
-                    chevron.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>';
-                    btn.appendChild(chevron);
-
-                    const drop = document.createElement('div');
-                    drop.id = 'headerToolDropdown';
-                    drop.className = 'hidden absolute left-0 mt-1 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[80vh] overflow-y-auto';
-                    drop.style.borderRadius = '0px';
-
-                    wrapper.appendChild(btn);
-                    wrapper.appendChild(drop);
-                    leftContainer.insertBefore(wrapper, leftContainer.firstChild);
+    // 2. Replace Desktop <header> & Mobile #omniMobileDualHeader from ONE single template
+    function mountUnifiedHeaders(isEn, currentTool) {
+        // On Hub / Non-calculator pages: still replace the lang/theme pill so the flag & USA/ITA pill is 100% identical!
+        if (!currentTool) {
+            document.querySelectorAll('#langSelect, #langSelectMobile').forEach((sel) => {
+                const isMob = sel.id === 'langSelectMobile';
+                const pillContainer = sel.closest('.omni-lang-theme-pill') || (sel.parentElement && sel.parentElement.parentElement);
+                if (pillContainer && !pillContainer.hasAttribute('data-omni-shell-pill')) {
+                    pillContainer.outerHTML = buildLangThemePillHTML(isEn, isMob);
                 }
-            }
+            });
+            return;
         }
 
-        // 2. Always sync the tool-specific SVG icon, division color, and canonical title
-        if (btn) {
-            const iconBox = btn.querySelector('div.w-7, div.w-8');
-            if (iconBox) {
-                iconBox.className = `w-7 h-7 ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1 shadow-2xs`;
-                iconBox.style.borderRadius = '0px';
-            }
-            const svgEl = btn.querySelector('div svg');
-            if (svgEl) {
-                svgEl.innerHTML = currentTool.svg;
-            }
-            const titleEl = btn.querySelector('span.font-bold');
-            if (titleEl) {
-                titleEl.textContent = isEn ? currentTool.enName : currentTool.itName;
-            }
+        document.body.setAttribute('data-omni-tool', currentTool.id);
+        const cat = CAT_BY_KEY[currentTool.cat] || CATEGORIES[0];
+        const toolName = isEn ? currentTool.enName : currentTool.itName;
+        const toolBadge = isEn ? currentTool.enBadge : currentTool.itBadge;
+        const helpLabel = isEn ? 'Guide' : 'Guida';
+        const homeUrl = isEn ? '/en/' : '/';
+        const dropHTML = buildDropdownHTML(isEn, currentTool);
+
+        // A. Desktop <header>
+        const oldHeader = document.querySelector('header');
+        if (oldHeader) {
+            const newHeaderHTML = `<header id="omniUnifiedDesktopHeader" class="hidden md:flex no-print bg-white dark:bg-[#0f172a] border-b border-[#E2E8F0] dark:border-slate-800 sticky top-[42px] z-40 h-[64px] items-center" style="border-radius:0px;">
+                <div class="max-w-5xl mx-auto px-3 sm:px-6 w-full flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="relative">
+                            <button type="button" id="headerToolMenuBtn" onclick="window.toggleHeaderToolMenu(event)" class="flex items-center gap-2 px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer select-none border border-transparent hover:border-slate-300 dark:hover:border-slate-700" style="border-radius:0px;" title="${isEn ? 'Switch suite calculator' : 'Cambia calcolatore suite'}">
+                                <div class="w-7 h-7 ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1 shadow-2xs" style="border-radius:0px;">
+                                    <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${currentTool.svg}</svg>
+                                </div>
+                                <span class="text-[16px] font-bold text-[#0F172A] dark:text-slate-100 truncate tracking-tight">${toolName}</span>
+                                <svg id="headerToolMenuChevron" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            <div id="headerToolDropdown" class="hidden absolute left-0 mt-1 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[80vh] overflow-y-auto" style="border-radius:0px;">
+                                ${dropHTML}
+                            </div>
+                        </div>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-0.5 border ${cat.pillCls} shrink-0" style="border-radius:0px;">${toolBadge}</span>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="headerHelpBtn" onclick="if(window.openHelpDrawer) window.openHelpDrawer()" class="no-print inline-flex items-center justify-center gap-1.5 h-[34px] px-3 text-xs font-semibold border ${cat.helpCls} transition cursor-pointer shrink-0" style="border-radius:0px;" title="${isEn ? 'Quick Guide & Formulas' : 'Guida Rapida & Formule'}">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            <span id="headerHelpText" class="text-[12px] font-semibold">${helpLabel}</span>
+                        </button>
+                        ${buildLangThemePillHTML(isEn, false)}
+                    </div>
+                </div>
+            </header>`;
+            oldHeader.outerHTML = newHeaderHTML;
         }
 
-        // 3. Always populate/sync #headerToolDropdown with all 23 tools
-        const drop = document.getElementById('headerToolDropdown');
-        if (drop) {
-            drop.innerHTML = buildDropdownHTML(isEn, currentTool);
+        // B. Mobile Dual-Tier Header (#omniMobileDualHeader)
+        const oldMobile = document.getElementById('omniMobileDualHeader');
+        if (oldMobile) {
+            const newMobileHTML = `<div id="omniMobileDualHeader" class="md:hidden no-print sticky top-0 z-50 bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 shadow-xs" style="border-radius:0px;">
+                <div class="mobile-tier-1 px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 select-none">
+                    <a href="${homeUrl}" class="flex items-center gap-2 group select-none cursor-pointer shrink-0" title="OmniTools Lab">
+                        <div class="w-[34px] h-[34px] bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-xs p-1.5 shrink-0" style="border-radius:0px;">
+                            ${BRAND_LOGO_SVG}
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <div class="flex items-center gap-1 leading-none">
+                                <span class="font-jakarta font-black text-[15px] text-slate-900 dark:text-white tracking-tight leading-none">Omni<span class="text-blue-600 dark:text-blue-400">Tools</span></span>
+                                <span class="omni-lab-pill text-[9px] font-jakarta font-extrabold uppercase tracking-wider px-1 py-0.5 border leading-none" style="border-radius:0px;">LAB</span>
+                            </div>
+                            <span class="text-[9px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5">Precision Utilities Suite</span>
+                        </div>
+                    </a>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${buildLangThemePillHTML(isEn, true)}
+                    </div>
+                </div>
+                <div class="mobile-tier-2 bg-white dark:bg-[#0f172a] px-3 py-1.5 flex items-center justify-between">
+                    <div class="relative flex items-center min-w-0">
+                        <button type="button" id="mobileHeaderToolMenuBtn" onclick="window.toggleMobileHeaderToolMenu(event)" class="flex items-center gap-2 px-1.5 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer select-none border border-transparent" style="border-radius:0px;">
+                            <div class="w-6 h-6 ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1" style="border-radius:0px;">
+                                <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${currentTool.svg}</svg>
+                            </div>
+                            <span class="text-[14px] font-bold text-slate-900 dark:text-slate-100 truncate">${toolName}</span>
+                            <svg id="mobileHeaderToolMenuChevron" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div id="mobileHeaderToolDropdown" class="hidden absolute left-0 top-full mt-1 w-72 max-w-[88vw] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[75vh] overflow-y-auto" style="border-radius:0px;">
+                            ${dropHTML}
+                        </div>
+                    </div>
+                    <button type="button" onclick="if(window.openHelpDrawer) window.openHelpDrawer()" class="inline-flex items-center gap-1 h-[30px] px-2.5 text-[11px] font-semibold border ${cat.helpCls} cursor-pointer shrink-0" style="border-radius:0px;">
+                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span>${helpLabel}</span>
+                    </button>
+                </div>
+            </div>`;
+            oldMobile.outerHTML = newMobileHTML;
         }
 
-        // 4. Enforce left-aligned hero (like MortgageCalc) on all calculator pages
+        // C. Normalize Hero alignment on all calculators
         const h1 = document.querySelector('main h1, h1#heroTitle, h1#mainTitle');
         if (h1) {
             const heroWrap = h1.closest('.text-center');
@@ -424,6 +503,7 @@
         }
     }
 
+    // 3. Replace ALL 4 Divisions inside Footer OMNITOOLS NETWORK box with ONE canonical 23-tool directory
     function syncNetworkFooter(isEn) {
         const netSub = document.getElementById('footerNetSub');
         if (netSub) {
@@ -431,22 +511,30 @@
                 ? `${TOOLS.length} Free Tools • Precision Utilities Suite`
                 : `${TOOLS.length} Strumenti Gratuiti • Precision Utilities Suite`;
         }
-        const catBuild = document.getElementById('footerCatBuilding');
-        if (catBuild) {
-            const buildTools = TOOLS.filter(t => t.cat === 'building');
-            catBuild.textContent = isEn
-                ? `OmniBuilding (${buildTools.length} Construction & Fabrication)`
-                : `OmniBuilding (${buildTools.length} Cantiere & Fabbricazione)`;
-            const details = catBuild.closest('details');
+
+        const catMap = [
+            { id: 'footerCatBuilding', key: 'building' },
+            { id: 'footerCatGraph', key: 'graph' },
+            { id: 'footerCatFinance', key: 'finance' },
+            { id: 'footerCatFood', key: 'food' }
+        ];
+        const openLabel = isEn ? 'Open →' : 'Apri →';
+
+        catMap.forEach(({ id, key }) => {
+            const span = document.getElementById(id);
+            if (!span) return;
+            const cat = CAT_BY_KEY[key];
+            const catTools = TOOLS.filter(t => t.cat === key);
+            span.textContent = isEn ? cat.enNetTitle : cat.itNetTitle;
+            const details = span.closest('details');
             const grid = details ? details.querySelector('div.grid') : null;
             if (grid) {
-                const openLabel = isEn ? 'Open →' : 'Apri →';
-                grid.innerHTML = buildTools.map(t => {
+                grid.innerHTML = catTools.map(t => {
                     const url = isEn ? t.enUrl : t.itUrl;
                     const name = isEn ? t.enName : t.itName;
                     const sub = isEn ? t.enBadge : t.itBadge;
                     return `<a href="${url}" onclick="if(window.openToolInTab) window.openToolInTab('${t.id}');" class="p-2 sm:p-2.5 rounded-none bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-500 flex items-center justify-between transition group">
-                        <div class="flex items-center gap-2 min-w-0 pr-1"><span class="w-4 h-4 ${t.color} text-white flex items-center justify-center p-0.5 shrink-0 rounded-none" style="border-radius: 0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${t.svg}</svg></span><div class="min-w-0">
+                        <div class="flex items-center gap-2 min-w-0 pr-1"><span class="w-4 h-4 ${t.color} text-white flex items-center justify-center p-0.5 shrink-0 rounded-none" style="border-radius:0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${t.svg}</svg></span><div class="min-w-0">
                             <span class="font-bold text-slate-200 group-hover:text-white text-[11px] block truncate">${name}</span>
                             <span class="text-[9px] text-slate-400 group-hover:text-slate-300 block truncate">${sub}</span>
                         </div></div>
@@ -454,10 +542,34 @@
                     </a>`;
                 }).join('');
             }
-        }
+        });
     }
 
-    // Unified global tab functions (override legacy per-page inline versions)
+    // Unified Dark Mode controller across all pages
+    function syncDarkButtons(isDark) {
+        ['darkModeBtn', 'darkModeBtnMobile'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+        });
+    }
+
+    const origApplyDark = window.applyDark;
+    window.applyDark = function (on) {
+        document.documentElement.classList.toggle('omni-dark', !!on);
+        syncDarkButtons(!!on);
+        if (typeof origApplyDark === 'function' && origApplyDark !== window.applyDark) {
+            try { origApplyDark(on); } catch (e) {}
+            syncDarkButtons(!!on);
+        }
+    };
+
+    window.toggleDarkMode = function () {
+        const next = !document.documentElement.classList.contains('omni-dark');
+        try { localStorage.setItem('omnitools_dark', next ? '1' : '0'); } catch (e) {}
+        window.applyDark(next);
+    };
+
+    // Unified global tab functions
     window.openToolInTab = function (toolId, targetUrl) {
         const tabs = getStoredTabs();
         if (toolId && TOOLS_BY_ID[toolId] && !tabs.includes(toolId)) {
@@ -497,49 +609,56 @@
         if (chev) chev.classList.toggle('rotate-180', isHidden);
     };
 
-    window.toggleTopNewToolMenu = function (e) {
+    window.toggleMobileHeaderToolMenu = function (e) {
         if (e) e.stopPropagation();
-        const drop = document.getElementById('topNewToolDropdown');
+        const drop = document.getElementById('mobileHeaderToolDropdown');
+        const chev = document.getElementById('mobileHeaderToolMenuChevron');
         if (!drop) return;
-        drop.classList.toggle('hidden');
+        const isHidden = drop.classList.contains('hidden');
+        drop.classList.toggle('hidden', !isHidden);
+        if (chev) chev.classList.toggle('rotate-180', isHidden);
     };
 
     document.addEventListener('click', function (e) {
-        const drop = document.getElementById('headerToolDropdown');
-        const btn = document.getElementById('headerToolMenuBtn');
-        const chev = document.getElementById('headerToolMenuChevron');
-        if (drop && !drop.classList.contains('hidden')) {
-            if (!drop.contains(e.target) && (!btn || !btn.contains(e.target))) {
-                drop.classList.add('hidden');
-                if (chev) chev.classList.remove('rotate-180');
+        [
+            ['headerToolDropdown', 'headerToolMenuBtn', 'headerToolMenuChevron'],
+            ['mobileHeaderToolDropdown', 'mobileHeaderToolMenuBtn', 'mobileHeaderToolMenuChevron']
+        ].forEach(([dropId, btnId, chevId]) => {
+            const drop = document.getElementById(dropId);
+            const btn = document.getElementById(btnId);
+            const chev = document.getElementById(chevId);
+            if (drop && !drop.classList.contains('hidden')) {
+                if (!drop.contains(e.target) && (!btn || !btn.contains(e.target))) {
+                    drop.classList.add('hidden');
+                    if (chev) chev.classList.remove('rotate-180');
+                }
             }
-        }
-        const topDrop = document.getElementById('topNewToolDropdown');
-        const topBtn = document.getElementById('topNewToolBtn');
-        if (topDrop && !topDrop.classList.contains('hidden')) {
-            if (!topDrop.contains(e.target) && (!topBtn || !topBtn.contains(e.target))) {
-                topDrop.classList.add('hidden');
-            }
-        }
+        });
     });
 
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
-            const drop = document.getElementById('headerToolDropdown');
-            const chev = document.getElementById('headerToolMenuChevron');
-            const topDrop = document.getElementById('topNewToolDropdown');
-            if (drop) drop.classList.add('hidden');
-            if (chev) chev.classList.remove('rotate-180');
-            if (topDrop) topDrop.classList.add('hidden');
+            ['headerToolDropdown', 'mobileHeaderToolDropdown'].forEach(id => {
+                const d = document.getElementById(id);
+                if (d) d.classList.add('hidden');
+            });
+            ['headerToolMenuChevron', 'mobileHeaderToolMenuChevron'].forEach(id => {
+                const c = document.getElementById(id);
+                if (c) c.classList.remove('rotate-180');
+            });
         }
     });
 
     function init() {
         const { isEn, current } = detectContext();
-        syncHeader(isEn, current);
+        mountUnifiedHeaders(isEn, current);
         renderUnifiedChromeTabs();
         syncNetworkFooter(isEn);
-        setTimeout(() => syncNetworkFooter(isEn), 60);
+        syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
+        setTimeout(() => {
+            syncNetworkFooter(isEn);
+            syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
+        }, 80);
     }
 
     if (document.readyState === 'loading') {
