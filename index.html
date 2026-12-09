@@ -52,6 +52,11 @@
     },
     {
       "@type": "WebApplication",
+      "name": "CalcestruzzoPro",
+      "url": "https://www.omnitoolslab.com/calcestruzzo"
+    },
+    {
+      "@type": "WebApplication",
       "name": "RampaFacile",
       "url": "https://www.omnitoolslab.com/rampe"
     },
@@ -1448,7 +1453,7 @@
                     <details class="group/cat" data-cat="building">
     <summary class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-600 flex items-center gap-1 justify-between w-full py-1.5 px-2 rounded-none hover:bg-slate-50 cursor-pointer list-none select-none [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> <span id="topDropBuildingTitle">OmniBuilding (6)</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> <span id="topDropBuildingTitle">OmniBuilding (7)</span>
                         </span>
         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-150 group-open/cat:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </summary>
@@ -1499,6 +1504,14 @@
                     <span class="nav-tool-name font-bold">PiastrellaFacile</span>
                 </div>
                 <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Superfici & Posa</span>
+            </a>
+
+            <a href="/calcestruzzo" data-nav-tool-id="calcestruzzo" class="flex items-center justify-between p-2 rounded-none text-xs transition text-slate-700 hover:bg-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-none bg-orange-500 text-white flex items-center justify-center p-0.5 shrink-0"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></span>
+                    <span class="nav-tool-name font-bold">CalcestruzzoPro</span>
+                </div>
+                <span class="nav-tool-badge text-[9px] uppercase px-1.5 py-0.5 rounded-none bg-black/10 font-mono font-bold">Volume m³</span>
             </a>
     </div>
 </details>
@@ -1933,6 +1946,29 @@
                         </div>
 
                         <!-- Action Link -->
+                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Apri calcolatore</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </a>
+
+                    <!-- TOOL: CalcestruzzoPro -->
+                    <a id="toolCard_calcestruzzo" data-slug="calcestruzzo" data-division="building" data-priority="2" href="/calcestruzzo" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('calcestruzzo');" style="border-radius: 0px;" data-tags="calcestruzzo cemento m3 metri cubi sacchi 25 kg 40 kg soletta platea cordolo plinto getto betoniera">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+                                </div>
+                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border badge-building bg-amber-50 text-amber-800 border-amber-200" style="border-radius: 0px;">VOLUME &amp; SACCHI</span>
+                            </div>
+                            <div>
+                                <h3 id="toolCalcestruzzoTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">CalcestruzzoPro</h3>
+                            </div>
+                            <p id="toolCalcestruzzoDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
+                                Stima geometrica di metri cubi (m³), litri e sacchi premiscelati da 25 kg o 40 kg per solette, cordoli e plinti cilindrici con margine di sfrido.
+                            </p>
+                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Soletta • Cordolo • Plinto</div>
+                        </div>
                         <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
                             <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Apri calcolatore</span>
                             <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -2878,6 +2914,7 @@
                             <li><a href="/tetto" onclick="if(window.openToolInTab) window.openToolInTab('tetto');" class="group flex items-center justify-between text-[13px] text-slate-600 dark:text-slate-400 hover:text-[#D97706] dark:hover:text-[#F59E0B] transition-colors py-0.5"><span>TettoFacile</span><span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px]">→</span></a></li>
                             <li><a href="/taglio" onclick="if(window.openToolInTab) window.openToolInTab('taglio');" class="group flex items-center justify-between text-[13px] text-slate-600 dark:text-slate-400 hover:text-[#D97706] dark:hover:text-[#F59E0B] transition-colors py-0.5"><span>TaglioOttimo</span><span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px]">→</span></a></li>
                             <li><a href="/piastrelle" onclick="if(window.openToolInTab) window.openToolInTab('piastrelle');" class="group flex items-center justify-between text-[13px] text-slate-600 dark:text-slate-400 hover:text-[#D97706] dark:hover:text-[#F59E0B] transition-colors py-0.5"><span>PiastrellaFacile</span><span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px]">→</span></a></li>
+                            <li><a href="/calcestruzzo" onclick="if(window.openToolInTab) window.openToolInTab('calcestruzzo');" class="group flex items-center justify-between text-[13px] text-slate-600 dark:text-slate-400 hover:text-[#D97706] dark:hover:text-[#F59E0B] transition-colors py-0.5"><span>CalcestruzzoPro</span><span class="opacity-0 group-hover:opacity-100 transition-opacity text-[11px]">→</span></a></li>
                         </ul>
                     </div>
 
@@ -3030,6 +3067,7 @@
                                 <li><a href="/tetto" onclick="if(window.openToolInTab) window.openToolInTab('tetto');" class="text-[12.5px] text-slate-600 dark:text-slate-400 hover:text-[#D97706] block py-0.5">TettoFacile</a></li>
                                 <li><a href="/taglio" onclick="if(window.openToolInTab) window.openToolInTab('taglio');" class="text-[12.5px] text-slate-600 dark:text-slate-400 hover:text-[#D97706] block py-0.5">TaglioOttimo</a></li>
                                 <li><a href="/piastrelle" onclick="if(window.openToolInTab) window.openToolInTab('piastrelle');" class="text-[12.5px] text-slate-600 dark:text-slate-400 hover:text-[#D97706] block py-0.5">PiastrellaFacile</a></li>
+                                <li><a href="/calcestruzzo" onclick="if(window.openToolInTab) window.openToolInTab('calcestruzzo');" class="text-[12.5px] text-slate-600 dark:text-slate-400 hover:text-[#D97706] block py-0.5">CalcestruzzoPro</a></li>
                             </ul>
                         </div>
 
@@ -4037,6 +4075,7 @@ document.addEventListener('click', (e) => {
         'tetto': { name: 'TettoFacile', url: '/tetto', url_en: '/en/roof-pitch-calculator', color: 'bg-amber-500' },
         'taglio': { name: 'TaglioOttimo', url: '/taglio', url_en: '/en/cut-list-optimizer', color: 'bg-amber-500' },
         'piastrelle': { name: 'PiastrellaFacile', url: '/piastrelle', url_en: '/en/tile-grout-calculator', color: 'bg-amber-500' },
+        'calcestruzzo': { name: 'CalcestruzzoPro', url: '/calcestruzzo', url_en: '/en/concrete-calculator', color: 'bg-amber-500' },
         'dorso': { name: 'DorsoFacile', url: '/dorso', url_en: '/en/book-spine-calculator', color: 'bg-rose-700' },
         'dpi': { name: 'Risoluzione', url: '/dpi', url_en: '/en/print-resolution-calculator', color: 'bg-rose-700' },
         'tinta': { name: 'TintaPerfetta', url: '/tinta', url_en: '/en/pantone-ink-mixing-calculator', color: 'bg-rose-700' },
@@ -4062,6 +4101,7 @@ document.addEventListener('click', (e) => {
         'tetto': 'tetto', 'roof-pitch-calculator': 'tetto',
         'taglio': 'taglio', 'cut-list-optimizer': 'taglio',
         'piastrelle': 'piastrelle', 'tile-grout-calculator': 'piastrelle',
+        'calcestruzzo': 'calcestruzzo', 'concrete-calculator': 'calcestruzzo',
         'dorso': 'dorso', 'book-spine-calculator': 'dorso',
         'dpi': 'dpi', 'print-resolution-calculator': 'dpi',
         'tinta': 'tinta', 'pantone-ink-mixing-calculator': 'tinta',

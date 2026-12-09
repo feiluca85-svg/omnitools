@@ -8,6 +8,7 @@
     else if (pathname.includes('tetto') || pathname.includes('roof')) toolId = 'tetto';
     else if (pathname.includes('taglio') || pathname.includes('cut-list')) toolId = 'taglio';
     else if (pathname.includes('piastrelle') || pathname.includes('tile')) toolId = 'piastrelle';
+    else if (pathname.includes('calcestruzzo') || pathname.includes('concrete')) toolId = 'calcestruzzo';
     else if (pathname.includes('dorso') || pathname.includes('book-spine')) toolId = 'dorso';
     else if (pathname.includes('dpi')) toolId = 'dpi';
     else if (pathname.includes('tinta') || pathname.includes('paint')) toolId = 'tinta';
@@ -351,6 +352,54 @@
                             <li><strong>Waste Allowance:</strong> +10% for straight layout, +15% for diagonal or herringbone patterns.</li>
                             <li><strong>Mortar & Grout Bags:</strong> automatic consumption in kg based on joint width.</li>
                         </ol>
+                    </div>
+                `
+            }
+        },
+        calcestruzzo: {
+            themeColor: 'amber',
+            it: {
+                btn: 'Guida',
+                title: 'Guida Rapida — CalcestruzzoPro',
+                subtitle: 'Volume Geometrico m³ e Sacchi 25 kg / 40 kg',
+                faqBtn: '↓ Vai alle FAQ complete',
+                closeBtn: 'Chiudi',
+                html: `
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">1. Calcolo Volume in 3 Passi</h3>
+                        <ol class="list-decimal pl-4 space-y-1.5">
+                            <li><strong>Scegli geometria:</strong> Soletta / Platea, Cordolo / Trave, oppure Plinto Cilindrico.</li>
+                            <li><strong>Inserisci le misure:</strong> usa m/cm (o passa a ft/in) e imposta lo sfrido (+10% consigliato per irregolarità di scavo).</li>
+                            <li><strong>Scegli il sacco:</strong> confronta sacchi da 25 kg (~13 L) e 40 kg (~21 L) o valuta l'autobetoniera sopra 1.2 m³.</li>
+                        </ol>
+                        <div class="p-3 bg-amber-50 border border-amber-200 text-xs font-mono space-y-1">
+                            <div><strong>Soletta / Cordolo:</strong> V = L × W × H</div>
+                            <div><strong>Plinto Cilindrico:</strong> V = π × (D / 2)² × H</div>
+                        </div>
+                        <p class="text-[11px] text-rose-700 font-semibold">Nota: stima puramente geometrica. Non sostituisce il progetto strutturale (NTC 2018) né la verifica delle armature.</p>
+                    </div>
+                `
+            },
+            en: {
+                btn: 'Guide',
+                title: 'Quick Guide — ConcreteCalc Pro',
+                subtitle: 'Cubic Yards, Cubic Feet & 80 lb / 60 lb Bags',
+                faqBtn: '↓ Jump to full FAQ',
+                closeBtn: 'Close',
+                html: `
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">1. Estimate Volume in 3 Steps</h3>
+                        <ol class="list-decimal pl-4 space-y-1.5">
+                            <li><strong>Pick shape:</strong> Slab / Patio, Footing / Curb, or Sonotube / Round Column.</li>
+                            <li><strong>Enter dimensions:</strong> US (ft / in) default or Metric (m / cm), with +10% waste allowance for uneven sub-grade.</li>
+                            <li><strong>Select bag size:</strong> 80 lb (~0.60 cu ft), 60 lb (~0.45 cu ft), or 50 lb (~0.375 cu ft); consider ready-mix above 1.5 yd³.</li>
+                        </ol>
+                        <div class="p-3 bg-amber-50 border border-amber-200 text-xs font-mono space-y-1">
+                            <div><strong>Slab / Footing:</strong> V (cu ft) = L × W × H</div>
+                            <div><strong>Sonotube:</strong> V (cu ft) = π × (D / 2)² × Depth</div>
+                            <div><strong>Cubic Yards:</strong> yd³ = cu ft / 27</div>
+                        </div>
+                        <p class="text-[11px] text-rose-700 font-semibold">Notice: geometric volume estimate only. Not structural ACI 318 design or IBC/IRC code approval.</p>
                     </div>
                 `
             }

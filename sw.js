@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omnitools-suite-v20';
+const CACHE_NAME = 'omnitools-suite-v21';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './scale.html',
   './tetto.html',
   './piastrelle.html',
+  './calcestruzzo.html',
   './tubi.html',
   './taglio.html',
   './dorso.html',
@@ -29,6 +30,7 @@ const ASSETS = [
   './en/stair-calculator.html',
   './en/roof-pitch-calculator.html',
   './en/tile-grout-calculator.html',
+  './en/concrete-calculator.html',
   './en/pipe-slope-calculator.html',
   './en/cut-list-optimizer.html',
   './en/book-spine-calculator.html',

@@ -171,6 +171,8 @@
     '/taglio.html': '/en/cut-list-optimizer',
     '/piastrelle': '/en/tile-grout-calculator',
     '/piastrelle.html': '/en/tile-grout-calculator',
+    '/calcestruzzo': '/en/concrete-calculator',
+    '/calcestruzzo.html': '/en/concrete-calculator',
     '/mutuo': '/en/mortgage-loan-amortization-calculator',
     '/mutuo.html': '/en/mortgage-loan-amortization-calculator',
     '/pac': '/en/compound-interest-calculator',
