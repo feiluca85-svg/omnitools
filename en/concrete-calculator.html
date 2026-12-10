@@ -1887,7 +1887,7 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
             <div class="p-3 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800/70 rounded-none flex items-start gap-2.5 text-[11px] text-amber-950 dark:text-amber-200">
                 <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <div>
-                    <strong>Geometric volume estimate only:</strong> this tool computes theoretical volume and bag counts only. It does <strong>not</strong> size rebar, soil bearing capacity, frost depth, or structural PSI mix design. Verify all structural specs with a licensed engineer (PE) or local inspector before pouring.
+                    <strong>Geometric volume estimate only — Use at your sole risk:</strong> this calculator provides theoretical geometric volume and approximate bag counts only. It does <strong>not</strong> constitute structural engineering, rebar/reinforcement sizing, soil bearing or frost-depth analysis, PSI mix design, or ACI 318 / IBC / IRC code compliance. OmniTools Lab assumes <strong>zero liability</strong> for structural failure, property damage, personal injury, over-ordering, or code violations. Always verify all specifications with a licensed Professional Engineer (PE) or local building inspector before pouring.
                 </div>
             </div>
 
@@ -2065,32 +2065,59 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
             </div>
 
             <!-- FAQ Section -->
-            <div id="faqSection" class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 no-print">
-                <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">Frequently Asked Questions on Concrete Yards &amp; Bags</h2>
-                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm">
+            <div id="faqSection" class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 no-print text-left">
+                <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight text-left">Frequently Asked Questions on Concrete Yards &amp; Bags</h2>
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
                         <span>How many 80 lb or 60 lb bags of concrete make 1 cubic yard?</span>
                         <span class="text-amber-600 font-bold">+</span>
                     </summary>
-                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs">
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
                         One cubic yard equals <strong>27 cubic feet</strong>. An 80 lb bag yields about 0.60 cu ft, so 1 cubic yard requires <strong>45 bags (80 lb)</strong>. A 60 lb bag yields about 0.45 cu ft, requiring <strong>60 bags (60 lb)</strong> per cubic yard. Above 1.5 cubic yards, ordering a ready-mix truck is usually faster and more cost-effective.
                     </p>
                 </details>
-                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm">
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
+                        <span>How many bags of concrete for a 10×10 or 12×12 slab (4 inches thick)?</span>
+                        <span class="text-amber-600 font-bold">+</span>
+                    </summary>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
+                        A <strong>10×10 ft slab at 4 inches</strong> thick equals 1.23 yd³ net (~1.36 yd³ with +10% waste), which takes about <strong>61 bags of 80 lb</strong> concrete. A <strong>12×12 ft slab at 4 inches</strong> equals 1.78 yd³ net (~1.96 yd³ with +10% waste), or roughly <strong>88 bags of 80 lb</strong>.
+                    </p>
+                </details>
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
+                        <span>How much does 1 cubic yard of concrete weigh?</span>
+                        <span class="text-amber-600 font-bold">+</span>
+                    </summary>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
+                        Standard normal-weight wet concrete weighs roughly <strong>4,050 lb (about 2.02 US tons) per cubic yard</strong> (~150 lb per cubic foot, or 2,400 kg/m³). Always check truckload weight limits and driveway access before scheduling delivery.
+                    </p>
+                </details>
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
+                        <span>When should I order a ready-mix truck instead of mixing bags?</span>
+                        <span class="text-amber-600 font-bold">+</span>
+                    </summary>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
+                        Most contractors switch from bagged concrete to a <strong>ready-mix truck</strong> around <strong>1.5 to 2.0 cubic yards</strong> (68–90 bags of 80 lb). Hand-mixing more than 50–60 bags risks uneven curing and cold joints between batches.
+                    </p>
+                </details>
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
                         <span>Why add a +10% waste allowance to concrete estimates?</span>
                         <span class="text-amber-600 font-bold">+</span>
                     </summary>
-                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs">
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
                         Excavated sub-grades are rarely laser-flat, forms can bow slightly under wet concrete pressure, and material sticks inside wheelbarrows or chutes. A 10% buffer prevents running short mid-pour and creating cold joints.
                     </p>
                 </details>
-                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm">
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
                         <span>How do I calculate Sonotube concrete volume?</span>
                         <span class="text-amber-600 font-bold">+</span>
                     </summary>
-                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs">
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
                         Use the cylinder formula <code>V = π × (Diameter / 2)² × Depth</code>, converting diameter from inches to feet before multiplying by column depth in feet, then divide cubic feet by 27 for cubic yards. Select the <strong>Sonotube / Column</strong> tab above to compute multiple piers at once.
                     </p>
                 </details>

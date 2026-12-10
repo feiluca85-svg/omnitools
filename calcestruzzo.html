@@ -1834,7 +1834,7 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
             <div class="p-3 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800/70 rounded-none flex items-start gap-2.5 text-[11px] text-amber-950 dark:text-amber-200">
                 <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 <div>
-                    <strong>Solo stima geometrica di volume:</strong> questo strumento calcola esclusivamente il volume geometrico e i sacchi indicativi. <strong>Non</strong> calcola armature, carichi portanti o classi di resistenza (Rck). Prima del getto verifica sempre spessori e specifiche con un tecnico abilitato (NTC 2018).
+                    <strong>Solo stima geometrica di volume — Uso a esclusivo rischio dell'utente:</strong> questo strumento calcola esclusivamente il volume geometrico teorico e il numero indicativo di sacchi. <strong>Non</strong> sostituisce il progetto strutturale, il calcolo delle armature, la verifica di portanza del terreno o la scelta della classe di resistenza (Rck) ai sensi delle <strong>NTC 2018 (D.M. 17/01/2018)</strong> e del <strong>D.P.R. 380/2001</strong>. OmniTools Lab declina ogni responsabilità civile e penale per cedimenti, danni a cose o persone, errori di fornitura o difformità di cantiere. Prima del getto verifica sempre tutte le specifiche con un tecnico abilitato (Ingegnere, Architetto o Geometra).
                 </div>
             </div>
 
@@ -2012,32 +2012,59 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
             </div>
 
             <!-- FAQ Section -->
-            <div id="faqSection" class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 no-print">
-                <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">Domande Frequenti su Volume Calcestruzzo e Sacchi</h2>
-                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm">
+            <div id="faqSection" class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 no-print text-left">
+                <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight text-left">Domande Frequenti su Volume Calcestruzzo e Sacchi</h2>
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
                         <span>Quanti sacchi da 25 kg servono per fare 1 metro cubo (1 m³) di calcestruzzo?</span>
                         <span class="text-amber-600 font-bold">+</span>
                     </summary>
-                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs">
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
                         Un sacco di calcestruzzo premiscelato da 25 kg rende mediamente tra 12,5 e 13 litri (0,0125–0,013 m³). Per 1 m³ completo servono quindi circa <strong>77–80 sacchi da 25 kg</strong> (oppure circa 48 sacchi da 40 kg). Sopra 1–1,5 m³ di getto conviene quasi sempre ordinare calcestruzzo preconfezionato in autobetoniera.
                     </p>
                 </details>
-                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm">
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
+                        <span>Quanto calcestruzzo serve per una soletta da 4×3 metri (spessore 10 cm)?</span>
+                        <span class="text-amber-600 font-bold">+</span>
+                    </summary>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
+                        Una soletta da <strong>4 × 3 m</strong> con spessore <strong>10 cm (0,10 m)</strong> ha un volume netto di <strong>1,20 m³</strong>. Aggiungendo il +10% di sfrido di cantiere si arriva a <strong>1,32 m³</strong> (circa 102 sacchi da 25 kg).
+                    </p>
+                </details>
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
+                        <span>Quanto pesa 1 metro cubo di calcestruzzo?</span>
+                        <span class="text-amber-600 font-bold">+</span>
+                    </summary>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
+                        Il calcestruzzo ordinario fresco pesa mediamente circa <strong>2.400 kg/m³</strong> (24 quintali al metro cubo, pari a 2,4 tonnellate). Il peso reale varia leggermente in base agli inerti e al dosaggio d'acqua.
+                    </p>
+                </details>
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
+                        <span>Quando conviene l'autobetoniera rispetto ai sacchi premiscelati?</span>
+                        <span class="text-amber-600 font-bold">+</span>
+                    </summary>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
+                        Sopra <strong>1,2 – 1,5 m³</strong> (oltre 90–115 sacchi da 25 kg) impastare a mano o con piccola betoniera da cantiere diventa lento e rischioso per l'omogeneità del getto: in questi casi conviene ordinare il calcestruzzo preconfezionato in autobetoniera.
+                    </p>
+                </details>
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
                         <span>Perché aggiungere sempre il +10% di sfrido al calcolo?</span>
                         <span class="text-amber-600 font-bold">+</span>
                     </summary>
-                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs">
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
                         Sul cantiere reale il fondo scavo non è mai perfettamente piano, le casseforme possono flettere leggermente e una piccola quota rimane in betoniera o secchi. Aggiungere un margine del 10% evita di rimanere senza materiale a getto iniziato creando riprese di getto fredde.
                     </p>
                 </details>
-                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm">
+                <details class="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-none text-left">
+                    <summary class="font-bold text-slate-800 dark:text-slate-200 cursor-pointer list-none flex items-center justify-between text-xs sm:text-sm text-left">
                         <span>Come si calcola il volume di un plinto o palo cilindrico?</span>
                         <span class="text-amber-600 font-bold">+</span>
                     </summary>
-                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs">
+                    <p class="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed text-xs text-left">
                         Si applica la formula geometrica del cilindro: <code>V = π × (Diametro / 2)² × Altezza</code>. Seleziona la scheda <strong>Plinto / Cilindro</strong> per calcolare automaticamente il totale moltiplicato per il numero di plinti.
                     </p>
                 </details>
