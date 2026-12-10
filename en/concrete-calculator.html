@@ -1969,6 +1969,16 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
                                 </select>
                             </div>
                         </div>
+
+                        <!-- Quick Presets -->
+                        <div class="pt-3 border-t border-slate-200/70 dark:border-slate-700 space-y-2 no-print">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Quick Project Presets</span>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button type="button" onclick="setConcreteShape('slab');setConcreteUnit('us');document.getElementById('inpLen').value=10;document.getElementById('inpWid').value=10;document.getElementById('inpThick').value=4;document.getElementById('inpQty').value=1;calculateConcrete();" class="px-2 py-2 text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-slate-700 dark:text-slate-200 rounded-none cursor-pointer transition text-center">10×10 Patio (4")</button>
+                                <button type="button" onclick="setConcreteShape('slab');setConcreteUnit('us');document.getElementById('inpLen').value=20;document.getElementById('inpWid').value=12;document.getElementById('inpThick').value=5;document.getElementById('inpQty').value=1;calculateConcrete();" class="px-2 py-2 text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-slate-700 dark:text-slate-200 rounded-none cursor-pointer transition text-center">12×20 Drive (5")</button>
+                                <button type="button" onclick="setConcreteShape('column');setConcreteUnit('us');document.getElementById('inpColDiam').value=12;document.getElementById('inpColHeight').value=4;document.getElementById('inpColQty').value=4;calculateConcrete();" class="px-2 py-2 text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-slate-700 dark:text-slate-200 rounded-none cursor-pointer transition text-center">12"×4ft Piers (×4)</button>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Action Buttons -->
