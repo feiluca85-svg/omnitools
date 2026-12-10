@@ -186,7 +186,9 @@ body[data-omni-tool] p#mainSubtitle {
     }
 }
 
-/* Unified Left-Aligned FAQ Standard across all calculators */
+/* Unified Left-Aligned FAQ Standard across all calculators (any details/summary inside main) */
+body[data-omni-tool] main details,
+body[data-omni-tool] main details *,
 body[data-omni-tool] #faqSection,
 body[data-omni-tool] #faqSection *,
 body[data-omni-tool] #faqContainer,
@@ -194,6 +196,7 @@ body[data-omni-tool] #faqContainer * {
     text-align: left !important;
 }
 
+body[data-omni-tool] main details summary,
 body[data-omni-tool] #faqSection summary,
 body[data-omni-tool] #faqContainer summary {
     display: flex !important;
@@ -203,11 +206,13 @@ body[data-omni-tool] #faqContainer summary {
     list-style: none !important;
 }
 
+body[data-omni-tool] main details summary::-webkit-details-marker,
 body[data-omni-tool] #faqSection summary::-webkit-details-marker,
 body[data-omni-tool] #faqContainer summary::-webkit-details-marker {
     display: none !important;
 }
 
+body[data-omni-tool] main details summary > span:first-of-type,
 body[data-omni-tool] #faqSection summary > span:first-of-type,
 body[data-omni-tool] #faqContainer summary > span:first-of-type {
     flex: 1 1 auto !important;
