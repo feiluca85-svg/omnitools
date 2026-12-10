@@ -1898,15 +1898,15 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
                     <button type="button" id="tabShapeFooting" onclick="setConcreteShape('footing')" class="py-2 px-2.5 rounded-none text-slate-600 dark:text-slate-300 hover:text-slate-900 cursor-pointer transition">Footing / Curb</button>
                     <button type="button" id="tabShapeColumn" onclick="setConcreteShape('column')" class="py-2 px-2.5 rounded-none text-slate-600 dark:text-slate-300 hover:text-slate-900 cursor-pointer transition">Sonotube / Column</button>
                 </div>
-                <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-none border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
-                    <button type="button" id="btnUnitUs" onclick="setConcreteUnit('us')" class="px-2.5 py-1.5 rounded-none bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs cursor-pointer transition">US (ft / in / lb)</button>
-                    <button type="button" id="btnUnitMetric" onclick="setConcreteUnit('metric')" class="px-2.5 py-1.5 rounded-none text-slate-600 dark:text-slate-300 hover:text-slate-900 cursor-pointer transition">Metric (m / cm / kg)</button>
+                <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-none border border-slate-200 dark:border-slate-700 text-[11px] font-bold shrink-0">
+                    <button type="button" id="btnUnitUs" onclick="setConcreteUnit('us')" class="px-2.5 py-2 rounded-none bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-400 shadow-xs cursor-pointer transition whitespace-nowrap">US (ft / in)</button>
+                    <button type="button" id="btnUnitMetric" onclick="setConcreteUnit('metric')" class="px-2.5 py-2 rounded-none text-slate-600 dark:text-slate-300 hover:text-slate-900 cursor-pointer transition whitespace-nowrap">Metric (m / cm)</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 <!-- Left Column: Inputs (lg:col-span-6) -->
-                <div class="lg:col-span-6 space-y-5">
+                <div class="lg:col-span-6 flex flex-col justify-between gap-4">
                     <div class="p-4 bg-slate-50/80 dark:bg-slate-800/40 rounded-none border border-slate-200/80 dark:border-slate-700 space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-700 pb-2">
                             <h2 class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">Geometric Dimensions</h2>
@@ -1956,11 +1956,11 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
                                     <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 block">Waste Allowance (%)</label>
                                     <span class="text-[10px] font-mono text-slate-400">+10% std</span>
                                 </div>
-                                <input type="number" inputmode="decimal" id="inpWastePct" value="10" min="0" max="30" step="1" oninput="calculateConcrete()" class="w-full mt-1 text-xs font-mono font-bold p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+                                <input type="number" inputmode="decimal" id="inpWastePct" value="10" min="0" max="30" step="1" oninput="calculateConcrete()" class="w-full h-[40px] mt-1 text-xs font-mono font-bold px-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
                             </div>
                             <div>
                                 <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 block">Pre-Mixed Bag Size</label>
-                                <select id="selBagSize" onchange="calculateConcrete()" class="w-full mt-1 text-xs font-bold p-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+                                <select id="selBagSize" onchange="calculateConcrete()" class="w-full h-[40px] mt-1 text-xs font-bold px-2.5 rounded-none border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
                                     <option value="80lb" selected>80 lb Bag (~0.60 cu ft)</option>
                                     <option value="60lb">60 lb Bag (~0.45 cu ft)</option>
                                     <option value="50lb">50 lb Bag (~0.375 cu ft)</option>
