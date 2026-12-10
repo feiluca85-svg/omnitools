@@ -35,7 +35,7 @@
     <style>
         html, body { overflow-x: clip; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-mono tabular-nums { font-family: 'JetBrains Mono', monospace; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
         @media print {
             .no-print { display: none !important; }
             body { background: white; color: black; }
@@ -74,7 +74,7 @@
             border-color: #334155 !important;
             color: #e2e8f0 !important;
         }
-        .num-tabular, input[type="number"], .font-mono tabular-nums {
+        .num-tabular, input[type="number"], .font-mono {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -210,7 +210,7 @@
         }
 
         /* --- TECHNICAL UI GLOBAL RULES (Task 1) --- */
-        input[type="number"], .font-mono tabular-nums, .result-val, [data-result] {
+        input[type="number"], .font-mono, .result-val, [data-result] {
             font-variant-numeric: tabular-nums;
             font-feature-settings: "tnum";
         }
@@ -277,8 +277,8 @@
             border-color: #334155 !important;
             color: #e2e8f0 !important;
         }
-        html.omni-dark .no-print .font-mono tabular-nums[class*="bg-white"],
-        html.omni-dark .font-mono tabular-nums[class*="bg-white"] {
+        html.omni-dark .no-print .font-mono[class*="bg-white"],
+        html.omni-dark .font-mono[class*="bg-white"] {
             background-color: #0f172a !important;
             border-color: #475569 !important;
             color: #38bdf8 !important;
@@ -301,23 +301,23 @@
             border-color: #334155 !important;
         }
                         /* Costola-specific glowing formula pills in dark mode */
-        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono tabular-nums[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-amber-"] .font-mono tabular-nums,
-        html.omni-dark .no-print[class*="border-orange-"] .font-mono tabular-nums {
+        html.omni-dark div[class*="border-t-amber-"] ~ * .font-mono[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-amber-"] .font-mono,
+        html.omni-dark .no-print[class*="border-orange-"] .font-mono {
             background-color: #0f172a !important;
             border-color: rgba(245, 158, 11, 0.45) !important;
             color: #fbbf24 !important;
         }
-        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono tabular-nums[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-emerald-"] .font-mono tabular-nums,
-        html.omni-dark .no-print[class*="border-teal-"] .font-mono tabular-nums {
+        html.omni-dark div[class*="border-t-emerald-"] ~ * .font-mono[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-emerald-"] .font-mono,
+        html.omni-dark .no-print[class*="border-teal-"] .font-mono {
             background-color: #0f172a !important;
             border-color: rgba(16, 185, 129, 0.45) !important;
             color: #34d399 !important;
         }
-        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono tabular-nums[class*="bg-white"],
-        html.omni-dark .no-print[class*="border-rose-"] .font-mono tabular-nums,
-        html.omni-dark .no-print[class*="border-pink-"] .font-mono tabular-nums {
+        html.omni-dark div[class*="border-t-rose-"] ~ * .font-mono[class*="bg-white"],
+        html.omni-dark .no-print[class*="border-rose-"] .font-mono,
+        html.omni-dark .no-print[class*="border-pink-"] .font-mono {
             background-color: #0f172a !important;
             border-color: rgba(244, 63, 94, 0.45) !important;
             color: #fb7185 !important;
@@ -3139,13 +3139,13 @@
                     income: document.getElementById('inputIncome').value,
                     curr: currentCurrency
                 };
-                localStorage.setItem('omni_mutuo_state', JSON.stringify(state));
+                localStorage.setItem('omni_mutuo_state_en', JSON.stringify(state));
             } catch(e) {}
         }
 
         function loadMortgageState() {
             try {
-                const saved = localStorage.getItem('omni_mutuo_state');
+                const saved = localStorage.getItem('omni_mutuo_state_en');
                 if (saved) {
                     const state = JSON.parse(saved);
                     if (state.amount) document.getElementById('inputAmount').value = state.amount;
