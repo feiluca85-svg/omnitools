@@ -24,9 +24,9 @@
         },
         {
             key: 'graph', label: 'OmniGraph',
-            dot: 'bg-rose-600', text: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-600',
-            pillCls: 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800',
-            helpCls: 'text-rose-900 bg-rose-50 hover:bg-rose-100 border-rose-300 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800',
+            dot: 'bg-sky-700', text: 'text-sky-700 dark:text-sky-400', bg: 'bg-sky-700',
+            pillCls: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+            helpCls: 'text-sky-900 bg-sky-50 hover:bg-sky-100 border-sky-300 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800',
             itNetTitle: 'OmniGraph (6 Grafica & Stampa)',
             enNetTitle: 'OmniGraph (6 Print & Prepress)'
         },
@@ -40,7 +40,7 @@
         },
         {
             key: 'food', label: 'OmniFood',
-            dot: 'bg-orange-600', text: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-600',
+            dot: 'bg-orange-700', text: 'text-orange-700 dark:text-orange-400', bg: 'bg-orange-700',
             pillCls: 'bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
             helpCls: 'text-orange-900 bg-orange-50 hover:bg-orange-100 border-orange-300 dark:bg-orange-950/60 dark:text-orange-200 dark:border-orange-800',
             itNetTitle: 'OmniFood (4 FoodTech & Export)',
@@ -103,42 +103,42 @@
         },
         // OmniGraph (6)
         {
-            id: 'dorso', cat: 'graph', color: 'bg-rose-600',
+            id: 'dorso', cat: 'graph', color: 'bg-sky-700',
             itName: 'DorsoFacile', enName: 'SpineCalc',
             itUrl: '/dorso', enUrl: '/en/book-spine-calculator',
             itBadge: 'KDP & Stampa', enBadge: 'KDP & Print',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>'
         },
         {
-            id: 'dpi', cat: 'graph', color: 'bg-rose-600',
+            id: 'dpi', cat: 'graph', color: 'bg-sky-700',
             itName: 'Risoluzione', enName: 'PrintDPI',
             itUrl: '/dpi', enUrl: '/en/print-resolution-calculator',
             itBadge: '300 DPI', enBadge: '300 DPI',
             svg: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>'
         },
         {
-            id: 'tinta', cat: 'graph', color: 'bg-rose-600',
+            id: 'tinta', cat: 'graph', color: 'bg-sky-700',
             itName: 'TintaPerfetta', enName: 'ColorMatch',
             itUrl: '/tinta', enUrl: '/en/pantone-ink-mixing-calculator',
             itBadge: 'CMYK / Pantone', enBadge: 'CMYK / Pantone',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>'
         },
         {
-            id: 'barcode', cat: 'graph', color: 'bg-rose-600',
+            id: 'barcode', cat: 'graph', color: 'bg-sky-700',
             itName: 'OmniBarcode', enName: 'OmniBarcode',
             itUrl: '/barcode', enUrl: '/en/barcode-generator',
             itBadge: 'EAN-13 / Code128', enBadge: 'EAN-13 / Code128',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>'
         },
         {
-            id: 'copertura', cat: 'graph', color: 'bg-rose-600',
+            id: 'copertura', cat: 'graph', color: 'bg-sky-700',
             itName: 'Copertura', enName: 'InkCoverage',
             itUrl: '/copertura', enUrl: '/en/cmyk-ink-coverage-calculator',
             itBadge: 'TAC % & Costi', enBadge: 'TAC % & Cost',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>'
         },
         {
-            id: 'resa', cat: 'graph', color: 'bg-rose-600',
+            id: 'resa', cat: 'graph', color: 'bg-sky-700',
             itName: 'ResaCarta', enName: 'SheetYield',
             itUrl: '/resa', enUrl: '/en/paper-cutting-yield-calculator',
             itBadge: 'Imposizione', enBadge: 'Imposition',
@@ -189,28 +189,28 @@
         },
         // OmniFood (4)
         {
-            id: 'shelflife', cat: 'food', color: 'bg-orange-600',
+            id: 'shelflife', cat: 'food', color: 'bg-orange-700',
             itName: 'ShelfLife Export', enName: 'ShelfLife Export',
             itUrl: '/shelflife', enUrl: '/en/shelf-life-calculator',
             itBadge: 'UE / FDA / GSO', enBadge: 'EU / FDA / GSO',
             svg: '<rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/>'
         },
         {
-            id: 'nutriexport', cat: 'food', color: 'bg-orange-600',
+            id: 'nutriexport', cat: 'food', color: 'bg-orange-700',
             itName: 'NutriExport FDA', enName: 'NutriExport FDA',
             itUrl: '/nutriexport', enUrl: '/en/nutri-export-converter',
             itBadge: 'FDA 21 CFR', enBadge: 'FDA 21 CFR',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>'
         },
         {
-            id: 'impasti', cat: 'food', color: 'bg-orange-600',
+            id: 'impasti', cat: 'food', color: 'bg-orange-700',
             itName: 'BatchScaler Pro', enName: 'BatchScaler Pro',
             itUrl: '/impasti', enUrl: '/en/batch-scaler-calculator',
             itBadge: "Baker's %", enBadge: "Baker's %",
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M7 12h10M10 18h4"/>'
         },
         {
-            id: 'idratazione', cat: 'food', color: 'bg-orange-600',
+            id: 'idratazione', cat: 'food', color: 'bg-orange-700',
             itName: 'HygroBalance Lab', enName: 'HygroBalance Lab',
             itUrl: '/idratazione', enUrl: '/en/hydration-balance-calculator',
             itBadge: 'Idratazione & T-Base', enBadge: 'Hydration & DDT',
