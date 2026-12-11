@@ -511,7 +511,7 @@
         if (deskSpan) { const w = deskSpan.closest('div.space-y-1\\.5') || deskSpan.parentElement?.parentElement; if (w) w.remove(); }
 
         // Centralize Share & Suggest banners in clean Light Mode with branch accents
-        const activeCat = currentTool ? CAT_BY_KEY[currentTool.cat] : CAT_BY_KEY.building;
+        const activeCat = (typeof currentTool !== 'undefined' && currentTool && CAT_BY_KEY[currentTool.cat]) ? CAT_BY_KEY[currentTool.cat] : CAT_BY_KEY.building;
         document.querySelectorAll('#shareBanner, #suggestBanner, #toolSuggestBanner').forEach(el => {
             el.classList.remove('bg-slate-900', 'text-white', 'border-slate-800');
             el.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-slate-100', 'border-slate-200', 'dark:border-slate-800', 'rounded-none');
