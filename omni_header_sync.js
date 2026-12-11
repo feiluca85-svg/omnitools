@@ -582,9 +582,14 @@
             ? 'OmniTools Network provides precision utilities for estimation, educational, and preliminary verification purposes only. Technical (engineering, prepress) and financial calculations do not replace certified professional advice.'
             : 'OmniTools Network fornisce utility di precisione a scopo estimativo, didattico e di verifica preliminare. I calcoli tecnici (edilizia, grafica) e finanziari non sostituiscono il parere vincolante di tecnici abilitati o consulenti finanziari abilitati (TUF / D.Lgs. 58/1998).';
         let discEl = document.getElementById('footerDisclaimer');
+        if (!discEl && netBox && netBox.parentElement) {
+            discEl = document.createElement('p');
+            discEl.id = 'footerDisclaimer';
+            netBox.insertAdjacentElement('afterend', discEl);
+        }
         if (discEl) {
             discEl.textContent = discText;
-            discEl.className = 'text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl mx-auto';
+            discEl.className = 'text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl mx-auto text-center pt-3';
         }
     }
 
