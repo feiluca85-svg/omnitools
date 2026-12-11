@@ -507,6 +507,8 @@
     function syncNetworkFooter(isEn) {
         // Ensure OmniDesk is completely removed everywhere
         document.querySelectorAll('[id*="omniDesk"], [id*="OmniDesk"], [class*="omnidesk"]').forEach(el => el.remove());
+        const deskSpan = document.getElementById('footerCatDesk');
+        if (deskSpan) { const w = deskSpan.closest('div.space-y-1\\.5') || deskSpan.parentElement?.parentElement; if (w) w.remove(); }
 
         // Centralize Share & Suggest banners in clean Light Mode with branch accents
         const activeCat = currentTool ? CAT_BY_KEY[currentTool.cat] : CAT_BY_KEY.building;
