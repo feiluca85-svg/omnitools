@@ -520,25 +520,47 @@
         ];
         const openLabel = isEn ? 'Open →' : 'Apri →';
 
+        // Switch outer OMNITOOLS NETWORK container to clean Light Mode default (preserving Dark Mode)
+        const firstCat = document.getElementById('footerCatBuilding');
+        const netBox = firstCat ? firstCat.closest('div.bg-slate-900, div.bg-slate-50, div[class*="rounded-"]') : null;
+        if (netBox) {
+            netBox.classList.remove('bg-slate-900', 'text-white', 'border-slate-800');
+            netBox.classList.add('bg-slate-50', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-slate-100', 'border-slate-200', 'dark:border-slate-800');
+            netBox.querySelectorAll('span.text-white').forEach(el => {
+                el.classList.remove('text-white');
+                el.classList.add('text-slate-900', 'dark:text-white');
+            });
+            if (netSub) {
+                netSub.classList.remove('text-slate-400');
+                netSub.classList.add('text-slate-600', 'dark:text-slate-400');
+            }
+        }
+
         catMap.forEach(({ id, key }) => {
             const span = document.getElementById(id);
             if (!span) return;
             const cat = CAT_BY_KEY[key];
             const catTools = TOOLS.filter(t => t.cat === key);
             span.textContent = isEn ? cat.enNetTitle : cat.itNetTitle;
+            span.className = `text-xs font-extrabold uppercase tracking-wider ${cat.text}`;
             const details = span.closest('details');
+            const summary = details ? details.querySelector('summary') : null;
+            if (summary) {
+                summary.classList.remove('text-slate-200', 'hover:bg-slate-800/60');
+                summary.classList.add('text-slate-900', 'dark:text-slate-200', 'hover:bg-slate-100', 'dark:hover:bg-slate-800/60');
+            }
             const grid = details ? details.querySelector('div.grid') : null;
             if (grid) {
                 grid.innerHTML = catTools.map(t => {
                     const url = isEn ? t.enUrl : t.itUrl;
                     const name = isEn ? t.enName : t.itName;
                     const sub = isEn ? t.enBadge : t.itBadge;
-                    return `<a href="${url}" onclick="if(window.openToolInTab) window.openToolInTab('${t.id}');" class="p-2 sm:p-2.5 rounded-none bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-500 flex items-center justify-between transition group">
+                    return `<a href="${url}" onclick="if(window.openToolInTab) window.openToolInTab('${t.id}');" class="p-2 sm:p-2.5 rounded-none bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 hover:border-slate-400 dark:hover:border-slate-500 flex items-center justify-between transition group">
                         <div class="flex items-center gap-2 min-w-0 pr-1"><span class="w-4 h-4 ${t.color} text-white flex items-center justify-center p-0.5 shrink-0 rounded-none" style="border-radius:0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${t.svg}</svg></span><div class="min-w-0">
-                            <span class="font-bold text-slate-200 group-hover:text-white text-[11px] block truncate">${name}</span>
-                            <span class="text-[9px] text-slate-400 group-hover:text-slate-300 block truncate">${sub}</span>
+                            <span class="font-bold text-slate-900 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-white text-[11px] block truncate">${name}</span>
+                            <span class="text-[9px] text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300 block truncate tabular-nums">${sub}</span>
                         </div></div>
-                        <span class="footer-pill-open text-[9px] px-1.5 py-0.5 bg-slate-700/60 text-slate-300 group-hover:bg-slate-700 group-hover:text-white font-semibold rounded-none shrink-0">${openLabel}</span>
+                        <span class="footer-pill-open text-[9px] px-1.5 py-0.5 bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 group-hover:bg-slate-200 dark:group-hover:bg-slate-700 group-hover:text-slate-900 dark:group-hover:text-white font-semibold rounded-none shrink-0">${openLabel}</span>
                     </a>`;
                 }).join('');
             }
