@@ -574,6 +574,10 @@
 
         .bg-sky-700 { background-color: #0369a1 !important; }
         .bg-orange-700 { background-color: #c2410c !important; }
+        html.omni-dark #divGraphTitle span,
+        html.omni-dark .tool-output-row .text-sky-700 {
+            color: #38bdf8 !important;
+        }
         /* --- TOOL CARDS IDENTICAL INTERNAL ALIGNMENT & PINNED FOOTER --- */
         .tool-card {
             display: flex !important;
@@ -908,7 +912,8 @@
             }
 
             /* Specific Active Border Colors for Desktop */
-            .omni-filter-btn.active-all { border-color: #334155 !important; border-bottom: 0 !important; }
+            .omni-filter-btn.active-all { border-color: #0f172a !important; background-color: #f1f5f9 !important; color: #0f172a !important; border-bottom: 0 !important; }
+            html.omni-dark .omni-filter-btn.active-all { border-color: #94a3b8 !important; background-color: #0f172a !important; color: #f8fafc !important; }
             .omni-filter-btn.active-building { border-color: #d97706 !important; border-bottom: 0 !important; }
             .omni-filter-btn.active-finance { border-color: #059669 !important; border-bottom: 0 !important; }
             .omni-filter-btn.active-graph { border-color: #0369a1 !important; border-bottom: 0 !important; }
@@ -1781,7 +1786,7 @@
         </section>
 
         <!-- Tools Showcase -->
-        <section id="toolsShowcaseSection" class="max-w-5xl mx-auto px-4 space-y-8 lg:space-y-0 active-branch-all" style="--active-branch-color: #334155;">
+        <section id="toolsShowcaseSection" class="max-w-5xl mx-auto px-4 space-y-8 lg:space-y-0 active-branch-all" style="--active-branch-color: #0f172a;">
             <!-- DIVISION SEGMENTED PICKER: 5 Caselle Categorie / Schedario Aperto (44px) -->
             <div id="omniBranchTabsWrapper" class="w-full">
                 <div id="omniBranchTabsBar" class="grid grid-cols-2 md:grid-cols-5 gap-2 w-full">
@@ -1897,7 +1902,7 @@
                             <h2 id="divBuildingTitle" translate="no" class="notranslate text-base sm:text-lg font-black text-amber-900 tracking-tight font-jakarta leading-none">Omni<span class="text-amber-600">Building</span></h2>
                             <span id="badgeCountBuilding" class="text-[10px] sm:text-[11px] font-bold text-amber-800 bg-amber-500/10 px-2 py-0.5 rounded-none border border-amber-500/20">7 Tools</span>
                         </div>
-                        <p id="divBuildingDesc" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-300 mt-1.5 leading-normal">Construction, framing, stair, ramp, pipe slope, and tile calculators</p>
+                        <p id="divBuildingDesc" class="text-[11px] sm:text-xs font-medium mt-2 px-2.5 py-1.5 border rounded-none bg-amber-50/80 border-amber-200/80 text-amber-950 dark:bg-amber-950/30 dark:border-amber-800/40 dark:text-amber-100/90 leading-normal">Construction, framing, stair, ramp, pipe slope, and tile calculators</p>
                     </div>
                 </div>
 
@@ -2075,7 +2080,7 @@
                             <h2 id="divFinanceTitle" translate="no" class="notranslate text-base sm:text-lg font-black text-emerald-950 tracking-tight font-jakarta leading-none">Omni<span class="text-emerald-700">Finance</span></h2>
                             <span id="badgeCountFinance" class="text-[10px] sm:text-[11px] font-bold text-emerald-800 bg-emerald-500/10 px-2 py-0.5 rounded-none border border-emerald-500/20">6 Tool</span>
                         </div>
-                        <p id="divFinanceDesc" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-300 mt-1.5 leading-normal">Quantitative calculators for US mortgages, compounding, markup, and FIRE</p>
+                        <p id="divFinanceDesc" class="text-[11px] sm:text-xs font-medium mt-2 px-2.5 py-1.5 border rounded-none bg-emerald-50/80 border-emerald-200/80 text-emerald-950 dark:bg-emerald-950/30 dark:border-emerald-800/40 dark:text-emerald-100/90 leading-normal">Quantitative calculators for US mortgages, compounding, markup, and FIRE</p>
                     </div>
                 </div>
 
@@ -2227,7 +2232,7 @@
                             <h2 id="divGraphTitle" translate="no" class="notranslate text-base sm:text-lg font-black text-sky-950 dark:text-sky-100 tracking-tight font-jakarta leading-none">Omni<span class="text-sky-700 dark:text-sky-400">Graph</span></h2>
                             <span id="badgeCountGraph" class="text-[10px] sm:text-[11px] font-bold text-sky-800 dark:text-sky-300 bg-sky-700/10 dark:bg-sky-400/15 px-2 py-0.5 rounded-none border border-sky-700/20 dark:border-sky-400/30 tabular-nums">6 Tool</span>
                         </div>
-                        <p id="divGraphDesc" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-300 mt-1.5 leading-normal">Prepress tools for book covers, DPI, CMYK coverage, and barcodes</p>
+                        <p id="divGraphDesc" class="text-[11px] sm:text-xs font-medium mt-2 px-2.5 py-1.5 border rounded-none bg-sky-50/80 border-sky-200/80 text-sky-950 dark:bg-sky-950/30 dark:border-sky-800/40 dark:text-sky-100/90 leading-normal">Prepress tools for book covers, DPI, CMYK coverage, and barcodes</p>
                     </div>
                 </div>
 
@@ -2383,7 +2388,7 @@
                             <h2 id="divFoodTitle" translate="no" class="notranslate text-base sm:text-lg font-black text-orange-950 tracking-tight font-jakarta leading-none">Omni<span class="text-orange-600">Food</span></h2>
                             <span id="badgeCountFood" class="text-[10px] sm:text-[11px] font-bold text-orange-800 bg-orange-500/10 px-2 py-0.5 rounded-none border border-orange-500/20">4 Tool</span>
                         </div>
-                        <p id="divFoodDesc" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-300 mt-1.5 leading-normal">FDA nutrition conversion, Best-By date math, and baker's scaling</p>
+                        <p id="divFoodDesc" class="text-[11px] sm:text-xs font-medium mt-2 px-2.5 py-1.5 border rounded-none bg-orange-50/80 border-orange-200/80 text-orange-950 dark:bg-orange-950/30 dark:border-orange-800/40 dark:text-orange-100/90 leading-normal">FDA nutrition conversion, Best-By date math, and baker's scaling</p>
                     </div>
                 </div>
 
@@ -3202,7 +3207,7 @@
             });
 
             const branchColors = {
-                'all': '#334155',
+                'all': '#0f172a',
                 'building': '#D97706',
                 'finance': '#059669',
                 'graph': '#0369A1',
@@ -3210,7 +3215,7 @@
             };
 
             if (showcaseSec) {
-                showcaseSec.style.setProperty('--active-branch-color', branchColors[filter] || '#334155');
+                showcaseSec.style.setProperty('--active-branch-color', branchColors[filter] || '#0f172a');
             }
 
             if (filter === 'all' && btnAll) btnAll.classList.add('active-all');
