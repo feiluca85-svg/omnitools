@@ -417,7 +417,7 @@
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="relative">
                             <button type="button" id="headerToolMenuBtn" onclick="window.toggleHeaderToolMenu(event)" class="flex items-center gap-2 px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer select-none border border-transparent hover:border-slate-300 dark:hover:border-slate-700" style="border-radius:0px;" title="${isEn ? 'Switch suite calculator' : 'Cambia calcolatore suite'}">
-                                <div class="w-7 h-7 ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1 shadow-2xs" style="border-radius:0px;">
+                                <div class="w-[34px] h-[34px] ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1.5 shadow-2xs" style="border-radius:0px;">
                                     <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${currentTool.svg}</svg>
                                 </div>
                                 <span class="text-[16px] font-bold text-[#0F172A] dark:text-slate-100 truncate tracking-tight">${toolName}</span>
@@ -505,6 +505,15 @@
 
     // 3. Replace ALL 4 Divisions inside Footer OMNITOOLS NETWORK box with ONE canonical 23-tool directory
     function syncNetworkFooter(isEn) {
+        // Ensure OmniDesk is completely removed everywhere
+        document.querySelectorAll('[id*="omniDesk"], [id*="OmniDesk"], [class*="omnidesk"]').forEach(el => el.remove());
+
+        // Centralize Share & Suggest banners in clean Light Mode with branch accents
+        const activeCat = currentTool ? CAT_BY_KEY[currentTool.cat] : CAT_BY_KEY.building;
+        document.querySelectorAll('#shareBanner, #suggestBanner, #toolSuggestBanner').forEach(el => {
+            el.classList.remove('bg-slate-900', 'text-white', 'border-slate-800');
+            el.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-900', 'dark:text-slate-100', 'border-slate-200', 'dark:border-slate-800', 'rounded-none');
+        });
         const netSub = document.getElementById('footerNetSub');
         if (netSub) {
             netSub.textContent = isEn
