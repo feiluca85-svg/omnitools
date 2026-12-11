@@ -576,7 +576,7 @@
         .tool-card {
             display: flex !important;
             flex-direction: column !important;
-            justify-content: space-between !important;
+            justify-content: flex-start !important;
             height: 100% !important;
             border-radius: 0px !important;
         }
@@ -585,68 +585,53 @@
         .hidden {
             display: none !important;
         }
-        .tool-card > .space-y-3 {
-            display: flex !important;
-            flex-direction: column !important;
-            flex: 1 1 auto !important;
-        }
-        /* Fixed-height title area (52px) for perfect 1 or 2 lines balance */
         .tool-card h3 {
-            height: 52px !important;
-            min-height: 52px !important;
-            max-height: 52px !important;
-            display: flex !important;
-            align-items: center !important;
-            margin-top: 14px !important;
-            margin-bottom: 0px !important;
-            line-height: 1.3 !important;
-            overflow: hidden !important;
+            margin: 0 !important;
+            line-height: 1.25 !important;
         }
-        /* Fixed-height description box (68px) with 3 lines clamp */
-        .tool-card p[id$="Desc"],
-        .tool-card p.line-clamp-3 {
-            height: 68px !important;
-            min-height: 68px !important;
-            max-height: 68px !important;
-            overflow: hidden !important;
-            display: -webkit-box !important;
-            -webkit-line-clamp: 3 !important;
-            -webkit-box-orient: vertical !important;
-            margin-top: 8px !important;
-            margin-bottom: 0px !important;
-            line-height: 1.55 !important;
-        }
-        /* Fixed-height technical tags row (24px) positioned strictly above footer */
-        .tool-card .tool-tags-row {
-            height: 24px !important;
-            min-height: 24px !important;
-            max-height: 24px !important;
+        .tool-card p[id$="Desc"] {
+            margin-top: 12px !important;
+            margin-bottom: 0 !important;
+            line-height: 1.48 !important;
             display: block !important;
-            line-height: 24px !important;
-            margin-top: auto !important;
-            padding-top: 4px !important;
-            margin-bottom: 4px !important;
-            padding-right: 16px !important;
-            white-space: nowrap !important;
-            overflow: hidden !important;
-            text-overflow: ellipsis !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
+            -webkit-line-clamp: unset !important;
         }
-        /* Action link bar strictly pinned at the bottom, perfectly aligned across cards */
+        .tool-card .tool-output-row {
+            margin-top: auto !important;
+            padding-top: 12px !important;
+            line-height: 1.45 !important;
+        }
         .tool-card > div:last-child {
-            margin-top: 0px !important;
-            padding-top: 14px !important;
+            margin-top: 12px !important;
+            padding-top: 12px !important;
             border-top: 1px solid #f1f5f9 !important;
         }
         html.omni-dark .tool-card > div:last-child {
             border-top-color: #1e293b !important;
         }
-        /* OmniBuilding Card Badge styling in Dark Mode: amber background tint, subtle amber border and #fbbf24 amber text */
         html.omni-dark .tool-card .badge-building {
-            background-color: rgba(245, 158, 11, 0.12) !important;
+            background-color: rgba(245, 158, 11, 0.14) !important;
             border-color: rgba(245, 158, 11, 0.35) !important;
             color: #fbbf24 !important;
+        }
+        html.omni-dark .tool-card .badge-finance {
+            background-color: rgba(16, 185, 129, 0.14) !important;
+            border-color: rgba(16, 185, 129, 0.35) !important;
+            color: #34d399 !important;
+        }
+        html.omni-dark .tool-card .badge-graph {
+            background-color: rgba(244, 63, 94, 0.14) !important;
+            border-color: rgba(244, 63, 94, 0.35) !important;
+            color: #fb7185 !important;
+        }
+        html.omni-dark .tool-card .badge-food {
+            background-color: rgba(249, 115, 22, 0.14) !important;
+            border-color: rgba(249, 115, 22, 0.35) !important;
+            color: #fb923c !important;
         }
 
 
@@ -1782,9 +1767,9 @@
                 </div>
 
                 <!-- Usati di Recente (12px sotto searchbar, font-size 12px, #64748B, single row on mobile with horizontal scroll) -->
-                <div id="recentToolsBar" class="hidden mt-3 flex items-center justify-start sm:justify-center gap-2 text-[12px] leading-none overflow-x-auto whitespace-nowrap no-scrollbar max-w-full px-2" style="border-radius: 0px;">
-                    <span class="text-[12px] font-normal text-[#64748B] dark:text-slate-400 shrink-0">Recenti:</span>
-                    <div id="recentToolsList" class="flex flex-nowrap items-center gap-1.5 whitespace-nowrap text-xs"></div>
+                <div id="recentToolsBar" class="hidden mt-3.5 py-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-[12px] leading-relaxed max-w-full px-1 sm:px-2" style="border-radius: 0px;">
+                    <span class="text-[12px] font-semibold text-[#64748B] dark:text-slate-400 shrink-0">Recent:</span>
+                    <div id="recentToolsList" class="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs"></div>
                 </div>
             </div>
         </section>
@@ -1923,212 +1908,158 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     
                     <!-- TOOL 1: RampMaster -->
-                    <a id="toolCard_piastrelle" data-slug="piastrelle" data-division="building" data-priority="2" href="/en/tile-grout-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('piastrelle');" style="border-radius: 0px;" data-tags="piastrelle pavimenti rivestimenti piastrellista posa colla stucco fughe sfrido sacchi colla leroy merlin brico cantiere mattonelle">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border badge-building bg-amber-50 text-amber-800 border-amber-200" style="border-radius: 0px;">TILE & GROUT</span>
+                    <a id="toolCard_piastrelle" data-slug="piastrelle" data-division="building" data-priority="2" href="/en/tile-grout-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('piastrelle');" style="border-radius: 0px;" data-tags="piastrelle pavimenti rivestimenti piastrellista posa colla stucco fughe sfrido sacchi colla leroy merlin brico cantiere mattonelle">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolPiastrelleTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">TileGrout</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolPiastrelleTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">TileGrout</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-building bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50" style="border-radius: 0px;">Sq Ft · Waste %</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolPiastrelleDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Floor and wall tile calculator: cutting waste %, box count, thinset mortar bags (lb), and grout estimate with shopping list.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Waste • Thinset • Grout</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolPiastrelleDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Calculate tile boxes, thinset mortar bags, and grout needed for floors and walls with waste margin.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-amber-700 dark:text-amber-400 mr-1">Output:</span>net/gross sq ft, boxes, thinset bags (lb), grout BOM
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
                     <!-- TOOL: ConcreteCalc Pro -->
-                    <a id="toolCard_calcestruzzo" data-slug="calcestruzzo" data-division="building" data-priority="2" href="/en/concrete-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('calcestruzzo');" style="border-radius: 0px;" data-tags="concrete calculator cubic yards bags 80lb 60lb slab patio footing sonotube column ready mix">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border badge-building bg-amber-50 text-amber-800 border-amber-200" style="border-radius: 0px;">YARDS &amp; BAGS</span>
+                    <a id="toolCard_calcestruzzo" data-slug="calcestruzzo" data-division="building" data-priority="2" href="/en/concrete-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('calcestruzzo');" style="border-radius: 0px;" data-tags="concrete calculator cubic yards bags 80lb 60lb slab patio footing sonotube column ready mix">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
                             </div>
-                            <div>
-                                <h3 id="toolCalcestruzzoTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">ConcreteCalc Pro</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolCalcestruzzoTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">ConcreteCalc Pro</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-building bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50" style="border-radius: 0px;">yd³ · 80/60/50 lb Bags</span>
                             </div>
-                            <p id="toolCalcestruzzoDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Geometric concrete volume estimator: cubic yards, cubic feet, and 80 lb / 60 lb / 50 lb premixed bags for slabs, footings, and sonotube piers with waste allowance.
-                            </p>
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Slabs • Footings • Sonotubes</div>
                         </div>
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolCalcestruzzoDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Estimate cubic yards and pre-mixed bag counts for slabs, footings, and Sonotube columns.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-amber-700 dark:text-amber-400 mr-1">Output:</span>total yd³/cu ft, bag count, wet weight lb, +10% waste
                         </div>
-                    </a>
-
-<a id="toolCard_rampe" data-slug="rampe" data-division="building" data-priority="5" href="/en/ramp-slope-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('rampe');" style="border-radius: 0px;" data-tags="rampa rampe pendenza gradi disabili ada 1:12 autorimesse garage dislivello pendenza disabili lunghezza a terra">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8v12z"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border badge-building bg-amber-50 text-amber-800 border-amber-200" style="border-radius: 0px;">ADA 1:12</span>
-                            </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolRampeTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">RampMaster</h3>
-                            </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolRampeDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Calculate ramp slope %, degrees, and horizontal run for ADA wheelchair ramps (1:12 / 8.33% max) and vehicle driveways in seconds.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Slope %  •  ADA 1:12  •  Driveways</div>
-                        </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_scale" data-slug="scale" data-division="building" data-priority="4" href="/en/stair-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('scale');" style="border-radius: 0px;" data-tags="scale gradini alzata pedata blondel dislivello scale interne scale esterne disegno scala">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4v-4h4"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border badge-building bg-amber-50 text-amber-800 border-amber-200" style="border-radius: 0px;">IRC 7-11 RULE</span>
+<a id="toolCard_rampe" data-slug="rampe" data-division="building" data-priority="5" href="/en/ramp-slope-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('rampe');" style="border-radius: 0px;" data-tags="rampa rampe pendenza gradi disabili ada 1:12 autorimesse garage dislivello pendenza disabili lunghezza a terra">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8v12z"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolScaleTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">StairMaster</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolRampeTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">RampMaster</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-building bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50" style="border-radius: 0px;">ADA 1:12 · 8.33%</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolScaleDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Stair stringer sizing under IRC R311.7: riser count, rise and run in inches, total horizontal run, and slope angle.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Rise/Run • 7-11 Rule • IRC</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolRampeDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Check wheelchair ramp compliance under ADA standards and verify driveway slope grades.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-amber-700 dark:text-amber-400 mr-1">Output:</span>slope %, degrees, run length ft/in, ADA pass/fail
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_tetto" data-slug="tetto" data-division="building" data-priority="8" href="/en/roof-pitch-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('tetto');" style="border-radius: 0px;" data-tags="tetto falda pendenza tetto travi coppi tegole superficie inclinata capriata carpenteria">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 0 0 1 1h3m10-11l2 2m-2-2v10a1 1 0 0 1-1 1h-3"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border badge-building bg-amber-50 text-amber-800 border-amber-200" style="border-radius: 0px;">PITCH & RAFTERS</span>
+<a id="toolCard_scale" data-slug="scale" data-division="building" data-priority="4" href="/en/stair-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('scale');" style="border-radius: 0px;" data-tags="scale gradini alzata pedata blondel dislivello scale interne scale esterne disegno scala">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4v-4h4"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolTettoTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">RoofSlope</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolScaleTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">StairMaster</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-building bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50" style="border-radius: 0px;">IRC 7-11 Rule</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolTettoDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Roof pitch in x:12, degrees, and %, rafter length with eave overhang, and total roof slope square footage.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">x:12 & °  •  Rafter + Overhang  •  Sq Ft</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolScaleDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Size residential and exterior stair stringers to IRC code without awkward step heights.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-amber-700 dark:text-amber-400 mr-1">Output:</span>rise/run in, step count, code check, A4/CSV export
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_tubi" data-slug="tubi" data-division="building" data-priority="11" href="/en/pipe-slope-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('tubi');" style="border-radius: 0px;" data-tags="tubi scarichi pendenza tubi idraulica fognatura pendenza scarico acque nere scavo">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6a4 4 0 0 0 4-4V4"/><path d="M14 4h6"/><path d="M4 14v6"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border badge-building bg-amber-50 text-amber-800 border-amber-200" style="border-radius: 0px;">IPC / ASTM</span>
+<a id="toolCard_tetto" data-slug="tetto" data-division="building" data-priority="8" href="/en/roof-pitch-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('tetto');" style="border-radius: 0px;" data-tags="tetto falda pendenza tetto travi coppi tegole superficie inclinata capriata carpenteria">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 0 0 1 1h3m10-11l2 2m-2-2v10a1 1 0 0 1-1 1h-3"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolTubiTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">PipeSlope</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolTettoTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">RoofSlope</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-building bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50" style="border-radius: 0px;">Pitch X:12 · Rafters</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolTubiDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Drain and sewer pipe pitch in inches per foot (1/4 in/ft, 1/8 in/ft), trench drop, and IPC self-cleansing velocity check.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">1/4" & 1/8" per ft • Trench • IPC</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolTettoDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Convert roof pitch to degrees and %, find ridge height, true rafter cut length, and roof area.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-amber-700 dark:text-amber-400 mr-1">Output:</span>pitch X:12, degrees, rafter length, sloped sq ft
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_taglio" data-slug="taglio" data-division="building" data-priority="14" href="/en/cut-list-optimizer" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('taglio');" style="border-radius: 0px;" data-tags="taglio barre ottimizzazione taglio 1d profilati alluminio legno ferro sfrido sfrido lama">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m18 9-6 6"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border badge-building bg-amber-50 text-amber-800 border-amber-200" style="border-radius: 0px;">1D CUT & WASTE</span>
+<a id="toolCard_tubi" data-slug="tubi" data-division="building" data-priority="11" href="/en/pipe-slope-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('tubi');" style="border-radius: 0px;" data-tags="tubi scarichi pendenza tubi idraulica fognatura pendenza scarico acque nere scavo">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6a4 4 0 0 0 4-4V4"/><path d="M14 4h6"/><path d="M4 14v6"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolTaglioTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">CutListOptimizer</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolTubiTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">PipeSlope</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-building bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50" style="border-radius: 0px;">IPC · 1/4 in/ft</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolTaglioDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                1D linear cut list optimizer for 2x4 lumber, pipes, and steel bars with blade kerf compensation and minimum scrap.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">1D Cut List  •  Blade Kerf  •  Less Waste</div>
                         </div>
+                        <p id="toolTubiDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Verify drain pipe grade and total drop per foot to prevent clogging and ensure self-cleansing flow.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-amber-700 dark:text-amber-400 mr-1">Output:</span>drop in/ft, slope %, invert elevation, flow velocity
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </a>
 
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+<a id="toolCard_taglio" data-slug="taglio" data-division="building" data-priority="14" href="/en/cut-list-optimizer" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('taglio');" style="border-radius: 0px;" data-tags="taglio barre ottimizzazione taglio 1d profilati alluminio legno ferro sfrido sfrido lama">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-500 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m18 9-6 6"/></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolTaglioTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">CutListOptimizer</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-building bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50" style="border-radius: 0px;">1D Bin-Packing · Kerf</span>
+                            </div>
+                        </div>
+                        <p id="toolTaglioDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Optimize lumber, pipe, and steel bar cuts to minimize scrap while accounting for blade kerf.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-amber-700 dark:text-amber-400 mr-1">Output:</span>cut map per stock bar, scrap %, total bars to buy
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
@@ -2161,189 +2092,135 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     
                     <!-- TOOL 10: MortgageCalc -->
-                    <a id="toolCard_mutuo" data-slug="mutuo" data-division="finance" data-priority="1" href="/en/mortgage-loan-amortization-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('mutuo');" style="border-radius: 0px;" data-tags="mutuo rata ammortamento interessi taeg prestito casa simulatore mutuo">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="0"/><path d="M7 15h0M2 10h20"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200" style="border-radius: 0px;">30-YR FIXED &amp; DTI</span>
+                    <a id="toolCard_mutuo" data-slug="mutuo" data-division="finance" data-priority="1" href="/en/mortgage-loan-amortization-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('mutuo');" style="border-radius: 0px;" data-tags="mutuo rata ammortamento interessi taeg prestito casa simulatore mutuo">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="0"/><path d="M7 15h0M2 10h20"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolMutuoTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">MortgageCalc</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolMutuoTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">MortgageCalc</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-finance bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/50" style="border-radius: 0px;">30-Yr Fixed · DTI</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolMutuoDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Fixed-rate monthly mortgage payment, principal vs. interest schedule, total loan cost, and US 28%/36% DTI check.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Payment • Yearly Plan • 28%/36% DTI</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolMutuoDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Calculate monthly P&I mortgage payments, total interest, and 28%/33% DTI affordability.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-emerald-700 dark:text-emerald-400 mr-1">Output:</span>monthly P&I $, total interest, DTI check, CSV schedule
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_estinzione" data-slug="estinzione" data-division="finance" data-priority="6" href="/en/early-mortgage-payoff-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('estinzione');" style="border-radius: 0px;" data-tags="estinzione mutuo rimborso anticipato risparmio interessi surroga penale zero recast pmi extra principal">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200" style="border-radius: 0px;">RECAST &amp; PMI</span>
+<a id="toolCard_estinzione" data-slug="estinzione" data-division="finance" data-priority="6" href="/en/early-mortgage-payoff-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('estinzione');" style="border-radius: 0px;" data-tags="estinzione mutuo rimborso anticipato risparmio interessi surroga penale zero recast pmi extra principal">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolEstinzioneTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">EstinzioneFacile</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolEstinzioneTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">PayoffSim</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-finance bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/50" style="border-radius: 0px;">Recast · PMI 20%</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolEstinzioneDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Compare a Mortgage Recast vs. Principal Curtailment, calculate total US interest saved, and reach 20% equity to drop PMI.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Recast vs Curtail • Extra Principal</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolEstinzioneDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Compare mortgage recast vs. principal curtailment to cut interest and drop PMI faster.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-emerald-700 dark:text-emerald-400 mr-1">Output:</span>new payment $, months saved, interest avoided
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_margine" data-slug="margine" data-division="finance" data-priority="7" href="/en/margin-markup-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('margine');" style="border-radius: 0px;" data-tags="margine ricarico markup gross margin utile ebitda commercio prezzo vendita sconto cogs">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200" style="border-radius: 0px;">MARKUP & GROSS MARGIN</span>
+<a id="toolCard_margine" data-slug="margine" data-division="finance" data-priority="7" href="/en/margin-markup-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('margine');" style="border-radius: 0px;" data-tags="margine ricarico markup gross margin utile ebitda commercio prezzo vendita sconto cogs">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolMargineTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">MarginMaster</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolMargineTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">MarginMaster</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-finance bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/50" style="border-radius: 0px;">Gross Margin vs Markup</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolMargineDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Gross Margin % vs. Markup calculator: compute selling price from COGS, net profit, and US sales tax unbundling.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Margin/Markup • COGS • Sales Tax</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolMargineDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Separate profit margin from markup %, price products from COGS, and strip sales tax or VAT.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-emerald-700 dark:text-emerald-400 mr-1">Output:</span>selling price, margin %, markup %, net profit $
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_pac" data-slug="pac" data-division="finance" data-priority="3" href="/en/compound-interest-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('pac');" style="border-radius: 0px;" data-tags="pac interesse composto piano accumulo etf rendita capitale investimento borsa s&p500">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200" style="border-radius: 0px;">COMPOUNDING & 4% RULE</span>
+<a id="toolCard_pac" data-slug="pac" data-division="finance" data-priority="3" href="/en/compound-interest-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('pac');" style="border-radius: 0px;" data-tags="pac interesse composto piano accumulo etf rendita capitale investimento borsa s&p500">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolPacTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">CompoundInterest</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolPacTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">CompoundInterest</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-finance bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/50" style="border-radius: 0px;">DCA · 4% Rule</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolPacDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Compound interest & monthly contribution simulator for 401(k), Roth IRA, and brokerage growth with 4% rule forecast.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Snowball • 4% Rule • Growth Curve</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolPacDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Project long-term portfolio growth with monthly contributions and compound annual returns.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-emerald-700 dark:text-emerald-400 mr-1">Output:</span>final balance $, total principal, 4% annual draw
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_risparmio" data-slug="risparmio" data-division="finance" data-priority="9" href="/en/savings-goal-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('risparmio');" style="border-radius: 0px;" data-tags="risparmio salvadanaio fondo emergenza sinking fund obiettivo finanziario budget rata accantonamento">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-1.8.3-.7.5-1.5.5-2.2 0-2.7-1.5-5-2.5-5z"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200" style="border-radius: 0px;">SINKING FUND</span>
+<a id="toolCard_risparmio" data-slug="risparmio" data-division="finance" data-priority="9" href="/en/savings-goal-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('risparmio');" style="border-radius: 0px;" data-tags="risparmio salvadanaio fondo emergenza sinking fund obiettivo finanziario budget rata accantonamento">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-1.8.3-.7.5-1.5.5-2.2 0-2.7-1.5-5-2.5-5z"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolRisparmioTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">ObiettivoRisparmio</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolRisparmioTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">SavingsTarget</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-finance bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/50" style="border-radius: 0px;">Sinking Fund · $</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolRisparmioDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Calculate how much to save monthly for a home down payment, emergency fund, or major purchase with compound interest.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Monthly Target  •  Sinking Fund  •  APY Yield</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolRisparmioDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Find the exact monthly deposit needed to hit a savings goal by your target deadline.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-emerald-700 dark:text-emerald-400 mr-1">Output:</span>monthly target $, months to goal, interest boost
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_fire" data-slug="fire" data-division="finance" data-priority="13" href="/en/fire-financial-independence-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('fire');" style="border-radius: 0px;" data-tags="fire indipendenza finanziaria pensione anticipata rendita passiva trinity study 4 percento swr lean fire fat fire">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200" style="border-radius: 0px;">TRINITY STUDY 4%</span>
+<a id="toolCard_fire" data-slug="fire" data-division="finance" data-priority="13" href="/en/fire-financial-independence-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('fire');" style="border-radius: 0px;" data-tags="fire indipendenza finanziaria pensione anticipata rendita passiva trinity study 4 percento swr lean fire fat fire">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolFireTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">FIRE & 4% Rule Passiva</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolFireTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">FIRE & 4% Rule</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-finance bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/50" style="border-radius: 0px;">Trinity Study · 25×</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolFireDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Financial independence (FIRE) calculator using the 4% Safe Withdrawal Rate (25x annual expenses) and years to retirement.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">FIRE 25x • Years • Trajectory</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolFireDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Calculate your Financial Independence number and years remaining to early retirement.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-emerald-700 dark:text-emerald-400 mr-1">Output:</span>FIRE target $, years to freedom, 4% safe withdrawal
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
@@ -2376,189 +2253,135 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     
                     <!-- TOOL 4: SpineWidth -->
-                    <a id="toolCard_barcode" data-slug="barcode" data-division="graph" data-priority="10" href="/en/barcode-generator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('barcode');" style="border-radius: 0px;" data-tags="barcode codice barre ean 13 generatore barcode vettoriale packaging grafica etichette">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-rose-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-rose-50 text-rose-800 border-rose-200" style="border-radius: 0px;">GS1 & VECTOR</span>
+                    <a id="toolCard_barcode" data-slug="barcode" data-division="graph" data-priority="10" href="/en/barcode-generator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('barcode');" style="border-radius: 0px;" data-tags="barcode codice barre ean 13 generatore barcode vettoriale packaging grafica etichette">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-rose-700 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolBarcodeTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">OmniBarcode</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolBarcodeTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">OmniBarcode</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-graph bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/50" style="border-radius: 0px;">GS1 · 670 nm · SVG</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolBarcodeDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Vector SVG and high-DPI PNG barcode generator for UPC-A, EAN-13, Code 128, and ITF-14 with 670 nm laser contrast check.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">UPC-A / EAN-13 • Code 128 • 670 nm</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolBarcodeDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Generate pure vector barcodes ready for packaging print with 670 nm laser contrast check.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-rose-700 dark:text-rose-400 mr-1">Output:</span>vector SVG/PNG, UPC/EAN/128 check digit, contrast pass
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_dpi" data-slug="dpi" data-division="graph" data-priority="12" href="/en/print-resolution-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('dpi');" style="border-radius: 0px;" data-tags="dpi risoluzione pixel centimetri stampa photoshop indesign 300 dpi megapixels">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-rose-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-rose-50 text-rose-800 border-rose-200" style="border-radius: 0px;">PIXELS & VIEWING DPI</span>
+<a id="toolCard_dpi" data-slug="dpi" data-division="graph" data-priority="12" href="/en/print-resolution-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('dpi');" style="border-radius: 0px;" data-tags="dpi risoluzione pixel centimetri stampa photoshop indesign 300 dpi megapixels">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-rose-700 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolDpiTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">PrintDPI</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolDpiTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">PrintDPI</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-graph bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/50" style="border-radius: 0px;">DPI / PPI · Inches</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolDpiDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Pixels to inches/cm print resolution converter: verify 300 DPI print sharpness and optimal viewing distance.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Pixels ↔ In/cm • 300 DPI • Distance</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolDpiDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Check if artwork will print sharp or pixelated based on print dimensions and viewing distance.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-rose-700 dark:text-rose-400 mr-1">Output:</span>max print size in, effective DPI, viewing distance
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_dorso" data-slug="dorso" data-division="graph" data-priority="15" href="/en/book-spine-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('dorso');" style="border-radius: 0px;" data-tags="dorso libro brossura spessore dorso grammatura carta editoria indesign kdp amazon">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-rose-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-rose-50 text-rose-800 border-rose-200" style="border-radius: 0px;">PUBLISHING & KDP</span>
+<a id="toolCard_dorso" data-slug="dorso" data-division="graph" data-priority="15" href="/en/book-spine-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('dorso');" style="border-radius: 0px;" data-tags="dorso libro brossura spessore dorso grammatura carta editoria indesign kdp amazon">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-rose-700 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolDorsoTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">SpineWidth</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolDorsoTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">SpineWidth</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-graph bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/50" style="border-radius: 0px;">Perfect Bound · mm/in</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolDorsoDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Book spine width in mm and inches from page count, paper GSM/PPI, and bulk, plus full wrap cover dimensions for KDP & IngramSpark.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Spine mm/in • KDP • IngramSpark</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolDorsoDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Calculate exact book spine width for KDP and offset cover templates based on paper stock.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-rose-700 dark:text-rose-400 mr-1">Output:</span>spine width mm/in, hinge allowance, full cover size
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_copertura" data-slug="copertura" data-division="graph" data-priority="16" href="/en/cmyk-ink-coverage-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('copertura');" style="border-radius: 0px;" data-tags="copertura inchiostro cmyk tac 300% consumo inchiostro offset digitale litografia foglio macchina">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-rose-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-rose-50 text-rose-800 border-rose-200" style="border-radius: 0px;">CMYK & INK COST</span>
+<a id="toolCard_copertura" data-slug="copertura" data-division="graph" data-priority="16" href="/en/cmyk-ink-coverage-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('copertura');" style="border-radius: 0px;" data-tags="copertura inchiostro cmyk tac 300% consumo inchiostro offset digitale litografia foglio macchina">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-rose-700 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolCoperturaTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">InkCoverage</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolCoperturaTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">InkCoverage</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-graph bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/50" style="border-radius: 0px;">CMYK · TAC %</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolCoperturaDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Real-time C, M, Y, K ink coverage %, Total Area Coverage (TAC) heatmap check, and ink cost per print run.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">CMYK Separation  •  TAC Heatmap  •  Run Cost</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolCoperturaDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Analyze Total Area Coverage (TAC) on press files to prevent smudging and estimate ink cost.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-rose-700 dark:text-rose-400 mr-1">Output:</span>peak TAC %, ink weight g, cost per impression
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_tinta" data-slug="tinta" data-division="graph" data-priority="17" href="/en/pantone-ink-mixing-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('tinta');" style="border-radius: 0px;" data-tags="tinta inchiostro pantone mixing miscelazione colori formula inchiostro serigrafia flexo">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-rose-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 8 4 4-4 4"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-rose-50 text-rose-800 border-rose-200" style="border-radius: 0px;">CMYK & PRESS PROOF</span>
+<a id="toolCard_tinta" data-slug="tinta" data-division="graph" data-priority="17" href="/en/pantone-ink-mixing-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('tinta');" style="border-radius: 0px;" data-tags="tinta inchiostro pantone mixing miscelazione colori formula inchiostro serigrafia flexo">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-rose-700 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 8 4 4-4 4"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolTintaTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">InkMatrix</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolTintaTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">InkMatrix</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-graph bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/50" style="border-radius: 0px;">CMYK Grid · ±5%</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolTintaDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                HEX, RGB & CMYK color converter and swatch bracketing matrix for US Letter, Tabloid, and 13x19 Super B presses.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">±5% Step Matrix • Press • CMYK</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolTintaDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Generate a CMYK color bracketing sheet to dial in exact spot shades on press.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-rose-700 dark:text-rose-400 mr-1">Output:</span>CMYK/HEX swatch grid, ±5% step proof sheet
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
-<a id="toolCard_resa" data-slug="resa" data-division="graph" data-priority="22" href="/en/paper-cutting-yield-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('resa');" style="border-radius: 0px;" data-tags="resa carta foglio macchina formato 70x100 64x88 sra3 nesting pose per foglio senso fibra">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-rose-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><path d="m3 9 18 6"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-rose-50 text-rose-800 border-rose-200" style="border-radius: 0px;">SHEET NESTING & CUT</span>
+<a id="toolCard_resa" data-slug="resa" data-division="graph" data-priority="22" href="/en/paper-cutting-yield-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('resa');" style="border-radius: 0px;" data-tags="resa carta foglio macchina formato 70x100 64x88 sra3 nesting pose per foglio senso fibra">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-rose-700 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><path d="m3 9 18 6"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolResaTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">SheetImposition</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolResaTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">SheetImposition</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-graph bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/50" style="border-radius: 0px;">Letter · Tabloid · 13×19</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolResaDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                2D press-sheet imposition calculator for US Letter, Tabloid, and Super B: cuts per sheet, waste %, and grain direction.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">2D Nesting  •  Less Waste  •  Grain</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolResaDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Maximize cuts per press sheet with 2D rotation nesting, scrap %, and paper grain check.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-rose-700 dark:text-rose-400 mr-1">Output:</span>cuts per sheet, sheets needed, waste %, ream weight
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
@@ -2595,130 +2418,94 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
                     <!-- Tool 1: ShelfLife & Export Date -->
-                    <a id="toolCard_shelflife" data-slug="shelflife" data-division="food" data-priority="18" href="/en/shelf-life-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('shelflife');" style="border-radius: 0px;" data-tags="shelflife scadenza data etichetta alimentare tmc reg 1169 export usa fda cfia shelf life">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-orange-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-orange-50 text-orange-700 border-orange-200" style="border-radius: 0px;">FDA • CFIA • EU • GCC</span>
+                    <a id="toolCard_shelflife" data-slug="shelflife" data-division="food" data-priority="18" href="/en/shelf-life-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('shelflife');" style="border-radius: 0px;" data-tags="shelflife scadenza data etichetta alimentare tmc reg 1169 export usa fda cfia shelf life">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-orange-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolShelfLifeTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">ShelfLife Export</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolShelfLifeTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">ShelfLife Export</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-food bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-700/50" style="border-radius: 0px;">FDA · CFIA · EU · GCC</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolShelfLifeDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Calculate Best-By and Use-By dates (MM/DD/YYYY), 5-digit Julian lot codes, and export date formats (FDA, CFIA, EU, GCC).
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">FDA 21 CFR  •  Canada CFIA  •  EU / GCC</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolShelfLifeDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Compute Best-By/Use-By dates, Julian lot codes, and export date formats for global compliance.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-orange-700 dark:text-orange-400 mr-1">Output:</span>MM/DD/YYYY dates, 5-digit Julian lot, export formats
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
                     <!-- Tool 2: NutriExport Converter -->
-                    <a id="toolCard_nutriexport" data-slug="nutriexport" data-division="food" data-priority="19" href="/en/nutri-export-converter" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('nutriexport');" style="border-radius: 0px;" data-tags="nutriexport nutrizione fda 21 cfr 101.9 racc sodio sale tabelle nutrizionali export usa">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-orange-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-orange-50 text-orange-700 border-orange-200" style="border-radius: 0px;">FDA 21 CFR • RACC</span>
+                    <a id="toolCard_nutriexport" data-slug="nutriexport" data-division="food" data-priority="19" href="/en/nutri-export-converter" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('nutriexport');" style="border-radius: 0px;" data-tags="nutriexport nutrizione fda 21 cfr 101.9 racc sodio sale tabelle nutrizionali export usa">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-orange-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolNutriExportTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">NutriExport Converter</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolNutriExportTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">NutriExport Converter</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-food bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-700/50" style="border-radius: 0px;">FDA 21 CFR · RACC</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolNutriExportDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Convert EU 100g nutrition tables to US FDA 21 CFR 101.9 RACC serving sizes, Salt to Sodium mg, and official FDA rounding.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">EU → FDA • Salt/Sodium • % DV</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolNutriExportDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Convert EU 100 g nutrition tables into US FDA RACC serving labels with official rounding.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-orange-700 dark:text-orange-400 mr-1">Output:</span>RACC serving values, sodium mg, % DV, FDA rounding
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
                     <!-- Tool 3: BatchScaler Pro -->
-                    <a id="toolCard_impasti" data-slug="impasti" data-division="food" data-priority="20" href="/en/batch-scaler-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('impasti');" style="border-radius: 0px;" data-tags="impasti panificazione pasticceria bakers percentage scalatore ricette pane pizza lotti">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-orange-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-orange-50 text-orange-700 border-orange-200" style="border-radius: 0px;">BAKER'S % • BATCHES</span>
+                    <a id="toolCard_impasti" data-slug="impasti" data-division="food" data-priority="20" href="/en/batch-scaler-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('impasti');" style="border-radius: 0px;" data-tags="impasti panificazione pasticceria bakers percentage scalatore ricette pane pizza lotti">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-orange-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolImpastiTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">BatchScaler Pro</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolImpastiTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">BatchScaler Pro</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-food bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-700/50" style="border-radius: 0px;">Baker's % · 100%</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolImpastiDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                Commercial baker's percentage (flour = 100%) batch scaler with bench waste margin and bake-loss yield compensation.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Baker's % • Shrinkage • Yield</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolImpastiDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Scale commercial bakery and lab formulas by total batch weight, unit count, or limiting flour.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-orange-700 dark:text-orange-400 mr-1">Output:</span>ingredient weights g/oz, bench waste, bake-loss A4
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
                     <!-- Tool 4: HygroBalance Lab -->
-                    <a id="toolCard_idratazione" data-slug="idratazione" data-division="food" data-priority="21" href="/en/hydration-balance-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-6 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col justify-between h-full" onclick="if(window.openToolInTab) window.openToolInTab('idratazione');" style="border-radius: 0px;" data-tags="idratazione impasti igrometria temperatura acqua impasto t-base ghiaccio impastatrice farina">
-                        <div class="space-y-3">
-                            <!-- Visual Header & Clean Pictogram -->
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-orange-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                                </div>
-                                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-1 border bg-orange-50 text-orange-700 border-orange-200" style="border-radius: 0px;">DDT & ICE</span>
+                    <a id="toolCard_idratazione" data-slug="idratazione" data-division="food" data-priority="21" href="/en/hydration-balance-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('idratazione');" style="border-radius: 0px;" data-tags="idratazione impasti igrometria temperatura acqua impasto t-base ghiaccio impastatrice farina">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-orange-600 flex items-center justify-center text-white shrink-0 p-2 shadow-2xs" style="border-radius: 0px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
                             </div>
-
-                            <!-- Title -->
-                            <div>
-                                <h3 id="toolIdratazioneTitle" class="text-[18px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 transition tracking-tight mt-[18px]">HygroBalance Lab</h3>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="toolIdratazioneTitle" class="text-[17px] font-bold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition tracking-tight leading-snug">HygroBalance Lab</h3>
+                                <span class="inline-block mt-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] px-1.5 py-0.5 border tabular-nums badge-food bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-700/50" style="border-radius: 0px;">True Hydration · DDT</span>
                             </div>
-
-                            <!-- Plain Description -->
-                            <p id="toolIdratazioneDesc" class="text-[14px] text-[#475569] dark:text-slate-400 leading-[1.55] mt-2 line-clamp-3">
-                                True dough hydration calculator (water in eggs, butter, milk, levain) plus Desired Dough Temp (DDT) and ice calculation.
-                            </p>
-
-                            <!-- Feature Tags -->
-                            <div class="tool-tags-row text-[12px] font-medium text-slate-500 dark:text-slate-400 tracking-tight">Hydration • DDT • Ice Calc</div>
                         </div>
-
-                        <!-- Action Link -->
-                        <div class="pt-3.5 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between mt-4">
-                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
-                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <p id="toolIdratazioneDesc" class="mt-3 text-[13.5px] text-[#334155] dark:text-slate-300 leading-[1.48] font-medium">
+                            Calculate true dough hydration from eggs, milk, butter, and levain plus water/ice temp.
+                        </p>
+                        <div class="tool-output-row mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[12px] leading-[1.45] text-slate-600 dark:text-slate-400 tabular-nums">
+                            <span class="font-bold uppercase tracking-[0.04em] text-[10.5px] text-orange-700 dark:text-orange-400 mr-1">Output:</span>true hydration %, free water, DDT water/ice temp
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-[#F1F5F9] dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[13px] font-semibold text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Open Calculator</span>
+                            <svg class="w-3.5 h-3.5 text-[#0F172A] dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-150 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </div>
                     </a>
 
@@ -3276,7 +3063,7 @@
 
     <!-- Translations & Client Logic -->
     <script>
-        const TRANSLATIONS = {"it": {"title": "OmniTools Lab — Calcolatori Tecnici e Finanziari Online", "tagline": "Precision Utilities Suite", "hero_badge": "Gratuito • Zero Registrazione • 100% Offline", "hero_title": "Calcoli e verifiche tecniche in tempo reale.", "hero_subtitle": "Calcolatori tecnici di precisione per edilizia, grafica, finanza e food export. Formule di riferimento, zero registrazioni, subito pronti offline.", "search_placeholder": "Cerca formula, norma o tool (es. rampa, cmyk, mutuo, shelflife, impasti...)", "method_title": "Suite Methodology & Standards", "method_1_title": "Calcolo Deterministico Locale", "method_1_desc": "Tutti i calcoli vengono eseguiti nel browser in tempo reale: nessun dato numerico, ricetta o file lascia il dispositivo. Funziona anche offline come PWA.", "method_2_title": "Standards & Disclosed Formulas", "method_2_desc": "Ogni strumento esplicita formule e standard di riferimento (DM 236/89, ADA, Blondel, UNI EN 12056, GS1, Reg. UE 1169/2011, FDA 21 CFR, CFIA, GSO 150).", "method_3_title": "Esportazione Tecnica Immediata", "method_3_desc": "Output pronti per cantiere, stampa e laboratorio: schede tecniche A4 impaginate, tabelle CSV, codici vettoriali SVG puri e link condivisibili con parametri.", "filter_all": "OmniTools", "filter_building": "OmniBuilding", "filter_graph": "OmniGraph", "filter_finance": "OmniFinance", "filter_food": "OmniFood", "btn_open": "Apri Strumento", "division_building_title": "OmniBuilding", "division_building_desc": "Edilizia, cantiere e impianti di fabbricazione", "division_graph_title": "OmniGraph", "division_graph_desc": "Grafica editoriale, prestampa e tipografia", "division_finance_title": "OmniFinance", "division_finance_desc": "Finanza quantitativa, mutui, investimenti e pricing", "division_food_title": "OmniFood", "division_food_desc": "Etichettatura internazionale, date di scadenza multiformato e ingegneria di laboratorio", "tool_rampe_title": "RampaFacile", "tool_rampe_hook": "La rampa è a norma?", "tool_rampe_desc": "Calcola pendenza %, gradi e lunghezza a terra per disabili (DM 236/89) e garage in 1 secondo.", "tool_rampe_cta": "Calcola Rampa Ora", "tool_scale_title": "ScalaFacile", "tool_scale_hook": "Quanti gradini servono?", "tool_scale_desc": "Trova numero di gradini, alzata e pedata perfetti con la formula ergonomica di Blondel.", "tool_scale_cta": "Progetta Scala Ora", "tool_tubi_title": "ScaricoFacile", "tool_tubi_hook": "L'acqua scorre o si intasa?", "tool_tubi_desc": "Pendenza corretta, dislivello al metro e verifica autopulizia per tubazioni di scarico (UNI EN 12056).", "tool_tubi_cta": "Calcola Pendenza Tubo", "tool_tetto_title": "TettoFacile", "tool_tetto_hook": "Pendenza e sviluppo trave?", "tool_tetto_desc": "Calcolo pendenza falda tetto in gradi e %, quota colmo, lunghezza reale della trave e superficie.", "tool_tetto_cta": "Calcola Pendenza Tetto", "tool_taglio_title": "TaglioOttimo", "tool_taglio_hook": "Come tagliare con zero sfrido?", "tool_taglio_desc": "Ottimizzatore di taglio 1D per travi, barre e tubi. Riduci lo sfrido con algoritmo bin-packing e spessore lama.", "tool_taglio_cta": "Ottimizza Taglio Ora", "tool_piastrelle_title": "PiastrellaFacile", "tool_piastrelle_hook": "Quante piastrelle e colla comprare?", "tool_piastrelle_desc": "Calcolatore pavimenti e rivestimenti: sfrido per tagli, numero scatole, sacchi colla e stucco fughe con distinta spesa.", "tool_piastrelle_cta": "Calcola Piastrelle Ora", "tool_dorso_title": "DorsoFacile", "tool_dorso_hook": "Quanto è spesso il libro?", "tool_dorso_desc": "Calcola lo spessore esatto del dorso per la copertina in base a pagine, grammatura e carta.", "tool_dorso_cta": "Calcola Spessore Dorso", "tool_dpi_title": "RisoluzioneFacile", "tool_dpi_hook": "Verrà sgranato in stampa?", "tool_dpi_desc": "Converti Pixel in Centimetri e verifica i DPI ideali in base alla distanza di visione dell'occhio.", "tool_dpi_cta": "Verifica Risoluzione", "tool_tinta_title": "TintaPerfetta", "tool_tinta_hook": "Il colore non torna in stampa?", "tool_tinta_desc": "Genera matrici cromatiche di scarto per azzeccare la tinta al primo colpo su rotative e stampanti digitali.", "tool_tinta_cta": "Genera Matrice Prova", "tool_tinta_badge": "CMYK & Rotativa", "tool_barcode_title": "OmniBarcode", "tool_barcode_hook": "Il codice passerà alla cassa?", "tool_barcode_desc": "Genera codici a barre SVG vettoriali puri (EAN-13, Tessera Sanitaria Code 39, Code 128) con verifica contrasto laser 670 nm GS1.", "tool_barcode_cta": "Genera Codice a Barre", "tool_barcode_badge": "GS1 & Vettoriale", "tool_copertura_title": "CoperturaFacile", "tool_copertura_hook": "Quanto inchiostro consumerà la commessa?", "tool_copertura_desc": "Analisi densitometrica CMYK e TAC (Total Area Coverage) in tempo reale. Calcola il consumo in grammi e il costo copia con privacy totale.", "tool_copertura_cta": "Calcola Copertura & Costi", "tool_copertura_badge": "CMYK & Costo Copia", "tool_resa_title": "ResaCarta", "tool_resa_hook": "Quante pose entrano nel foglio macchina?", "tool_resa_desc": "Ottimizzazione taglio da 70x100, 64x88 e SRA3. Calcolo pose con rotazione, sfrido %, peso commessa e verifica senso fibra per la piega.", "tool_resa_cta": "Calcola Resa Fogli", "tool_resa_badge": "Nesting & Taglio", "tool_mutuo_title": "MutuoFacile", "tool_mutuo_hook": "Quanto peserà la rata sul tuo stipendio?", "tool_mutuo_desc": "Calcola la rata mensile costante, il totale interessi bancari, il piano di ammortamento e la sostenibilità con la regola bancaria del 33%.", "tool_mutuo_cta": "Calcola Rata Mutuo", "tool_mutuo_badge": "Ammortamento Francese", "tool_pac_title": "InteresseComposto", "tool_pac_hook": "Quanto varrà il tuo piano di accumulo tra 20 anni?", "tool_pac_desc": "Simula il potere dell'interesse composto con versamenti periodici. Calcola il montante futuro e la rendita passiva mensile sostenibile (Regola del 4% FIRE).", "tool_pac_cta": "Simula Crescita PAC", "tool_pac_badge": "PAC & Rendita 4%", "tool_margine_title": "MargineFacile", "tool_margine_hook": "Stai calcolando il margine o solo il ricarico?", "tool_margine_desc": "Risolvi la confusione tra margine di profitto e markup. Calcola il prezzo di vendita da costo unitario (COGS) e scorpora le aliquote IVA.", "tool_margine_cta": "Calcola Margine & Prezzo", "tool_margine_badge": "Markup & Gross Margin", "tool_estinzione_title": "EstinzioneFacile", "tool_estinzione_hook": "Conviene abbassare la rata o accorciare gli anni?", "tool_estinzione_desc": "Simula l'estinzione anticipata parziale del mutuo. Confronta il taglio della rata mensile con la riduzione degli anni e calcola il risparmio netto di interessi (zero penali).", "tool_estinzione_cta": "Simula Estinzione Ora", "tool_estinzione_badge": "Legge Bersani", "tool_risparmio_title": "ObiettivoRisparmio", "tool_risparmio_hook": "Quanto devi mettere da parte al mese?", "tool_risparmio_desc": "Calcola la quota di accantonamento mensile per anticipo casa, auto, fondo emergenza o viaggi, con o senza rendimento composto.", "tool_risparmio_cta": "Calcola Quota Risparmio", "tool_risparmio_badge": "Sinking Fund", "tool_fire_title": "FIRE & 4% Rule Passiva", "tool_fire_hook": "Quanto capitale ti serve per smettere di lavorare?", "tool_fire_desc": "Calcola il tuo FIRE Number secondo lo Studio Trinity (regola del 4% / 25x spese annue), gli anni alla libertà finanziaria e la traiettoria di accumulo.", "tool_fire_cta": "Calcola Libertà FIRE", "tool_fire_badge": "Trinity Study 4%", "share_title": "Ti sono utili questi strumenti?", "share_sub": "Condividi la suite con colleghi, collaboratori o clienti", "share_copy": "Copia Link", "share_copied": "Copiato!", "suggest_banner": "Hai bisogno di un calcolo specifico?", "suggest_btn": "Suggerisci Tool", "nav_partner": "Become an Official Partner or Sponsor of OmniTools Lab", "legal_disclaimer": "<strong>Note Legali e Manleva:</strong> Gli strumenti della suite OmniTools Lab hanno finalità orientativa, didattica e di pre-verifica. Non sostituiscono il calcolo esecutivo, l'asseverazione o la consulenza professionale di tecnici o consulenti abilitati.", "rights_reserved": "© 2026 OmniTools Network — Tutti i diritti riservati."}, "en": {"title": "OmniTools Lab — Precision Engineering & Financial Online Calculators", "tagline": "Precision Utilities Suite", "hero_badge": "100% Free • No Sign-Up • Offline Ready", "hero_title": "Real-time technical calculations & verification.", "hero_subtitle": "Precision engineering, print, financial and food export calculators. Reference formulas, zero sign-up, instant offline readiness.", "search_placeholder": "Search formula, standard or tool (e.g. ramp, cmyk, mortgage, shelflife, dough...)", "method_title": "Suite Method & Guarantees", "method_1_title": "Deterministic Local Computing", "method_1_desc": "All calculations run in real time inside your browser: no numbers, recipes or files ever leave your device. Works offline as a PWA.", "method_2_title": "Declared Standards & Formulas", "method_2_desc": "Every tool states its reference formulas and regulations (ADA, DM 236/89, Blondel, EN 12056, GS1, EU Reg. 1169/2011, FDA 21 CFR, CFIA, GSO 150).", "method_3_title": "Instant Technical Export", "method_3_desc": "Ready for job sites, pressrooms and labs: formatted A4 specification sheets, CSV tables, pure vector SVGs and shareable parameter links.", "filter_all": "OmniTools", "filter_building": "OmniBuilding", "filter_graph": "OmniGraph", "filter_finance": "OmniFinance", "filter_food": "OmniFood", "btn_open": "Open Tool", "division_building_title": "OmniBuilding", "division_building_desc": "Civil engineering, job site and fabrication piping", "division_graph_title": "OmniGraph", "division_graph_desc": "Graphic design, prepress and offset/digital printing", "division_finance_title": "OmniFinance", "division_finance_desc": "Quantitative finance, mortgages, wealth compounding and commercial pricing", "division_food_title": "OmniFood", "division_food_desc": "International labeling, multi-standard expiry dates and laboratory foodtech", "tool_rampe_title": "RampMaster", "tool_rampe_hook": "Is your ramp code-compliant?", "tool_rampe_desc": "Calculate slope %, degrees and run distance for wheelchair ADA ramps and parking garages in 1 second.", "tool_rampe_cta": "Calculate Ramp Now", "tool_scale_title": "StairMaster", "tool_scale_hook": "How many steps do you need?", "tool_scale_desc": "Find the ideal number of steps, rise and run with US IRC R311.7 code (7-11 rule & 2R+T).", "tool_scale_cta": "Design Stairs Now", "tool_tubi_title": "DrainSlope", "tool_tubi_hook": "Will water drain or clog?", "tool_tubi_desc": "Proper fall %, drop per meter/foot and self-cleansing velocity check for drainage pipes (EN 12056 & IPC).", "tool_tubi_cta": "Calculate Pipe Slope", "tool_tetto_title": "RoofMaster", "tool_tetto_hook": "Pitch angle and rafter length?", "tool_tetto_desc": "Roof pitch calculation in degrees and %, ridge height, true rafter run and total surface area.", "tool_tetto_cta": "Calculate Roof Pitch", "tool_taglio_title": "CutOptimizer 1D", "tool_taglio_hook": "How to cut with zero scrap waste?", "tool_taglio_desc": "1D linear cut nesting optimizer for bars, beams and pipes. Minimize offcut waste with bin-packing & kerf.", "tool_taglio_cta": "Optimize Cut Now", "tool_piastrelle_title": "TileMaster", "tool_piastrelle_hook": "How many tiles, boxes, and adhesive bags to buy?", "tool_piastrelle_desc": "Floor and wall tiling calculator: cutting waste percentage, box count, thinset bags (lb/kg), and grout with shopping list.", "tool_piastrelle_cta": "Calculate Tiles Now", "tool_dorso_title": "SpineCalc", "tool_dorso_hook": "How thick is the book spine?", "tool_dorso_desc": "Calculate exact book spine thickness for cover layout based on page count, paper weight and bulk factor.", "tool_dorso_cta": "Calculate Spine Width", "tool_dpi_title": "ResolutionCalc", "tool_dpi_hook": "Will it print sharp or pixelated?", "tool_dpi_desc": "Convert Pixels to Centimeters/Inches and check optimal DPI based on human eye viewing distance.", "tool_dpi_cta": "Verify Print Resolution", "tool_tinta_title": "InkMatch CMYK", "tool_tinta_hook": "Color doesn't match on press?", "tool_tinta_desc": "Generate fine CMYK step matrix proofs to hit the exact spot shade on web press and digital printers.", "tool_tinta_cta": "Generate Proof Matrix", "tool_tinta_badge": "CMYK & Web Press", "tool_barcode_title": "OmniBarcode", "tool_barcode_hook": "Will it scan at the checkout?", "tool_barcode_desc": "Generate pure vector SVG barcodes (UPC-A, EAN-13, Code 128, Code 39) with official GS1 670 nm laser contrast check.", "tool_barcode_cta": "Generate Barcode", "tool_barcode_badge": "GS1 & Pure Vector", "tool_copertura_title": "InkCoverage", "tool_copertura_hook": "How much ink will the print run consume?", "tool_copertura_desc": "Real-time CMYK and TAC densitometric analysis. Calculate ink weight in grams and cost per impression locally.", "tool_copertura_cta": "Calculate Coverage & Ink Cost", "tool_copertura_badge": "CMYK & Cost per Sheet", "tool_resa_title": "SheetImposition", "tool_resa_hook": "How many cuts fit on the press sheet?", "tool_resa_desc": "Nesting optimizer for US Letter, Tabloid, and 13×19 Super B. Computes yield, scrap %, order weight, and grain direction.", "tool_resa_cta": "Calculate Sheet Yield", "tool_resa_badge": "Nesting & Slitting", "tool_mutuo_title": "MortgageCalc", "tool_mutuo_hook": "How much will the monthly payment impact your salary?", "tool_mutuo_desc": "Calculate fixed monthly P&I payment, total interest, amortization schedule, and the US 28% front-end DTI rule.", "tool_mutuo_cta": "Calculate Mortgage Payment", "tool_mutuo_badge": "30-Yr Fixed & DTI", "tool_pac_title": "CompoundInterest", "tool_pac_hook": "What will your monthly DCA plan be worth in 20 years?", "tool_pac_desc": "Simulate the power of compound returns with monthly deposits. Forecast future portfolio wealth & sustainable FIRE 4% rule income.", "tool_pac_cta": "Simulate DCA Compounding", "tool_pac_badge": "DCA & 4% Rule", "tool_margine_title": "MarginMaster", "tool_margine_hook": "Are you calculating profit margin or just markup?", "tool_margine_desc": "Clarify the confusion between profit margin and markup %. Calculate selling price from COGS and unbundle VAT/sales tax.", "tool_margine_cta": "Calculate Margin & Price", "tool_margine_badge": "Markup & Gross Margin", "tool_estinzione_title": "EarlyPayoffCalc", "tool_estinzione_hook": "Is it better to lower monthly payments or shorten the loan term?", "tool_estinzione_desc": "Compare a Mortgage Recast vs. Principal Curtailment, see total US interest saved, and reach 20% equity to drop PMI.", "tool_estinzione_cta": "Simulate Early Payoff", "tool_estinzione_badge": "Recast & PMI", "tool_risparmio_title": "SavingsTarget", "tool_risparmio_hook": "How much should you save each month to reach your goal?", "tool_risparmio_desc": "Calculate required monthly savings for house downpayment, car, emergency fund or travel, with or without interest yield.", "tool_risparmio_cta": "Calculate Monthly Target", "tool_risparmio_badge": "Sinking Fund", "tool_fire_title": "FIRE & Passive Income", "tool_fire_hook": "How much wealth do you need to retire early?", "tool_fire_desc": "Calculate your FIRE target based on the Trinity Study (4% rule / 25x annual expenses), years to financial freedom and portfolio trajectory.", "tool_fire_cta": "Calculate FIRE Freedom", "tool_fire_badge": "Trinity Study 4%", "share_title": "Do you find these tools useful?", "share_sub": "Share the suite with coworkers, contractors, or clients", "share_copy": "Copy Link", "share_copied": "Copied!", "suggest_banner": "Need a specific calculation?", "suggest_btn": "Suggest Tool", "nav_partner": "Become an Official Partner or Sponsor of the OmniTools Suite", "legal_disclaimer": "<strong>Legal Disclaimer:</strong> The tools in the OmniTools Lab suite are provided for guidance, educational, and preliminary estimation purposes only. They do not replace certified calculations, structural engineering, or certified financial advice.", "rights_reserved": "© 2026 OmniTools Network — All rights reserved."}};
+        const TRANSLATIONS = {"it": {"title": "OmniTools Lab — Calcolatori Tecnici e Finanziari Online", "tagline": "Precision Utilities Suite", "hero_badge": "Gratuito • Zero Registrazione • 100% Offline", "hero_title": "Calcoli e verifiche tecniche in tempo reale.", "hero_subtitle": "Calcolatori tecnici di precisione per edilizia, grafica, finanza e food export. Formule di riferimento, zero registrazioni, subito pronti offline.", "search_placeholder": "Cerca formula, norma o tool (es. rampa, cmyk, mutuo, shelflife, impasti...)", "method_title": "Suite Methodology & Standards", "method_1_title": "Calcolo Deterministico Locale", "method_1_desc": "Tutti i calcoli vengono eseguiti nel browser in tempo reale: nessun dato numerico, ricetta o file lascia il dispositivo. Funziona anche offline come PWA.", "method_2_title": "Standards & Disclosed Formulas", "method_2_desc": "Ogni strumento esplicita formule e standard di riferimento (DM 236/89, ADA, Blondel, UNI EN 12056, GS1, Reg. UE 1169/2011, FDA 21 CFR, CFIA, GSO 150).", "method_3_title": "Esportazione Tecnica Immediata", "method_3_desc": "Output pronti per cantiere, stampa e laboratorio: schede tecniche A4 impaginate, tabelle CSV, codici vettoriali SVG puri e link condivisibili con parametri.", "filter_all": "OmniTools", "filter_building": "OmniBuilding", "filter_graph": "OmniGraph", "filter_finance": "OmniFinance", "filter_food": "OmniFood", "btn_open": "Apri Strumento", "division_building_title": "OmniBuilding", "division_building_desc": "Edilizia, cantiere e impianti di fabbricazione", "division_graph_title": "OmniGraph", "division_graph_desc": "Grafica editoriale, prestampa e tipografia", "division_finance_title": "OmniFinance", "division_finance_desc": "Finanza quantitativa, mutui, investimenti e pricing", "division_food_title": "OmniFood", "division_food_desc": "Etichettatura internazionale, date di scadenza multiformato e ingegneria di laboratorio", "tool_rampe_title": "RampaFacile", "tool_rampe_hook": "La rampa è a norma?", "tool_rampe_desc": "Calcola pendenza %, gradi e lunghezza a terra per disabili (DM 236/89) e garage in 1 secondo.", "tool_rampe_cta": "Calcola Rampa Ora", "tool_scale_title": "ScalaFacile", "tool_scale_hook": "Quanti gradini servono?", "tool_scale_desc": "Trova numero di gradini, alzata e pedata perfetti con la formula ergonomica di Blondel.", "tool_scale_cta": "Progetta Scala Ora", "tool_tubi_title": "ScaricoFacile", "tool_tubi_hook": "L'acqua scorre o si intasa?", "tool_tubi_desc": "Pendenza corretta, dislivello al metro e verifica autopulizia per tubazioni di scarico (UNI EN 12056).", "tool_tubi_cta": "Calcola Pendenza Tubo", "tool_tetto_title": "TettoFacile", "tool_tetto_hook": "Pendenza e sviluppo trave?", "tool_tetto_desc": "Calcolo pendenza falda tetto in gradi e %, quota colmo, lunghezza reale della trave e superficie.", "tool_tetto_cta": "Calcola Pendenza Tetto", "tool_taglio_title": "TaglioOttimo", "tool_taglio_hook": "Come tagliare con zero sfrido?", "tool_taglio_desc": "Ottimizzatore di taglio 1D per travi, barre e tubi. Riduci lo sfrido con algoritmo bin-packing e spessore lama.", "tool_taglio_cta": "Ottimizza Taglio Ora", "tool_piastrelle_title": "PiastrellaFacile", "tool_piastrelle_hook": "Quante piastrelle e colla comprare?", "tool_piastrelle_desc": "Calcolatore pavimenti e rivestimenti: sfrido per tagli, numero scatole, sacchi colla e stucco fughe con distinta spesa.", "tool_piastrelle_cta": "Calcola Piastrelle Ora", "tool_dorso_title": "DorsoFacile", "tool_dorso_hook": "Quanto è spesso il libro?", "tool_dorso_desc": "Calcola lo spessore esatto del dorso per la copertina in base a pagine, grammatura e carta.", "tool_dorso_cta": "Calcola Spessore Dorso", "tool_dpi_title": "RisoluzioneFacile", "tool_dpi_hook": "Verrà sgranato in stampa?", "tool_dpi_desc": "Converti Pixel in Centimetri e verifica i DPI ideali in base alla distanza di visione dell'occhio.", "tool_dpi_cta": "Verifica Risoluzione", "tool_tinta_title": "TintaPerfetta", "tool_tinta_hook": "Il colore non torna in stampa?", "tool_tinta_desc": "Genera matrici cromatiche di scarto per azzeccare la tinta al primo colpo su rotative e stampanti digitali.", "tool_tinta_cta": "Genera Matrice Prova", "tool_tinta_badge": "CMYK & Rotativa", "tool_barcode_title": "OmniBarcode", "tool_barcode_hook": "Il codice passerà alla cassa?", "tool_barcode_desc": "Genera codici a barre SVG vettoriali puri (EAN-13, Tessera Sanitaria Code 39, Code 128) con verifica contrasto laser 670 nm GS1.", "tool_barcode_cta": "Genera Codice a Barre", "tool_barcode_badge": "GS1 & Vettoriale", "tool_copertura_title": "CoperturaFacile", "tool_copertura_hook": "Quanto inchiostro consumerà la commessa?", "tool_copertura_desc": "Analisi densitometrica CMYK e TAC (Total Area Coverage) in tempo reale. Calcola il consumo in grammi e il costo copia con privacy totale.", "tool_copertura_cta": "Calcola Copertura & Costi", "tool_copertura_badge": "CMYK & Costo Copia", "tool_resa_title": "ResaCarta", "tool_resa_hook": "Quante pose entrano nel foglio macchina?", "tool_resa_desc": "Ottimizzazione taglio da 70x100, 64x88 e SRA3. Calcolo pose con rotazione, sfrido %, peso commessa e verifica senso fibra per la piega.", "tool_resa_cta": "Calcola Resa Fogli", "tool_resa_badge": "Nesting & Taglio", "tool_mutuo_title": "MutuoFacile", "tool_mutuo_hook": "Quanto peserà la rata sul tuo stipendio?", "tool_mutuo_desc": "Calcola la rata mensile costante, il totale interessi bancari, il piano di ammortamento e la sostenibilità con la regola bancaria del 33%.", "tool_mutuo_cta": "Calcola Rata Mutuo", "tool_mutuo_badge": "Ammortamento Francese", "tool_pac_title": "InteresseComposto", "tool_pac_hook": "Quanto varrà il tuo piano di accumulo tra 20 anni?", "tool_pac_desc": "Simula il potere dell'interesse composto con versamenti periodici. Calcola il montante futuro e la rendita passiva mensile sostenibile (Regola del 4% FIRE).", "tool_pac_cta": "Simula Crescita PAC", "tool_pac_badge": "PAC & Rendita 4%", "tool_margine_title": "MargineFacile", "tool_margine_hook": "Stai calcolando il margine o solo il ricarico?", "tool_margine_desc": "Risolvi la confusione tra margine di profitto e markup. Calcola il prezzo di vendita da costo unitario (COGS) e scorpora le aliquote IVA.", "tool_margine_cta": "Calcola Margine & Prezzo", "tool_margine_badge": "Markup & Gross Margin", "tool_estinzione_title": "EstinzioneFacile", "tool_estinzione_hook": "Conviene abbassare la rata o accorciare gli anni?", "tool_estinzione_desc": "Simula l'estinzione anticipata parziale del mutuo. Confronta il taglio della rata mensile con la riduzione degli anni e calcola il risparmio netto di interessi (zero penali).", "tool_estinzione_cta": "Simula Estinzione Ora", "tool_estinzione_badge": "Legge Bersani", "tool_risparmio_title": "ObiettivoRisparmio", "tool_risparmio_hook": "Quanto devi mettere da parte al mese?", "tool_risparmio_desc": "Calcola la quota di accantonamento mensile per anticipo casa, auto, fondo emergenza o viaggi, con o senza rendimento composto.", "tool_risparmio_cta": "Calcola Quota Risparmio", "tool_risparmio_badge": "Sinking Fund", "tool_fire_title": "FIRE & 4% Rule Passiva", "tool_fire_hook": "Quanto capitale ti serve per smettere di lavorare?", "tool_fire_desc": "Calcola il tuo FIRE Number secondo lo Studio Trinity (regola del 4% / 25x spese annue), gli anni alla libertà finanziaria e la traiettoria di accumulo.", "tool_fire_cta": "Calcola Libertà FIRE", "tool_fire_badge": "Trinity Study 4%", "share_title": "Ti sono utili questi strumenti?", "share_sub": "Condividi la suite con colleghi, collaboratori o clienti", "share_copy": "Copia Link", "share_copied": "Copiato!", "suggest_banner": "Hai bisogno di un calcolo specifico?", "suggest_btn": "Suggerisci Tool", "nav_partner": "Become an Official Partner or Sponsor of OmniTools Lab", "legal_disclaimer": "<strong>Note Legali e Manleva:</strong> Gli strumenti della suite OmniTools Lab hanno finalità orientativa, didattica e di pre-verifica. Non sostituiscono il calcolo esecutivo, l'asseverazione o la consulenza professionale di tecnici o consulenti abilitati.", "rights_reserved": "© 2026 OmniTools Network — Tutti i diritti riservati."}, "en": {"title": "OmniTools Lab — Precision Engineering & Financial Online Calculators", "tagline": "Precision Utilities Suite", "hero_badge": "100% Free • No Sign-Up • Offline Ready", "hero_title": "Real-time technical calculations & verification.", "hero_subtitle": "Precision engineering, print, financial and food export calculators. Reference formulas, zero sign-up, instant offline readiness.", "search_placeholder": "Search formula, standard or tool (e.g. ramp, cmyk, mortgage, shelflife, dough...)", "method_title": "Suite Method & Guarantees", "method_1_title": "Deterministic Local Computing", "method_1_desc": "All calculations run in real time inside your browser: no numbers, recipes or files ever leave your device. Works offline as a PWA.", "method_2_title": "Declared Standards & Formulas", "method_2_desc": "Every tool states its reference formulas and regulations (ADA, DM 236/89, Blondel, EN 12056, GS1, EU Reg. 1169/2011, FDA 21 CFR, CFIA, GSO 150).", "method_3_title": "Instant Technical Export", "method_3_desc": "Ready for job sites, pressrooms and labs: formatted A4 specification sheets, CSV tables, pure vector SVGs and shareable parameter links.", "filter_all": "OmniTools", "filter_building": "OmniBuilding", "filter_graph": "OmniGraph", "filter_finance": "OmniFinance", "filter_food": "OmniFood", "btn_open": "Open Tool", "division_building_title": "OmniBuilding", "division_building_desc": "Civil engineering, job site and fabrication piping", "division_graph_title": "OmniGraph", "division_graph_desc": "Graphic design, prepress and offset/digital printing", "division_finance_title": "OmniFinance", "division_finance_desc": "Quantitative finance, mortgages, wealth compounding and commercial pricing", "division_food_title": "OmniFood", "division_food_desc": "International labeling, multi-standard expiry dates and laboratory foodtech", "tool_rampe_title": "RampMaster", "tool_rampe_hook": "Is your ramp code-compliant?", "tool_rampe_desc": "Check wheelchair ramp compliance under ADA standards and verify driveway slope grades.", "tool_rampe_cta": "Calculate Ramp Now", "tool_scale_title": "StairMaster", "tool_scale_hook": "How many steps do you need?", "tool_scale_desc": "Size residential and exterior stair stringers to IRC code without awkward step heights.", "tool_scale_cta": "Design Stairs Now", "tool_tubi_title": "PipeSlope", "tool_tubi_hook": "Will water drain or clog?", "tool_tubi_desc": "Verify drain pipe grade and total drop per foot to prevent clogging and ensure self-cleansing flow.", "tool_tubi_cta": "Calculate Pipe Slope", "tool_tetto_title": "RoofSlope", "tool_tetto_hook": "Pitch angle and rafter length?", "tool_tetto_desc": "Convert roof pitch to degrees and %, find ridge height, true rafter cut length, and roof area.", "tool_tetto_cta": "Calculate Roof Pitch", "tool_taglio_title": "CutListOptimizer", "tool_taglio_hook": "How to cut with zero scrap waste?", "tool_taglio_desc": "Optimize lumber, pipe, and steel bar cuts to minimize scrap while accounting for blade kerf.", "tool_taglio_cta": "Optimize Cut Now", "tool_piastrelle_title": "TileGrout", "tool_piastrelle_hook": "How many tiles, boxes, and adhesive bags to buy?", "tool_piastrelle_desc": "Calculate tile boxes, thinset mortar bags, and grout needed for floors and walls with waste margin.", "tool_piastrelle_cta": "Calculate Tiles Now", "tool_dorso_title": "SpineWidth", "tool_dorso_hook": "How thick is the book spine?", "tool_dorso_desc": "Calculate exact book spine width for KDP and offset cover templates based on paper stock.", "tool_dorso_cta": "Calculate Spine Width", "tool_dpi_title": "PrintDPI", "tool_dpi_hook": "Will it print sharp or pixelated?", "tool_dpi_desc": "Check if artwork will print sharp or pixelated based on print dimensions and viewing distance.", "tool_dpi_cta": "Verify Print Resolution", "tool_tinta_title": "InkMatrix", "tool_tinta_hook": "Color doesn't match on press?", "tool_tinta_desc": "Generate a CMYK color bracketing sheet to dial in exact spot shades on press.", "tool_tinta_cta": "Generate Proof Matrix", "tool_tinta_badge": "CMYK & Web Press", "tool_barcode_title": "OmniBarcode", "tool_barcode_hook": "Will it scan at the checkout?", "tool_barcode_desc": "Generate pure vector barcodes ready for packaging print with 670 nm laser contrast check.", "tool_barcode_cta": "Generate Barcode", "tool_barcode_badge": "GS1 & Pure Vector", "tool_copertura_title": "InkCoverage", "tool_copertura_hook": "How much ink will the print run consume?", "tool_copertura_desc": "Analyze Total Area Coverage (TAC) on press files to prevent smudging and estimate ink cost.", "tool_copertura_cta": "Calculate Coverage & Ink Cost", "tool_copertura_badge": "CMYK & Cost per Sheet", "tool_resa_title": "SheetImposition", "tool_resa_hook": "How many cuts fit on the press sheet?", "tool_resa_desc": "Maximize cuts per press sheet with 2D rotation nesting, scrap %, and paper grain check.", "tool_resa_cta": "Calculate Sheet Yield", "tool_resa_badge": "Nesting & Slitting", "tool_mutuo_title": "MortgageCalc", "tool_mutuo_hook": "How much will the monthly payment impact your salary?", "tool_mutuo_desc": "Calculate monthly P&I mortgage payments, total interest, and 28%/33% DTI affordability.", "tool_mutuo_cta": "Calculate Mortgage Payment", "tool_mutuo_badge": "30-Yr Fixed & DTI", "tool_pac_title": "CompoundInterest", "tool_pac_hook": "What will your monthly DCA plan be worth in 20 years?", "tool_pac_desc": "Project long-term portfolio growth with monthly contributions and compound annual returns.", "tool_pac_cta": "Simulate DCA Compounding", "tool_pac_badge": "DCA & 4% Rule", "tool_margine_title": "MarginMaster", "tool_margine_hook": "Are you calculating profit margin or just markup?", "tool_margine_desc": "Separate profit margin from markup %, price products from COGS, and strip sales tax or VAT.", "tool_margine_cta": "Calculate Margin & Price", "tool_margine_badge": "Markup & Gross Margin", "tool_estinzione_title": "PayoffSim", "tool_estinzione_hook": "Is it better to lower monthly payments or shorten the loan term?", "tool_estinzione_desc": "Compare mortgage recast vs. principal curtailment to cut interest and drop PMI faster.", "tool_estinzione_cta": "Simulate Early Payoff", "tool_estinzione_badge": "Recast & PMI", "tool_risparmio_title": "SavingsTarget", "tool_risparmio_hook": "How much should you save each month to reach your goal?", "tool_risparmio_desc": "Find the exact monthly deposit needed to hit a savings goal by your target deadline.", "tool_risparmio_cta": "Calculate Monthly Target", "tool_risparmio_badge": "Sinking Fund", "tool_fire_title": "FIRE & 4% Rule", "tool_fire_hook": "How much wealth do you need to retire early?", "tool_fire_desc": "Calculate your Financial Independence number and years remaining to early retirement.", "tool_fire_cta": "Calculate FIRE Freedom", "tool_fire_badge": "Trinity Study 4%", "share_title": "Do you find these tools useful?", "share_sub": "Share the suite with coworkers, contractors, or clients", "share_copy": "Copy Link", "share_copied": "Copied!", "suggest_banner": "Need a specific calculation?", "suggest_btn": "Suggest Tool", "nav_partner": "Become an Official Partner or Sponsor of the OmniTools Suite", "legal_disclaimer": "<strong>Legal Disclaimer:</strong> The tools in the OmniTools Lab suite are provided for guidance, educational, and preliminary estimation purposes only. They do not replace certified calculations, structural engineering, or certified financial advice.", "rights_reserved": "© 2026 OmniTools Network — All rights reserved.", "tool_calcestruzzo_title": "ConcreteCalc Pro", "tool_calcestruzzo_desc": "Estimate cubic yards and pre-mixed bag counts for slabs, footings, and Sonotube columns.", "tool_shelflife_title": "ShelfLife Export", "tool_shelflife_desc": "Compute Best-By/Use-By dates, Julian lot codes, and export date formats for global compliance.", "tool_nutriexport_title": "NutriExport Converter", "tool_nutriexport_desc": "Convert EU 100 g nutrition tables into US FDA RACC serving labels with official rounding.", "tool_impasti_title": "BatchScaler Pro", "tool_impasti_desc": "Scale commercial bakery and lab formulas by total batch weight, unit count, or limiting flour.", "tool_idratazione_title": "HygroBalance Lab", "tool_idratazione_desc": "Calculate true dough hydration from eggs, milk, butter, and levain plus water/ice temp."}};
 
         function detectInitialLanguage() {
             try {
@@ -4475,9 +4262,11 @@ document.addEventListener('click', (e) => {
                 const bar = document.getElementById('recentToolsBar');
                 const list = document.getElementById('recentToolsList');
                 if (bar && list && rec.length > 0) {
+                    const RECENT_CANON = {"piastrelle": {"name": "TileGrout", "url": "/en/tile-grout-calculator"}, "calcestruzzo": {"name": "ConcreteCalc Pro", "url": "/en/concrete-calculator"}, "rampe": {"name": "RampMaster", "url": "/en/ramp-slope-calculator"}, "scale": {"name": "StairMaster", "url": "/en/stair-calculator"}, "tetto": {"name": "RoofSlope", "url": "/en/roof-pitch-calculator"}, "tubi": {"name": "PipeSlope", "url": "/en/pipe-slope-calculator"}, "taglio": {"name": "CutListOptimizer", "url": "/en/cut-list-optimizer"}, "mutuo": {"name": "MortgageCalc", "url": "/en/mortgage-loan-amortization-calculator"}, "estinzione": {"name": "PayoffSim", "url": "/en/early-mortgage-payoff-calculator"}, "margine": {"name": "MarginMaster", "url": "/en/margin-markup-calculator"}, "pac": {"name": "CompoundInterest", "url": "/en/compound-interest-calculator"}, "risparmio": {"name": "SavingsTarget", "url": "/en/savings-goal-calculator"}, "fire": {"name": "FIRE & 4% Rule", "url": "/en/fire-financial-independence-calculator"}, "barcode": {"name": "OmniBarcode", "url": "/en/barcode-generator"}, "dpi": {"name": "PrintDPI", "url": "/en/print-resolution-calculator"}, "dorso": {"name": "SpineWidth", "url": "/en/book-spine-calculator"}, "copertura": {"name": "InkCoverage", "url": "/en/cmyk-ink-coverage-calculator"}, "tinta": {"name": "InkMatrix", "url": "/en/pantone-ink-mixing-calculator"}, "resa": {"name": "SheetImposition", "url": "/en/paper-cutting-yield-calculator"}, "shelflife": {"name": "ShelfLife Export", "url": "/en/shelf-life-calculator"}, "nutriexport": {"name": "NutriExport Converter", "url": "/en/nutri-export-converter"}, "impasti": {"name": "BatchScaler Pro", "url": "/en/batch-scaler-calculator"}, "idratazione": {"name": "HygroBalance Lab", "url": "/en/hydration-balance-calculator"}};
                     list.innerHTML = rec.map((t, idx) => {
-                        const dot = idx < rec.length - 1 ? '<span class="mx-1 text-slate-300 dark:text-slate-600 font-normal select-none">·</span>' : '';
-                        return `<a href="${t.url}" onclick="if(window.openToolInTab) window.openToolInTab('${t.id}');" class="text-[12px] font-medium text-[#334155] dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors cursor-pointer">${t.name}</a>${dot}`;
+                        const canon = RECENT_CANON[t.id] || { name: t.name, url: t.url };
+                        const dot = idx < rec.length - 1 ? '<span class="mx-1.5 text-slate-300 dark:text-slate-600 font-normal select-none">·</span>' : '';
+                        return `<a href="${canon.url}" onclick="if(window.openToolInTab) window.openToolInTab('${t.id}');" class="shrink-0 whitespace-nowrap text-[12px] font-medium text-[#334155] dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors cursor-pointer py-0.5">${canon.name}</a>${dot}`;
                     }).join('');
                     bar.classList.remove('hidden');
                 }
