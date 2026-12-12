@@ -589,7 +589,6 @@
             background-color: rgba(56, 189, 248, 0.14) !important;
             border-color: rgba(56, 189, 248, 0.35) !important;
         }
-
         /* --- TOOL CARDS IDENTICAL INTERNAL ALIGNMENT & PINNED FOOTER --- */
         .tool-card {
             display: flex !important;
@@ -1384,51 +1383,6 @@
         html.omni-dark #darkModeBtn svg {
             color: #cbd5e1 !important;
         }
-    
-        /* --- PRECISION FLAT BRANCH TABS (LIGHT & DARK MODE) --- */
-        #omniBranchTabsBar .icon-square {
-            background-color: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            width: 24px !important;
-            height: 24px !important;
-        }
-        #filterAllBtn .icon-square { color: #1e293b !important; }
-        #filterBuildingBtn .icon-square { color: #d97706 !important; }
-        #filterFinanceBtn .icon-square { color: #059669 !important; }
-        #filterGraphBtn .icon-square { color: #0369a1 !important; }
-        #filterFoodBtn .icon-square { color: #c2410c !important; }
-
-        html.omni-dark #filterAllBtn .icon-square { color: #f8fafc !important; }
-        html.omni-dark #filterBuildingBtn .icon-square { color: #fbbf24 !important; }
-        html.omni-dark #filterFinanceBtn .icon-square { color: #34d399 !important; }
-        html.omni-dark #filterGraphBtn .icon-square { color: #38bdf8 !important; }
-        html.omni-dark #filterFoodBtn .icon-square { color: #fb923c !important; }
-
-        .omni-filter-btn {
-            background-color: #ffffff !important;
-            border: 1px solid #e2e8f0 !important;
-            border-bottom: 2px solid transparent !important;
-            color: #334155 !important;
-        }
-        html.omni-dark .omni-filter-btn {
-            background-color: #0f172a !important;
-            border: 1px solid #1e293b !important;
-            border-bottom: 2px solid transparent !important;
-            color: #cbd5e1 !important;
-        }
-        .omni-filter-btn.active-all { border-bottom: 2px solid #1e293b !important; color: #0f172a !important; background-color: #f8fafc !important; }
-        .omni-filter-btn.active-building { border-bottom: 2px solid #d97706 !important; color: #0f172a !important; background-color: #fffbeb !important; }
-        .omni-filter-btn.active-finance { border-bottom: 2px solid #059669 !important; color: #0f172a !important; background-color: #ecfdf5 !important; }
-        .omni-filter-btn.active-graph { border-bottom: 2px solid #0369a1 !important; color: #0f172a !important; background-color: #f0f9ff !important; }
-        .omni-filter-btn.active-food { border-bottom: 2px solid #c2410c !important; color: #0f172a !important; background-color: #fff7ed !important; }
-
-        html.omni-dark .omni-filter-btn.active-all { border-bottom: 2px solid #f8fafc !important; color: #f8fafc !important; background-color: #1e293b !important; }
-        html.omni-dark .omni-filter-btn.active-building { border-bottom: 2px solid #fbbf24 !important; color: #fbbf24 !important; background-color: #1e293b !important; }
-        html.omni-dark .omni-filter-btn.active-finance { border-bottom: 2px solid #34d399 !important; color: #34d399 !important; background-color: #1e293b !important; }
-        html.omni-dark .omni-filter-btn.active-graph { border-bottom: 2px solid #38bdf8 !important; color: #38bdf8 !important; background-color: #1e293b !important; }
-        html.omni-dark .omni-filter-btn.active-food { border-bottom: 2px solid #fb923c !important; color: #fb923c !important; background-color: #1e293b !important; }
-
     </style>
 
     <link rel="stylesheet" href="/omni_theme.css?v=34">
@@ -1938,7 +1892,7 @@
                 </div>
 
                 <!-- 6 Building Tools Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     
                     <!-- TOOL 1: RampMaster -->
                     <a id="toolCard_piastrelle" data-slug="piastrelle" data-division="building" data-priority="2" href="/en/tile-grout-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('piastrelle');" style="border-radius: 0px;" data-tags="piastrelle pavimenti rivestimenti piastrellista posa colla stucco fughe sfrido sacchi colla leroy merlin brico cantiere mattonelle">
@@ -2116,7 +2070,7 @@
                 </div>
 
                 <!-- 6 Finance Tools Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     
                     <!-- TOOL 10: MortgageCalc -->
                     <a id="toolCard_mutuo" data-slug="mutuo" data-division="finance" data-priority="1" href="/en/mortgage-loan-amortization-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('mutuo');" style="border-radius: 0px;" data-tags="mutuo rata ammortamento interessi taeg prestito casa simulatore mutuo">
@@ -2424,7 +2378,7 @@
                 </div>
 
                 <!-- Food Tools Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
                     <!-- Tool 1: ShelfLife & Export Date -->
                     <a id="toolCard_shelflife" data-slug="shelflife" data-division="food" data-priority="18" href="/en/shelf-life-calculator" class="tool-card group relative bg-white dark:bg-slate-900 p-5 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-900 dark:hover:border-slate-400 transition-all duration-150 flex flex-col h-full" onclick="if(window.openToolInTab) window.openToolInTab('shelflife');" style="border-radius: 0px;" data-tags="shelflife scadenza data etichetta alimentare tmc reg 1169 export usa fda cfia shelf life">
