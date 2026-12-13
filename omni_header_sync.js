@@ -512,6 +512,7 @@
 
     // Centralized Home Branch Bar rendered across all tool pages (exact match with Home icons & colors)
     function renderSharedBranchBar(isEn, currentTool) {
+        return; // Disabled on individual tool pages
         if (document.getElementById('omniBranchTabsBar') || document.getElementById('omniSharedBranchBar')) return;
         const baseHome = isEn ? '/en/' : '/';
         const activeCat = currentTool ? currentTool.cat : 'all';
