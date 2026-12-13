@@ -490,6 +490,7 @@
             oldMobile.outerHTML = newMobileHTML;
         }
 
+        renderSharedBranchBar(isEn, currentTool);
         // C. Normalize Hero alignment on all calculators
         const h1 = document.querySelector('main h1, h1#heroTitle, h1#mainTitle');
         if (h1) {
@@ -509,6 +510,41 @@
     }
 
     // 3. Replace ALL 4 Divisions inside Footer OMNITOOLS NETWORK box with ONE canonical 23-tool directory
+
+    // Centralized Home Branch Bar rendered across all tool pages
+    function renderSharedBranchBar(isEn, currentTool) {
+        if (document.getElementById('omniBranchTabsBar') || document.getElementById('omniSharedBranchBar')) return;
+        const baseHome = isEn ? '/en/' : '/';
+        const activeCat = currentTool ? currentTool.cat : 'all';
+        const items = [
+            { key: 'all', label: 'OmniTools', href: baseHome, border: '#334155', darkBorder: '#94a3b8' },
+            { key: 'building', label: 'OmniBuilding', href: baseHome + '?branch=building', border: '#d97706', darkBorder: '#fbbf24' },
+            { key: 'finance', label: 'OmniFinance', href: baseHome + '?branch=finance', border: '#059669', darkBorder: '#34d399' },
+            { key: 'graph', label: 'OmniGraph', href: baseHome + '?branch=graph', border: '#0369a1', darkBorder: '#38bdf8' },
+            { key: 'food', label: 'OmniFood', href: baseHome + '?branch=food', border: '#c2410c', darkBorder: '#fb923c' }
+        ];
+        const bar = document.createElement('nav');
+        bar.id = 'omniSharedBranchBar';
+        bar.setAttribute('aria-label', isEn ? 'Branch navigation' : 'Navigazione branche');
+        bar.className = 'no-print w-full overflow-x-auto no-scrollbar';
+        bar.innerHTML = `<div class="max-w-5xl mx-auto px-3 sm:px-4 py-1.5 flex items-center gap-1.5 whitespace-nowrap">` +
+            items.map(it => {
+                const isActive = activeCat === it.key;
+                const activeCls = isActive
+                    ? 'font-bold text-slate-900 dark:text-white bg-white dark:bg-slate-900 border-b-2'
+                    : 'font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-transparent hover:bg-white/70 dark:hover:bg-slate-800/60';
+                const borderStyle = isActive ? `border-bottom-color:${it.border};` : '';
+                return `<a href="${it.href}" class="px-2.5 py-1 text-[11px] sm:text-xs border border-slate-200 dark:border-slate-800 transition ${activeCls}" style="border-radius:0px;${borderStyle}">${it.label}</a>`;
+            }).join('') +
+            `</div>`;
+        const mob = document.getElementById('omniMobileDualHeader');
+        const hdr = document.querySelector('header');
+        const anchor = (mob && window.innerWidth < 768) ? mob : (hdr || mob);
+        if (anchor && anchor.parentNode) {
+            anchor.insertAdjacentElement('afterend', bar);
+        }
+    }
+
     function syncNetworkFooter(isEn) {
         // Ensure OmniDesk is completely removed everywhere
         document.querySelectorAll('[id*="omniDesk"], [id*="OmniDesk"], [class*="omnidesk"]').forEach(el => el.remove());
