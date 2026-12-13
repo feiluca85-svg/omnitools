@@ -490,7 +490,6 @@
             oldMobile.outerHTML = newMobileHTML;
         }
 
-        renderSharedBranchBar(isEn, currentTool);
         // C. Normalize Hero alignment on all calculators
         const h1 = document.querySelector('main h1, h1#heroTitle, h1#mainTitle');
         if (h1) {
