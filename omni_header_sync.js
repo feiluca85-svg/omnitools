@@ -455,7 +455,7 @@
                         <div class="flex flex-col justify-center">
                             <div class="flex items-center gap-1 leading-none">
                                 <span class="font-jakarta font-black text-base text-slate-900 dark:text-white tracking-tight leading-none">Omni<span class="text-blue-600">Tools</span></span>
-                                <span class="omni-lab-pill text-[9px] font-jakarta font-extrabold uppercase tracking-wider px-1 py-0.5 border leading-none" style="border-radius:0px;">LAB</span>
+                                <span class="text-[10px] font-jakarta font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 px-1.5 py-0.5 border border-blue-200/80 dark:border-blue-700/60 leading-none" style="border-radius:0px;">LAB</span>
                             </div>
                             <span class="text-[9px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5 truncate">Precision Utilities Suite</span>
                         </div>
