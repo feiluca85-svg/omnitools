@@ -10,6 +10,7 @@
  */
 (function () {
     'use strict';
+    try { const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#000000'); } catch(e) {}
 
     const TABS_KEY = 'omni_open_tabs_v1';
 
