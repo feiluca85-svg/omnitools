@@ -460,9 +460,9 @@
                             <span class="hidden sm:block text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5 truncate">Precision Utilities Suite</span>
                         </div>
                     </a>
-                    <div class="flex items-center gap-2.5 shrink-0">
+                    <div class="flex items-center gap-1.5 shrink-0">
                         ${buildLangThemePillHTML(isEn, true)}
-                        <button type="button" id="installBtnMobile" onclick="if(window.triggerInstall){window.triggerInstall();}else if(window.triggerPwaInstall){window.triggerPwaInstall();}" class="inline-flex items-center gap-1.5 px-3 h-[36px] text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0" style="border-radius:0px;">
+                        <button type="button" id="installBtnMobile" onclick="if(window.triggerInstall){window.triggerInstall();}else if(window.triggerPwaInstall){window.triggerPwaInstall();}" class="inline-flex items-center gap-1 px-2 h-[34px] text-[11px] font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0" style="border-radius:0px;">
                             <svg width="14" height="14" class="w-3.5 h-3.5 text-[#475569] dark:text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             <span class="tracking-tight">${isEn ? 'Install' : 'Installa'}</span>
                         </button>
