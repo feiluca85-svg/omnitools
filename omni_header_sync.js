@@ -447,17 +447,17 @@
         const oldMobile = document.getElementById('omniMobileDualHeader');
         if (oldMobile) {
             const newMobileHTML = `<div id="omniMobileDualHeader" class="md:hidden no-print sticky top-0 z-50 bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 shadow-xs" style="border-radius:0px;">
-                <div class="mobile-tier-1 bg-black text-white px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-800 select-none">
+                <div class="mobile-tier-1 bg-white dark:bg-[#0f172a] px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 select-none">
                     <a href="${homeUrl}" class="flex items-center gap-2 group select-none cursor-pointer shrink-0" title="OmniTools Lab">
                         <div class="w-9 h-9 bg-blue-600 flex items-center justify-center text-white shadow-xs p-1.5 shrink-0" style="border-radius:0px;">
                             ${BRAND_LOGO_SVG}
                         </div>
                         <div class="flex flex-col justify-center">
                             <div class="flex items-center gap-1 leading-none">
-                                <span class="font-jakarta font-black text-[16px] text-white tracking-tight leading-none">Omni<span class="text-blue-400">Tools</span></span>
+                                <span class="font-jakarta font-black text-[16px] text-slate-900 dark:text-white tracking-tight leading-none">Omni<span class="text-blue-600 dark:text-blue-400">Tools</span></span>
                                 <span class="omni-lab-pill text-[9px] font-jakarta font-extrabold uppercase tracking-wider px-1 py-0.5 border leading-none" style="border-radius:0px;">LAB</span>
                             </div>
-                            <span class="text-[9.5px] text-slate-300 font-medium leading-tight mt-0.5">Precision Utilities Suite</span>
+                            <span class="text-[9.5px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5">Precision Utilities Suite</span>
                         </div>
                     </a>
                     <div class="flex items-center gap-1.5 shrink-0">
