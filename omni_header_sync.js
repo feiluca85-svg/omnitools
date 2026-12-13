@@ -511,30 +511,34 @@
 
     // 3. Replace ALL 4 Divisions inside Footer OMNITOOLS NETWORK box with ONE canonical 23-tool directory
 
-    // Centralized Home Branch Bar rendered across all tool pages
+    // Centralized Home Branch Bar rendered across all tool pages (exact match with Home icons & colors)
     function renderSharedBranchBar(isEn, currentTool) {
         if (document.getElementById('omniBranchTabsBar') || document.getElementById('omniSharedBranchBar')) return;
         const baseHome = isEn ? '/en/' : '/';
         const activeCat = currentTool ? currentTool.cat : 'all';
         const items = [
-            { key: 'all', label: 'OmniTools', href: baseHome, border: '#334155', darkBorder: '#94a3b8' },
-            { key: 'building', label: 'OmniBuilding', href: baseHome + '?branch=building', border: '#d97706', darkBorder: '#fbbf24' },
-            { key: 'finance', label: 'OmniFinance', href: baseHome + '?branch=finance', border: '#059669', darkBorder: '#34d399' },
-            { key: 'graph', label: 'OmniGraph', href: baseHome + '?branch=graph', border: '#0369a1', darkBorder: '#38bdf8' },
-            { key: 'food', label: 'OmniFood', href: baseHome + '?branch=food', border: '#c2410c', darkBorder: '#fb923c' }
+            { key: 'all', label: 'OmniTools', href: baseHome, bg: '#334155', svg: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>' },
+            { key: 'building', label: 'OmniBuilding', href: baseHome + '?branch=building', bg: '#d97706', svg: '<path d="M21.3 8.7 8.7 21.3c-.4.4-1 .4-1.4 0l-4.6-4.6c-.4-.4-.4-1 0-1.4L15.3 2.7c.4-.4 1-.4 1.4 0l4.6 4.6c.4.4.4 1 0 1.4Z"/><path d="m14.5 3.5 2 2"/><path d="m11.5 6.5 2 2"/><path d="m8.5 9.5 2 2"/><path d="m5.5 12.5 2 2"/>' },
+            { key: 'finance', label: 'OmniFinance', href: baseHome + '?branch=finance', bg: '#059669', svg: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
+            { key: 'graph', label: 'OmniGraph', href: baseHome + '?branch=graph', bg: '#0369a1', svg: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>' },
+            { key: 'food', label: 'OmniFood', href: baseHome + '?branch=food', bg: '#c2410c', svg: '<path d="M3 6l3 18h12l3-18H3zm6 0v18m6-18v18"/>' }
         ];
         const bar = document.createElement('nav');
         bar.id = 'omniSharedBranchBar';
         bar.setAttribute('aria-label', isEn ? 'Branch navigation' : 'Navigazione branche');
         bar.className = 'no-print w-full overflow-x-auto no-scrollbar';
-        bar.innerHTML = `<div class="max-w-5xl mx-auto px-3 sm:px-4 py-1.5 flex items-center gap-1.5 whitespace-nowrap">` +
-            items.map(it => {
+        bar.innerHTML = `<div class="max-w-5xl mx-auto px-3 sm:px-4 py-1.5 grid grid-cols-2 sm:grid-cols-5 gap-1.5">` +
+            items.map((it, idx) => {
                 const isActive = activeCat === it.key;
+                const spanCls = idx === 0 ? 'col-span-2 sm:col-span-1' : '';
                 const activeCls = isActive
-                    ? 'font-bold text-slate-900 dark:text-white bg-white dark:bg-slate-900 border-b-2'
-                    : 'font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-transparent hover:bg-white/70 dark:hover:bg-slate-800/60';
-                const borderStyle = isActive ? `border-bottom-color:${it.border};` : '';
-                return `<a href="${it.href}" class="px-2.5 py-1 text-[11px] sm:text-xs border border-slate-200 dark:border-slate-800 transition ${activeCls}" style="border-radius:0px;${borderStyle}">${it.label}</a>`;
+                    ? 'font-bold text-slate-900 dark:text-white bg-white dark:bg-slate-900 shadow-2xs'
+                    : 'font-semibold text-slate-700 dark:text-slate-300 bg-white/80 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800';
+                const borderStyle = isActive ? `border:2px solid ${it.bg};` : '';
+                return `<a href="${it.href}" class="${spanCls} flex items-center h-[36px] border border-slate-200 dark:border-slate-800 transition overflow-hidden ${activeCls}" style="border-radius:0px;${borderStyle}">` +
+                    `<span class="w-[36px] h-full flex items-center justify-center text-white shrink-0" style="background-color:${it.bg};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${it.svg}</svg></span>` +
+                    `<span class="px-2 text-[12px] truncate">${it.label}</span>` +
+                    `</a>`;
             }).join('') +
             `</div>`;
         const mob = document.getElementById('omniMobileDualHeader');
@@ -544,7 +548,6 @@
             anchor.insertAdjacentElement('afterend', bar);
         }
     }
-
     function syncNetworkFooter(isEn) {
         // Ensure OmniDesk is completely removed everywhere
         document.querySelectorAll('[id*="omniDesk"], [id*="OmniDesk"], [class*="omnidesk"]').forEach(el => el.remove());
