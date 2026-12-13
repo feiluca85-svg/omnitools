@@ -462,6 +462,10 @@
                     </a>
                     <div class="flex items-center gap-1.5 shrink-0">
                         ${buildLangThemePillHTML(isEn, true)}
+                        <button type="button" id="installBtnMobile" onclick="if(window.triggerPwaInstall) window.triggerPwaInstall();" class="inline-flex items-center gap-1 h-[34px] px-2 text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white border border-blue-500 transition cursor-pointer shrink-0" style="border-radius:0px;">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>${isEn ? 'Install' : 'Installa'}</span>
+                        </button>
                     </div>
                 </div>
                 <div class="mobile-tier-2 bg-white dark:bg-[#0f172a] px-3 py-1.5 flex items-center justify-between">
