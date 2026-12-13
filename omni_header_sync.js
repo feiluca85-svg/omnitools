@@ -447,9 +447,9 @@
         const oldMobile = document.getElementById('omniMobileDualHeader');
         if (oldMobile) {
             const newMobileHTML = `<div id="omniMobileDualHeader" class="md:hidden no-print sticky top-0 z-50 bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 shadow-xs" style="border-radius:0px;">
-                <div class="mobile-tier-1 px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 select-none">
+                <div class="mobile-tier-1 bg-black text-white px-3 py-2 flex items-center justify-between gap-2 border-b border-slate-800 select-none">
                     <a href="${homeUrl}" class="flex items-center gap-2 group select-none cursor-pointer shrink-0" title="OmniTools Lab">
-                        <div class="w-[34px] h-[34px] bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-xs p-1.5 shrink-0" style="border-radius:0px;">
+                        <div class="w-9 h-9 bg-blue-600 flex items-center justify-center text-white shadow-xs p-1.5 shrink-0" style="border-radius:0px;">
                             ${BRAND_LOGO_SVG}
                         </div>
                         <div class="flex flex-col justify-center">
