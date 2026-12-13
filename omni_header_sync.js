@@ -447,7 +447,7 @@
         const oldMobile = document.getElementById('omniMobileDualHeader');
         if (oldMobile) {
             const newMobileHTML = `<div id="omniMobileDualHeader" class="md:hidden no-print sticky top-0 z-50 bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 shadow-xs" style="border-radius:0px;">
-                <div class="mobile-tier-1 bg-white dark:bg-[#0B1120] px-4 py-2 flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 select-none">
+                <div class="mobile-tier-1 bg-white dark:bg-[#0B1120] px-2.5 py-2 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 select-none">
                     <a href="${homeUrl}" class="flex items-center gap-2.5 group omni-brand-logo select-none cursor-pointer min-w-0" title="OmniTools Lab — Precision Engineering Suite">
                         <div class="w-[38px] h-[38px] bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm p-1.5 shrink-0" style="border-radius:0px;">
                             ${BRAND_LOGO_SVG}
@@ -457,7 +457,7 @@
                                 <span class="font-jakarta font-black text-base text-slate-900 dark:text-white tracking-tight leading-none">Omni<span class="text-blue-600">Tools</span></span>
                                 <span class="text-[10px] font-jakarta font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 px-1.5 py-0.5 border border-blue-200/80 dark:border-blue-700/60 leading-none" style="border-radius:0px;">LAB</span>
                             </div>
-                            <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5 truncate">Precision Utilities Suite</span>
+                            <span class="hidden sm:block text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5 truncate">Precision Utilities Suite</span>
                         </div>
                     </a>
                     <div class="flex items-center gap-2.5 shrink-0">
