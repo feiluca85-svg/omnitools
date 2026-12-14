@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omnitools-suite-v92';
+const CACHE_NAME = 'omnitools-suite-v93';
 const ASSETS = [
   './',
   './index.html',
