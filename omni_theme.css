@@ -34,6 +34,30 @@ html.omni-dark .omni-mobile-install-btn {
     border-color: #64748b !important;
 }
 
+/* Desktop 2-Column Calculator Split (lg >= 1024px; mobile stays 1-col untouched) */
+@media (min-width: 1024px) {
+    .omni-desktop-split {
+        display: grid !important;
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        gap: 1.5rem !important;
+        align-items: start !important;
+    }
+    .omni-desktop-split > * {
+        margin-top: 0 !important;
+    }
+    .omni-desktop-split > .omni-split-controls {
+        grid-column: span 5 / span 5 !important;
+        position: sticky !important;
+        top: 112px !important;
+    }
+    .omni-desktop-split > .omni-split-results {
+        grid-column: span 7 / span 7 !important;
+    }
+    main:has(.omni-desktop-split) {
+        max-width: 72rem !important;
+    }
+}
+
 html.omni-dark #omniTabHome {
     background-color: #1e293b !important;
     color: #f1f5f9 !important;
