@@ -386,6 +386,31 @@
             </a>
             ${tabsHTML}
         </div>`;
+
+        // Keep #omniChromeTabsBar visibility and header.omni-home-header top offset in sync
+        const homeHeader = document.querySelector('header.omni-home-header');
+        if (window.innerWidth < 768) {
+            bar.classList.add('omni-tabs-hidden');
+            bar.style.display = 'none';
+            if (homeHeader) {
+                homeHeader.classList.remove('omni-header-pinned-top');
+                homeHeader.style.top = '0px';
+            }
+        } else if (isHome && tabs.length === 0) {
+            bar.classList.add('omni-tabs-hidden');
+            bar.style.display = 'none';
+            if (homeHeader) {
+                homeHeader.classList.add('omni-header-pinned-top');
+                homeHeader.style.top = '0px';
+            }
+        } else {
+            bar.classList.remove('omni-tabs-hidden');
+            bar.style.display = '';
+            if (homeHeader) {
+                homeHeader.classList.remove('omni-header-pinned-top');
+                homeHeader.style.top = '42px';
+            }
+        }
     }
 
     // 2. Replace Desktop <header> & Mobile #omniMobileDualHeader from ONE single template
