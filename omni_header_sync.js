@@ -766,12 +766,68 @@
         }
     });
 
+    function initUniversalUrlShare(currentTool) {
+        if (!currentTool || typeof window.copyShareLink === 'function') return;
+        const SKIP_IDS = new Set(['langSelect', 'langSelectMobile', 'searchInput']);
+        const serializeState = () => {
+            const state = {};
+            document.querySelectorAll('main input[id], main select[id]').forEach(el => {
+                if (!el.id || SKIP_IDS.has(el.id) || el.type === 'file' || el.type === 'password') return;
+                if (el.type === 'checkbox' || el.type === 'radio') {
+                    if (el.checked) state[el.id] = '1';
+                } else if (el.value !== '') {
+                    state[el.id] = String(el.value).slice(0, 60);
+                }
+            });
+            return state;
+        };
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const raw = params.get('omni');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    Object.keys(parsed).forEach(id => {
+                        if (SKIP_IDS.has(id)) return;
+                        const el = document.getElementById(id);
+                        if (!el) return;
+                        if (el.type === 'checkbox' || el.type === 'radio') {
+                            el.checked = parsed[id] === '1';
+                        } else {
+                            el.value = parsed[id];
+                        }
+                        el.dispatchEvent(new Event('input', { bubbles: true }));
+                        el.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+                }
+            }
+        } catch (e) {}
+
+        const origCopy = window.copyCurrentUrl;
+        if (typeof origCopy === 'function' && !origCopy._omniWrapped) {
+            const wrapped = function () {
+                try {
+                    const state = serializeState();
+                    if (Object.keys(state).length > 0) {
+                        const u = new URL(window.location.href);
+                        u.searchParams.set('omni', JSON.stringify(state));
+                        window.history.replaceState(null, '', u.toString());
+                    }
+                } catch (e) {}
+                return origCopy.apply(this, arguments);
+            };
+            wrapped._omniWrapped = true;
+            window.copyCurrentUrl = wrapped;
+        }
+    }
+
     function init() {
         const { isEn, current } = detectContext();
         mountUnifiedHeaders(isEn, current);
         renderUnifiedChromeTabs();
         syncNetworkFooter(isEn);
         syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
+        initUniversalUrlShare(current);
         setTimeout(() => {
             syncNetworkFooter(isEn);
             syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
