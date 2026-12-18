@@ -131,7 +131,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"></noscript>
     
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="/css/omni.min.css">
@@ -3589,7 +3589,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <button onclick="event.preventDefault(); event.stopPropagation(); window.OmniMultiWindow.detachTool('${id}')" title="Stacca in finestra affiancata" class="hover:text-amber-300 p-0.5 text-slate-300 hover:bg-slate-700/50 transition font-mono text-[10px]">
                     ↗
                 </button>
-                <button onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab text-[#94A3B8] hover:text-white hover:bg-rose-600/80 p-0.5 transition" style="border-radius: 0px;" title="Chiudi scheda">
+                <button aria-label="Close tab" onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab text-[#94A3B8] hover:text-white hover:bg-rose-600/80 p-0.5 transition" style="border-radius: 0px;" title="Chiudi scheda">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             `;
