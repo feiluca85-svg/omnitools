@@ -832,7 +832,7 @@
             setTimeout(() => {
                 if (!document.querySelector('script[data-omni-monetize]')) {
                     const ms = document.createElement('script');
-                    ms.src = '/js/omni_monetize.js?v=1';
+                    ms.src = '/js/omni_monetize.js?v=2';
                     ms.async = true;
                     ms.setAttribute('data-omni-monetize', '1');
                     ms.onload = () => {

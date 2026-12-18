@@ -46,6 +46,17 @@
         food:     { border: '#C2410C', text: '#C2410C', bg: '#FFF7ED' }
     };
 
+    function findPostResultAnchor() {
+        return (
+            document.getElementById('shareBanner') ||
+            document.getElementById('suggestBanner') ||
+            document.getElementById('toolSuggestBanner') ||
+            document.querySelector('main section[id*="faq" i], main section[id*="formula" i], main section[id*="guide" i], main details') ||
+            document.querySelector('footer') ||
+            document.getElementById('footerDisclaimer')
+        );
+    }
+
     function mountContextualPartner(toolId, catKey, isEn) {
         const cfg = OMNI_MONETIZE_CONFIG.toolAffiliates[toolId] || OMNI_MONETIZE_CONFIG.sponsors[catKey];
         if (!cfg) return;
@@ -62,7 +73,7 @@
         const slot = document.createElement('aside');
         slot.id = 'omniPartnerSlot';
         slot.setAttribute('aria-label', isEn ? 'Sponsored partner recommendation' : 'Partner consigliato');
-        slot.className = 'no-print max-w-5xl mx-auto my-6 px-4';
+        slot.className = 'no-print max-w-5xl mx-auto my-5 px-4';
         slot.innerHTML = `<div class="p-4 sm:p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="border-radius:0px;border-left:4px solid ${accent.border};">
             <div class="space-y-1">
                 <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 border" style="border-radius:0px;color:${accent.text};border-color:${accent.border};background-color:${accent.bg};">${badge}</span>
@@ -72,7 +83,7 @@
             <a href="${url}" target="_blank" rel="sponsored noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition" style="border-radius:0px;background-color:${accent.border};">${cta} &rarr;</a>
         </div>`;
 
-        const anchor = document.querySelector('footer') || document.getElementById('footerDisclaimer');
+        const anchor = findPostResultAnchor();
         if (anchor && anchor.parentNode) {
             anchor.parentNode.insertBefore(slot, anchor);
         }
@@ -93,9 +104,10 @@
         if (!slotId || document.getElementById('omniAdSlot')) return;
         const wrap = document.createElement('div');
         wrap.id = 'omniAdSlot';
-        wrap.className = 'no-print max-w-5xl mx-auto my-6 px-4';
-        wrap.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${pub}" data-ad-slot="${slotId}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
-        const anchor = document.querySelector('footer') || document.getElementById('footerDisclaimer');
+        wrap.className = 'no-print max-w-5xl mx-auto my-5 px-4';
+        wrap.style.minHeight = '90px';
+        wrap.innerHTML = `<ins class="adsbygoogle" style="display:block;min-height:90px;" data-ad-client="${pub}" data-ad-slot="${slotId}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+        const anchor = findPostResultAnchor();
         if (anchor && anchor.parentNode) {
             anchor.parentNode.insertBefore(wrap, anchor);
             try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
