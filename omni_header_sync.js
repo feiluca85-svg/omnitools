@@ -828,6 +828,22 @@
         syncNetworkFooter(isEn);
         syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
         initUniversalUrlShare(current);
+        if (current) {
+            setTimeout(() => {
+                if (!document.querySelector('script[data-omni-monetize]')) {
+                    const ms = document.createElement('script');
+                    ms.src = '/js/omni_monetize.js?v=1';
+                    ms.async = true;
+                    ms.setAttribute('data-omni-monetize', '1');
+                    ms.onload = () => {
+                        if (window.OmniMonetize && typeof window.OmniMonetize.init === 'function') {
+                            window.OmniMonetize.init(current.id, current.cat, isEn);
+                        }
+                    };
+                    document.head.appendChild(ms);
+                }
+            }, 400);
+        }
         setTimeout(() => {
             syncNetworkFooter(isEn);
             syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
