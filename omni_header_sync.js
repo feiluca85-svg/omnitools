@@ -472,22 +472,22 @@
         const oldMobile = document.getElementById('omniMobileDualHeader');
         if (oldMobile) {
             const newMobileHTML = `<div id="omniMobileDualHeader" class="md:hidden no-print sticky top-0 z-50 bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 shadow-xs" style="border-radius:0px;">
-                <div class="mobile-tier-1 bg-white dark:bg-[#0B1120] px-2.5 py-2 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 select-none">
-                    <a href="${homeUrl}" class="flex items-center gap-2.5 group omni-brand-logo select-none cursor-pointer min-w-0" title="OmniTools Lab — Precision Engineering Suite">
-                        <div class="w-[38px] h-[38px] bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm p-1.5 shrink-0" style="border-radius:0px;">
+                <div class="mobile-tier-1 bg-white dark:bg-[#0B1120] flex items-center justify-between border-b border-slate-200 dark:border-slate-800 select-none" style="padding:8px 12px;gap:6px;">
+                    <a href="${homeUrl}" class="flex items-center group omni-brand-logo select-none cursor-pointer shrink-0" style="gap:8px;text-decoration:none;" title="OmniTools Lab — Precision Engineering Suite">
+                        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm p-1.5 shrink-0" style="border-radius:0px;width:36px;height:36px;">
                             ${BRAND_LOGO_SVG}
                         </div>
                         <div class="flex flex-col justify-center">
-                            <div class="flex items-center gap-1.5 leading-none">
-                                <span class="font-jakarta font-black text-base text-slate-900 dark:text-white tracking-tight leading-none">Omni<span class="text-blue-600">Tools</span></span>
-                                <span class="text-[10px] font-jakarta font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 px-1.5 py-0.5 border border-blue-200/80 dark:border-blue-700/60 leading-none" style="border-radius:0px;">LAB</span>
+                            <div class="flex items-center leading-none" style="gap:4px;">
+                                <span class="font-jakarta font-black text-slate-900 dark:text-white tracking-tight leading-none" style="font-size:16px;">Omni<span class="text-blue-600">Tools</span></span>
+                                <span class="font-jakarta font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200/80 dark:border-blue-700/60 leading-none" style="border-radius:0px;font-size:9px;padding:2px 4px;">LAB</span>
                             </div>
-                            <span class="hidden sm:block text-[10px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5 truncate">Precision Utilities Suite</span>
+                            <span class="text-slate-500 dark:text-slate-400 font-medium inline leading-tight mt-0.5" style="font-size:9px;">Precision Utilities Suite</span>
                         </div>
                     </a>
-                    <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center shrink-0" style="gap:6px;">
                         ${buildLangThemePillHTML(isEn, true)}
-                        <button type="button" id="installBtnMobile" onclick="if(window.triggerInstall){window.triggerInstall();}else if(window.triggerPwaInstall){window.triggerPwaInstall();}" class="inline-flex items-center gap-1 px-2 h-[34px] text-[11px] font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0" style="border-radius:0px;">
+                        <button type="button" id="installBtnMobile" onclick="if(window.triggerInstall){window.triggerInstall();}else if(window.triggerPwaInstall){window.triggerPwaInstall();}" class="omni-mobile-install-btn inline-flex items-center font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0" style="border-radius:0px;height:34px;padding:0 8px;font-size:11px;gap:4px;border:1px solid #0F172A;">
                             <svg width="14" height="14" class="w-3.5 h-3.5 text-[#475569] dark:text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             <span class="tracking-tight">${isEn ? 'Install' : 'Installa'}</span>
                         </button>
