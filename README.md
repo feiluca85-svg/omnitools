@@ -62,3 +62,8 @@ Every tool is available in **Italian (Metric / EU standards)** and **English US 
 - **Offline PWA:** Installable on desktop and mobile with Service Worker caching (`sw.js`).
 - **Bilingual Native Localization:** Dedicated Italian (`/`) and US English (`/en/`) routes with symmetric `hreflang`, canonical URLs, and `BreadcrumbList` structured data.
 - **Partnership & Legal:** [Partnership & Sponsorship](https://www.omnitoolslab.com/partnership) | [Terms & Copyright](https://www.omnitoolslab.com/legal)
+
+## New Calculators (Dec 2026 — 26 Tools)
+- **Wire Size & Voltage Drop (CEI 64-8 / NEC):** [IT](https://www.omnitoolslab.com/sezione-cavi) · [EN](https://www.omnitoolslab.com/en/wire-size-voltage-drop-calculator)
+- **Real Estate ROI & Rent vs Buy:** [IT](https://www.omnitoolslab.com/roi-immobiliare) · [EN](https://www.omnitoolslab.com/en/real-estate-roi-calculator)
+- **Food Cost & Menu Margin:** [IT](https://www.omnitoolslab.com/food-cost) · [EN](https://www.omnitoolslab.com/en/food-cost-calculator)
