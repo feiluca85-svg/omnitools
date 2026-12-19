@@ -366,8 +366,6 @@
         let bar = document.getElementById('omniChromeTabsBar');
         if (!bar) return;
 
-        const CAT_HEX = { building: '#D97706', graph: '#0369A1', finance: '#059669', food: '#C2410C' };
-        const divColor = CAT_HEX[currentTool.cat] || '#2563EB';
         const homeUrl = isEn ? '/en/' : '/';
         const isHome = !current;
         const homeCls = isHome
@@ -917,6 +915,7 @@
             }, 400);
         }
         setTimeout(() => {
+            renderUnifiedChromeTabs();
             syncNetworkFooter(isEn);
             syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
         }, 80);
@@ -927,6 +926,7 @@
     } else {
         init();
     }
+    window.addEventListener('load', renderUnifiedChromeTabs);
     window.addEventListener('pageshow', renderUnifiedChromeTabs);
     window.addEventListener('storage', function (e) {
         if (e.key === TABS_KEY) renderUnifiedChromeTabs();
