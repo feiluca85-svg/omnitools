@@ -102,6 +102,13 @@
             itBadge: 'Volume m³', enBadge: 'Yards & Bags',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>'
         },
+        {
+            id: 'sezione-cavi', cat: 'building', color: 'bg-amber-500',
+            itName: 'CaviFacili', enName: 'WireSize Pro',
+            itUrl: '/sezione-cavi', enUrl: '/en/wire-size-voltage-drop-calculator',
+            itBadge: 'CEI 64-8', enBadge: 'NEC / AWG',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>'
+        },
         // OmniGraph (6)
         {
             id: 'dorso', cat: 'graph', color: 'bg-sky-700',
@@ -188,6 +195,13 @@
             itBadge: 'Regola 4%', enBadge: 'Trinity 4%',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>'
         },
+        {
+            id: 'roi-immobiliare', cat: 'finance', color: 'bg-emerald-600',
+            itName: 'ROI Immobiliare', enName: 'Real Estate ROI',
+            itUrl: '/roi-immobiliare', enUrl: '/en/real-estate-roi-calculator',
+            itBadge: 'Cap Rate & Affitto', enBadge: 'Rent vs Buy',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-7 9 7v11a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V10z"/>'
+        },
         // OmniFood (4)
         {
             id: 'shelflife', cat: 'food', color: 'bg-orange-700',
@@ -216,6 +230,13 @@
             itUrl: '/idratazione', enUrl: '/en/hydration-balance-calculator',
             itBadge: 'Idratazione & T-Base', enBadge: 'Hydration & DDT',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>'
+        },
+        {
+            id: 'food-cost', cat: 'food', color: 'bg-orange-700',
+            itName: 'FoodCost Pro', enName: 'Food Cost Pro',
+            itUrl: '/food-cost', enUrl: '/en/food-cost-calculator',
+            itBadge: 'Food Cost & Menu', enBadge: 'Menu Pricing',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2a7 7 0 00-7 7v4h14V9a7 7 0 00-7-7zM5 13v7h14v-7"/>'
         }
     ];
 

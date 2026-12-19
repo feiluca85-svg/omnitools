@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omnitools-suite-v116';
+const CACHE_NAME = 'omnitools-suite-v117';
 const ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,9 @@ const ASSETS = [
   './nutriexport.html',
   './impasti.html',
   './idratazione.html',
+  './roi-immobiliare.html',
+  './food-cost.html',
+  './sezione-cavi.html',
   './en/ramp-slope-calculator.html',
   './en/stair-calculator.html',
   './en/roof-pitch-calculator.html',
@@ -49,6 +52,9 @@ const ASSETS = [
   './en/nutri-export-converter.html',
   './en/batch-scaler-calculator.html',
   './en/hydration-balance-calculator.html',
+  './en/real-estate-roi-calculator.html',
+  './en/food-cost-calculator.html',
+  './en/wire-size-voltage-drop-calculator.html',
   './omni_theme.css',
   './omni_header_sync.js',
   './manifest.json',
