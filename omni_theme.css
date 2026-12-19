@@ -52,8 +52,15 @@ html.omni-dark .omni-mobile-install-btn {
     }
     .omni-desktop-split > .omni-split-results {
         grid-column: span 7 / span 7 !important;
+        border-top-width: 0 !important;
+        padding-top: 0 !important;
     }
-    main:has(.omni-desktop-split) {
+    .omni-desktop-split > .omni-split-results > #metricsRow {
+        border-top-width: 0 !important;
+        padding-top: 0 !important;
+    }
+    main:has(.omni-desktop-split),
+    main.omni-desktop-split {
         max-width: 72rem !important;
     }
 }

@@ -1462,10 +1462,10 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
         </div>
 
         <!-- Main Interactive Grid -->
-        <div class="bg-white rounded-none border border-slate-200 border-t-4 border-t-emerald-600 shadow-sm p-4 sm:p-7 space-y-6">
+        <div class="bg-white rounded-none border border-slate-200 border-t-4 border-t-emerald-600 shadow-sm p-4 sm:p-7 space-y-6 omni-desktop-split">
 
             <!-- Controls Column (5 cols) -->
-            <div class="w-full bg-white rounded-none p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 card-box">
+            <div class="w-full bg-white rounded-none p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 card-box omni-split-controls">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-700 block pb-2 border-b border-slate-100 flex items-center justify-between">
                     <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-slate-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Investment &amp; DCA Parameters</span>
                     <div class="flex items-center gap-2">
@@ -1542,7 +1542,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             </div>
 
             <!-- Results & Visualization Column (7 cols) -->
-            <div class="w-full space-y-4">
+            <div class="w-full space-y-4 omni-split-results">
 
                 <!-- Primary KPI: Montante Finale Stimato -->
                 <div class="bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900 rounded-none p-5 text-white shadow-md relative overflow-hidden card-box">
@@ -1596,7 +1596,9 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     </p>
                 </div>
 
-                <!-- Yearly Breakdown Table -->
+            </div>
+
+            <!-- Yearly Breakdown Table (Full Width) -->
                 <div class="bg-white rounded-none border border-slate-200 shadow-2xs overflow-hidden card-box">
                     <div class="p-3.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between flex-wrap gap-2">
                         <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -1621,8 +1623,6 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     </div>
                 </div>
 
-            </div>
-        
             <!-- Twin Action Buttons (OmniFinance Standard) -->
             <!-- Action Buttons: Export CSV, Print, Copy (Sharp Precision Grid) -->
             <div class="grid grid-cols-3 gap-1.5 sm:gap-2 pt-3 no-print w-full">

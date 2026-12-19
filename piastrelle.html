@@ -1822,7 +1822,7 @@
         </div>
 
         <!-- Main Unified Card (Single Card Container) -->
-        <div class="bg-white rounded-none border border-slate-200 border-t-4 border-t-amber-500 shadow-sm p-4 sm:p-7 space-y-6">
+        <div class="bg-white rounded-none border border-slate-200 border-t-4 border-t-amber-500 shadow-sm p-4 sm:p-7 space-y-6 omni-desktop-split">
 
             <!-- Mode Selector (Dimensions vs Direct Sqm) Tabs -->
             <div id="modeSelectorBar" class="bg-slate-100 dark:bg-slate-900 p-1.5 rounded-none flex border border-slate-200/80 dark:border-slate-800 mb-6 text-xs sm:text-sm font-bold no-print">
@@ -1835,7 +1835,7 @@
             </div>
 
             <!-- Controls Section (Inputs & Sliders) -->
-            <div id="controlsColumn" class="space-y-5 no-print">
+            <div id="controlsColumn" class="space-y-5 no-print omni-split-controls">
                 
                 <!-- 1. Room Measurements -->
                 <div class="space-y-3">
@@ -2017,6 +2017,7 @@
             </div>
 
             <!-- Key Results Metric Cards (4 Colonne Identiche a Tubi, Rampe, Scale, Tetto) -->
+            <div class="omni-split-results space-y-4">
             <div id="metricsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
                 
                 <!-- Card 1: Scatole -->
@@ -2082,6 +2083,7 @@
             </div>
 
             <!-- Action Buttons Under Calculator (CSV, Print, Copy - Equal 3-Column Width & Unified Palette) -->
+            </div>
             <div class="p-2.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 grid grid-cols-3 gap-2 no-print">
                 <!-- Esporta CSV -->
                 <button type="button" onclick="triggerUniversalExport(this)" class="w-full h-[34px] px-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-slate-800 dark:hover:border-slate-500 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer" style="border-radius: 0px;" title="Scarica dati in CSV">
