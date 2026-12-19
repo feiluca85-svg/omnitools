@@ -562,3 +562,243 @@ html.omni-dark #omniSharedBranchBar {
 #omniSharedBranchBar a {
     border-radius: 0px !important;
 }
+
+/* =====================================================================
+   GROWTH UTILITY STRIP, EMBED WIDGET MODAL, ?embed=1 MODE & PRINT STAMP
+   ===================================================================== */
+#omniToolGrowthStrip {
+    margin-top: 20px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0px !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+html.omni-dark #omniToolGrowthStrip {
+    background-color: #0f172a;
+    border-color: #1e293b;
+}
+
+.omni-growth-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+html.omni-dark .omni-growth-title {
+    color: #f1f5f9;
+}
+
+.omni-growth-sub {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+html.omni-dark .omni-growth-sub {
+    color: #94a3b8;
+}
+
+.omni-growth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.omni-growth-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0px !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.omni-growth-btn:hover {
+    background-color: #f1f5f9;
+    border-color: #64748b;
+}
+
+html.omni-dark .omni-growth-btn {
+    color: #f1f5f9;
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+html.omni-dark .omni-growth-btn:hover {
+    background-color: #334155;
+    border-color: #64748b;
+}
+
+.omni-growth-btn-primary {
+    color: #ffffff;
+    background-color: #0f172a;
+    border-color: #0f172a;
+}
+
+.omni-growth-btn-primary:hover {
+    background-color: #1e293b;
+    border-color: #1e293b;
+}
+
+html.omni-dark .omni-growth-btn-primary {
+    color: #0f172a;
+    background-color: #f8fafc;
+    border-color: #f8fafc;
+}
+
+html.omni-dark .omni-growth-btn-primary:hover {
+    background-color: #e2e8f0;
+    border-color: #e2e8f0;
+}
+
+/* Embed Modal */
+#omniEmbedModal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(15, 23, 42, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+#omniEmbedModal.is-open {
+    display: flex;
+}
+
+.omni-embed-dialog {
+    width: 100%;
+    max-width: 600px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0px !important;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+    padding: 20px;
+    color: #0f172a;
+}
+
+html.omni-dark .omni-embed-dialog {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+.omni-embed-textarea {
+    width: 100%;
+    min-height: 112px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 0px !important;
+    resize: vertical;
+}
+
+html.omni-dark .omni-embed-textarea {
+    background-color: #020617;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+/* Chromeless ?embed=1 mode */
+html.omni-embed-mode #omniChromeTabsBar,
+html.omni-embed-mode #omniUnifiedDesktopHeader,
+html.omni-embed-mode header,
+html.omni-embed-mode #omniMobileDualHeader,
+html.omni-embed-mode #omniSharedBranchBar,
+html.omni-embed-mode footer,
+html.omni-embed-mode #faqSection,
+html.omni-embed-mode #omniToolGrowthStrip,
+html.omni-embed-mode #omniPartnerSlot,
+html.omni-embed-mode #shareBanner,
+html.omni-embed-mode #suggestBanner,
+html.omni-embed-mode #toolSuggestBanner {
+    display: none !important;
+}
+
+html.omni-embed-mode main {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+#omniEmbedCreditBar {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-top: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: #475569;
+}
+
+html.omni-dark #omniEmbedCreditBar {
+    border-top-color: #1e293b;
+    background-color: #0f172a;
+    color: #cbd5e1;
+}
+
+#omniEmbedCreditBar a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#omniEmbedCreditBar a:hover {
+    text-decoration: underline;
+}
+
+html.omni-dark #omniEmbedCreditBar a {
+    color: #60a5fa;
+}
+
+/* Print-only A4 Technical Stamp */
+@media screen {
+    .omni-print-stamp {
+        display: none !important;
+    }
+}
+
+@media print {
+    #omniToolGrowthStrip,
+    #omniEmbedModal,
+    #omniEmbedCreditBar {
+        display: none !important;
+    }
+    .omni-print-stamp {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+        padding-top: 10px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 10px;
+        color: #475569;
+        page-break-inside: avoid;
+    }
+}

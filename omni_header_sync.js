@@ -836,21 +836,195 @@
         }
     });
 
-    function initUniversalUrlShare(currentTool) {
-        if (!currentTool || typeof window.copyShareLink === 'function') return;
-        const SKIP_IDS = new Set(['langSelect', 'langSelectMobile', 'searchInput']);
-        const serializeState = () => {
-            const state = {};
-            document.querySelectorAll('main input[id], main select[id]').forEach(el => {
-                if (!el.id || SKIP_IDS.has(el.id) || el.type === 'file' || el.type === 'password') return;
-                if (el.type === 'checkbox' || el.type === 'radio') {
-                    if (el.checked) state[el.id] = '1';
-                } else if (el.value !== '') {
-                    state[el.id] = String(el.value).slice(0, 60);
-                }
+    function isEmbedMode() {
+        try {
+            return new URLSearchParams(window.location.search).get('embed') === '1';
+        } catch (e) {
+            return false;
+        }
+    }
+
+    const SKIP_SHARE_IDS = new Set(['langSelect', 'langSelectMobile', 'searchInput', 'omniEmbedCodeTextarea']);
+
+    function serializeToolState() {
+        const state = {};
+        document.querySelectorAll('main input[id], main select[id]').forEach(el => {
+            if (!el.id || SKIP_SHARE_IDS.has(el.id) || el.type === 'file' || el.type === 'password') return;
+            if (el.type === 'checkbox' || el.type === 'radio') {
+                if (el.checked) state[el.id] = '1';
+            } else if (el.value !== '') {
+                state[el.id] = String(el.value).slice(0, 60);
+            }
+        });
+        return state;
+    }
+
+    function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            return navigator.clipboard.writeText(text).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                ta.remove();
             });
-            return state;
-        };
+        }
+        return new Promise(resolve => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+            resolve();
+        });
+    }
+
+    window.omniCopyCalculationLink = function (btnEl) {
+        const { isEn } = detectContext();
+        const state = serializeToolState();
+        const u = new URL(window.location.href);
+        u.searchParams.delete('embed');
+        if (Object.keys(state).length > 0) {
+            u.searchParams.set('omni', JSON.stringify(state));
+        }
+        const finalUrl = u.toString();
+        if (!isEmbedMode()) {
+            try { window.history.replaceState(null, '', finalUrl); } catch (e) {}
+        }
+        copyTextToClipboard(finalUrl).then(() => {
+            if (!btnEl) return;
+            const span = btnEl.querySelector('.omni-btn-label');
+            if (!span) return;
+            const orig = span.getAttribute('data-orig') || span.textContent;
+            span.setAttribute('data-orig', orig);
+            span.textContent = isEn ? 'Calculation link copied!' : 'Link calcolo copiato!';
+            setTimeout(() => { span.textContent = orig; }, 2200);
+        });
+    };
+
+    window.omniOpenEmbedModal = function () {
+        const modal = document.getElementById('omniEmbedModal');
+        if (modal) modal.classList.add('is-open');
+    };
+
+    window.omniCloseEmbedModal = function () {
+        const modal = document.getElementById('omniEmbedModal');
+        if (modal) modal.classList.remove('is-open');
+    };
+
+    window.omniCopyEmbedCode = function (btnEl) {
+        const { isEn } = detectContext();
+        const ta = document.getElementById('omniEmbedCodeTextarea');
+        if (!ta) return;
+        copyTextToClipboard(ta.value).then(() => {
+            if (!btnEl) return;
+            const orig = btnEl.getAttribute('data-orig') || btnEl.textContent;
+            btnEl.setAttribute('data-orig', orig);
+            btnEl.textContent = isEn ? 'HTML Copied!' : 'Codice HTML copiato!';
+            setTimeout(() => { btnEl.textContent = orig; }, 2200);
+        });
+    };
+
+    function mountGrowthStripAndPrintStamp(isEn, currentTool) {
+        if (!currentTool) return;
+        const mainEl = document.querySelector('main');
+        if (!mainEl) return;
+
+        const canonicalPath = isEn ? currentTool.enUrl : currentTool.itUrl;
+        const canonicalUrl = 'https://www.omnitoolslab.com' + canonicalPath;
+        const toolName = isEn ? currentTool.enName : currentTool.itName;
+        const embed = isEmbedMode();
+
+        if (embed) {
+            document.documentElement.classList.add('omni-embed-mode');
+            if (!document.getElementById('omniEmbedCreditBar')) {
+                const credit = document.createElement('div');
+                credit.id = 'omniEmbedCreditBar';
+                credit.className = 'no-print';
+                credit.innerHTML = isEn
+                    ? `<span>Free calculator powered by <a href="${canonicalUrl}" target="_blank" rel="noopener">OmniTools Lab</a></span><a href="${canonicalUrl}" target="_blank" rel="noopener">Open full version &rarr;</a>`
+                    : `<span>Calcolatore gratuito offerto da <a href="${canonicalUrl}" target="_blank" rel="noopener">OmniTools Lab</a></span><a href="${canonicalUrl}" target="_blank" rel="noopener">Apri versione completa &rarr;</a>`;
+                mainEl.appendChild(credit);
+            }
+        } else {
+            if (!document.getElementById('omniToolGrowthStrip')) {
+                const strip = document.createElement('section');
+                strip.id = 'omniToolGrowthStrip';
+                strip.className = 'no-print';
+                strip.setAttribute('aria-label', isEn ? 'Share or embed calculator' : 'Condividi o incorpora calcolatore');
+                strip.innerHTML = `<div>
+                    <div class="omni-growth-title">${isEn ? 'Share this calculation or embed it on your website' : 'Condividi questo calcolo o incorpora il widget sul tuo sito'}</div>
+                    <div class="omni-growth-sub">${isEn ? '100% free &bull; Preserves your current inputs via URL &bull; Responsive iframe ready' : '100% gratuito &bull; Salva i dati inseriti nel link &bull; Codice iframe responsive pronto'}</div>
+                </div>
+                <div class="omni-growth-actions">
+                    <button type="button" id="omniCopyCalcLinkBtn" onclick="window.omniCopyCalculationLink(this)" class="omni-growth-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        <span class="omni-btn-label">${isEn ? 'Copy Calculation Link' : 'Condividi Link Calcolo'}</span>
+                    </button>
+                    <button type="button" id="omniOpenEmbedBtn" onclick="window.omniOpenEmbedModal()" class="omni-growth-btn omni-growth-btn-primary">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        <span>${isEn ? 'Embed Widget' : 'Incorpora'}</span>
+                    </button>
+                </div>`;
+
+                const faqEl = mainEl.querySelector('#faqSection');
+                const partnerEl = mainEl.querySelector('#omniPartnerSlot');
+                const shareEl = mainEl.querySelector('#shareBanner');
+                const insertTarget = faqEl || partnerEl || shareEl;
+                if (insertTarget && insertTarget.parentNode === mainEl) {
+                    mainEl.insertBefore(strip, insertTarget);
+                } else {
+                    mainEl.appendChild(strip);
+                }
+            }
+
+            if (!document.getElementById('omniEmbedModal')) {
+                const embedSnippet = `<iframe src="${canonicalUrl}?embed=1" title="${toolName} — OmniTools Lab" width="100%" height="760" style="border:1px solid #e2e8f0;background:#fff;" loading="lazy"></iframe>\n<p style="font-size:12px;margin-top:6px;">${isEn ? 'Free calculator by' : 'Calcolatore gratuito di'} <a href="${canonicalUrl}" target="_blank" rel="noopener">OmniTools Lab</a></p>`;
+                const modal = document.createElement('div');
+                modal.id = 'omniEmbedModal';
+                modal.className = 'no-print';
+                modal.setAttribute('role', 'dialog');
+                modal.setAttribute('aria-modal', 'true');
+                modal.onclick = function (e) { if (e.target === modal) window.omniCloseEmbedModal(); };
+                modal.innerHTML = `<div class="omni-embed-dialog">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+                        <h3 style="font-size:16px;font-weight:800;margin:0;">${isEn ? `Embed ${toolName} on Your Site` : `Incorpora ${toolName} sul tuo sito`}</h3>
+                        <button type="button" onclick="window.omniCloseEmbedModal()" aria-label="Close" style="background:transparent;border:1px solid #cbd5e1;width:30px;height:30px;cursor:pointer;font-size:16px;line-height:1;color:inherit;">&times;</button>
+                    </div>
+                    <p style="font-size:12px;opacity:0.8;margin:0 0 12px 0;">${isEn ? 'Paste this HTML snippet into WordPress, Webflow, Notion, or any webpage. Free to use with attribution link included.' : 'Incolla questo codice HTML su WordPress, Webflow, blog o siti aziendali. Gratuito mantenendo il link di attribuzione.'}</p>
+                    <textarea id="omniEmbedCodeTextarea" class="omni-embed-textarea" readonly></textarea>
+                    <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;">
+                        <button type="button" onclick="window.omniCloseEmbedModal()" class="omni-growth-btn">${isEn ? 'Close' : 'Chiudi'}</button>
+                        <button type="button" id="omniCopyEmbedBtn" onclick="window.omniCopyEmbedCode(this)" class="omni-growth-btn omni-growth-btn-primary">${isEn ? 'Copy HTML Snippet' : 'Copia Codice HTML'}</button>
+                    </div>
+                </div>`;
+                document.body.appendChild(modal);
+                const ta = document.getElementById('omniEmbedCodeTextarea');
+                if (ta) ta.value = embedSnippet;
+            }
+        }
+
+        if (!mainEl.querySelector('.omni-print-stamp')) {
+            const stamp = document.createElement('div');
+            stamp.className = 'omni-print-stamp';
+            const today = new Date().toLocaleDateString(isEn ? 'en-US' : 'it-IT');
+            stamp.innerHTML = `<span><strong>OmniTools Lab</strong> &middot; ${canonicalUrl}</span><span>${today} &middot; ${isEn ? 'Indicative estimate — verify with a qualified professional' : 'Stima orientativa — verifica tecnica obbligatoria'}</span>`;
+            mainEl.appendChild(stamp);
+        }
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.omniCloseEmbedModal();
+    });
+
+    function initUniversalUrlShare(currentTool) {
+        if (!currentTool) return;
         try {
             const params = new URLSearchParams(window.location.search);
             const raw = params.get('omni');
@@ -858,7 +1032,7 @@
                 const parsed = JSON.parse(raw);
                 if (parsed && typeof parsed === 'object') {
                     Object.keys(parsed).forEach(id => {
-                        if (SKIP_IDS.has(id)) return;
+                        if (SKIP_SHARE_IDS.has(id)) return;
                         const el = document.getElementById(id);
                         if (!el) return;
                         if (el.type === 'checkbox' || el.type === 'radio') {
@@ -873,11 +1047,12 @@
             }
         } catch (e) {}
 
+        if (typeof window.copyShareLink === 'function') return;
         const origCopy = window.copyCurrentUrl;
         if (typeof origCopy === 'function' && !origCopy._omniWrapped) {
             const wrapped = function () {
                 try {
-                    const state = serializeState();
+                    const state = serializeToolState();
                     if (Object.keys(state).length > 0) {
                         const u = new URL(window.location.href);
                         u.searchParams.set('omni', JSON.stringify(state));
@@ -898,6 +1073,7 @@
         syncNetworkFooter(isEn);
         syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
         initUniversalUrlShare(current);
+        mountGrowthStripAndPrintStamp(isEn, current);
         if (current) {
             setTimeout(() => {
                 if (!document.querySelector('script[data-omni-monetize]')) {
@@ -919,6 +1095,10 @@
             syncNetworkFooter(isEn);
             syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
         }, 80);
+    }
+
+    if (isEmbedMode()) {
+        document.documentElement.classList.add('omni-embed-mode');
     }
 
     if (document.readyState === 'loading') {
