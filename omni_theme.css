@@ -35,6 +35,9 @@ html.omni-dark .omni-mobile-install-btn {
 }
 
 /* Desktop 2-Column Calculator Split (lg >= 1024px; mobile stays 1-col untouched) */
+.omni-split-row > * + * {
+    margin-top: 1rem;
+}
 @media (min-width: 1024px) {
     .omni-desktop-split {
         display: grid !important;
@@ -46,26 +49,58 @@ html.omni-dark .omni-mobile-install-btn {
         margin-top: 0 !important;
         grid-column: 1 / -1 !important;
     }
-    .omni-desktop-split > .omni-split-controls {
+    .omni-split-row {
+        display: grid !important;
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        gap: 1.5rem !important;
+        align-items: start !important;
+        grid-column: 1 / -1 !important;
+    }
+    .omni-split-row > * + * {
+        margin-top: 0 !important;
+    }
+    .omni-desktop-split > .omni-split-controls,
+    .omni-split-row > .omni-split-controls {
         grid-column: span 5 / span 5 !important;
         position: static !important;
     }
-    .omni-desktop-split > .omni-split-controls .sm\:grid-cols-4 {
+    .omni-split-row > .omni-split-controls {
+        position: sticky !important;
+        top: 5.5rem !important;
+    }
+    .omni-desktop-split > .omni-split-controls .sm\:grid-cols-4,
+    .omni-split-row > .omni-split-controls .sm\:grid-cols-4 {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
-    .omni-desktop-split > .omni-split-results {
+    .omni-desktop-split > .omni-split-results,
+    .omni-split-row > .omni-split-results {
         grid-column: span 7 / span 7 !important;
         position: static !important;
         border-top-width: 0 !important;
         padding-top: 0 !important;
     }
-    .omni-desktop-split > .omni-split-results > #metricsRow {
+    .omni-split-row > .omni-split-results {
+        position: sticky !important;
+        top: 5.5rem !important;
+    }
+    .omni-desktop-split > .omni-split-results > #metricsRow,
+    .omni-split-row > .omni-split-results > #metricsRow {
         border-top-width: 0 !important;
         padding-top: 0 !important;
     }
-    main:has(.omni-desktop-split),
-    main.omni-desktop-split {
-        max-width: 72rem !important;
+    /* Prevent any stray child inside native lg:grid-cols-12 from squishing into a 1/12 track */
+    .lg\:grid-cols-12 > *:not(.lg\:col-span-5):not(.lg\:col-span-7):not(.lg\:col-span-6):not(.lg\:col-span-4):not(.lg\:col-span-8) {
+        grid-column: 1 / -1 !important;
+    }
+    /* Confined sticky on native 2-column equal calculator grids */
+    body[data-omni-tool] .lg\:grid-cols-2.gap-6,
+    body[data-omni-tool] .lg\:grid-cols-2.gap-8 {
+        align-items: start !important;
+    }
+    body[data-omni-tool] .lg\:grid-cols-2.gap-6 > div,
+    body[data-omni-tool] .lg\:grid-cols-2.gap-8 > div {
+        position: sticky !important;
+        top: 5.5rem !important;
     }
 }
 
@@ -266,9 +301,9 @@ html.omni-dark #topNewToolDropdown .nav-tool-badge {
     }
 }
 
-/* Unified Main Container & Hero Typography Standard (RampSlope 20px/24px, centered max-w-5xl, left-aligned text) */
+/* Unified Main Container & Hero Typography Standard (1200px desktop width, centered, left-aligned text) */
 body[data-omni-tool] main {
-    max-width: 64rem !important;
+    max-width: 75rem !important;
     width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;

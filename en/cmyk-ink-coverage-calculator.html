@@ -709,7 +709,7 @@
         }
     </style>
 
-    <link rel="stylesheet" href="/omni_theme.css?v=35">
+    <link rel="stylesheet" href="/omni_theme.css?v=38">
     <script src="/omni_header_sync.js?v=36" defer></script>
 </head>
 <body data-mirror-url="/copertura" class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
@@ -1537,6 +1537,7 @@
         <div class="bg-white rounded-none border border-slate-200 border-t-4 border-t-sky-700 shadow-sm p-4 sm:p-7 space-y-6 omni-desktop-split">
 
             <!-- LEFT COLUMN: UPLOAD, PREVIEW & SETTINGS (7 COLS) -->
+            <div class="omni-split-row">
             <div class="w-full flex flex-col gap-5 omni-split-controls">
                 
                 <!-- UPLOAD DROPZONE -->
@@ -1613,79 +1614,7 @@
                     </div>
                 </div>
 
-                <!-- COMMODITY & MACHINE INPUT SETTINGS -->
-                <div class="bg-white rounded-none p-5 border border-slate-200 shadow-xs print-card">
-                    <h3 id="costSettingsTitle" class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
-                        <span>️</span>
-                        <span> Ink Consumption & Run Cost Estimator</span>
-                    </h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Paper Format -->
-                        <div>
-                            <label id="lblPaperFormat" class="block text-xs font-bold text-slate-700 mb-1">Sheet Format</label>
-                            <select id="paperFormat" onchange="onFormatChange()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-sky-600 focus:outline-none">
-                                <option value="us_letter" selected>US Letter (8.5 × 11 in)</option>
-                                <option value="us_tabloid">US Tabloid (11 × 17 in)</option>
-                                <option value="us_superb">Super B / Arch B (13 × 19 in)</option>
-                                <option value="70x100">28 × 40 in (70×100 cm Offset)</option>
-                                <option value="64x88">25 × 35 in (64×88 cm Press)</option>
-                                <option value="a4">A4 (210 × 297 mm)</option>
-                                <option value="a3">A3 (297 × 420 mm)</option>
-                                <option value="sra3">SRA3 (320 × 450 mm)</option>
-                                <option value="custom">Custom...</option>
-                            </select>
-                        </div>
-
-                        <!-- Copies Run -->
-                        <div>
-                            <label id="lblCopies" class="block text-xs font-bold text-slate-700 mb-1">Print Run (Copies)</label>
-                            <input type="number" inputmode="decimal" id="copiesCount" value="1000" min="1" step="50" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 font-mono tabular-nums focus:ring-2 focus:ring-sky-600 focus:outline-none">
-                        </div>
-
-                        <!-- Custom Dimensions (hidden by default) with Unit Switcher -->
-                        <div id="customDimBox" class="sm:col-span-2 hidden p-3 bg-sky-50/50 rounded-none border border-sky-200 space-y-2">
-                            <div class="flex items-center justify-between pb-1 border-b border-sky-200/60">
-                                <span class="text-[11px] font-bold text-rose-900 uppercase tracking-wide">Custom Dimensions</span>
-                                <div class="inline-flex p-0.5 bg-white rounded-none border border-sky-200 gap-1 text-[10px] font-bold">
-                                    <button type="button" id="copUnitIn" onclick="setCopUnit('in')" class="px-2 py-0.5 rounded bg-rose-100 text-sky-800 font-extrabold">in</button>
-                                    <button type="button" id="copUnitCm" onclick="setCopUnit('cm')" class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900">cm</button>
-                                    <button type="button" id="copUnitMm" onclick="setCopUnit('mm')" class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900">mm</button>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Sheet Width (<span class="copUnitBadge">in</span>)</label>
-                                    <input type="number" inputmode="decimal" id="customWidth" value="8.5" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Sheet Height (<span class="copUnitBadge">in</span>)</label>
-                                    <input type="number" inputmode="decimal" id="customHeight" value="11" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Print Technology Preset -->
-                        <div>
-                            <label id="lblTech" class="block text-xs font-bold text-slate-700 mb-1">Print Process & Ink Yield</label>
-                            <select id="techPreset" onchange="onTechChange()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-sky-600 focus:outline-none">
-                                <option value="laser" selected>Digital Laser Toner (~1.2 g/m² @ 100%)</option>
-                                <option value="inkjet">Water-Based Inkjet Plotter (~1.8 g/m² @ 100%)</option>
-                                <option value="offset">Sheetfed Offset (~1.5 g/m² @ 100%)</option>
-                                <option value="custom">Custom</option>
-                            </select>
-                        </div>
-
-                        <!-- Ink Price -->
-                        <div>
-                            <label id="lblInkPrice" class="block text-xs font-bold text-slate-700 mb-1">Ink / Toner Cost ($ per kg or Cartridge)</label>
-                            <div class="relative">
-                                <span class="absolute left-3 top-2 text-xs font-bold text-slate-400">$</span>
-                                <input type="number" inputmode="decimal" id="inkPricePerKg" value="45.00" min="1" step="0.5" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none pl-7 pr-3 py-2 text-xs font-bold text-slate-800 font-mono tabular-nums focus:ring-2 focus:ring-sky-600 focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                
 
             </div>
 
@@ -1850,6 +1779,81 @@
                 </div>
 
             </div>
+            </div>
+
+            <!-- COMMODITY & MACHINE INPUT SETTINGS -->
+                <div class="bg-white rounded-none p-5 border border-slate-200 shadow-xs print-card">
+                    <h3 id="costSettingsTitle" class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <span>️</span>
+                        <span> Ink Consumption & Run Cost Estimator</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Paper Format -->
+                        <div>
+                            <label id="lblPaperFormat" class="block text-xs font-bold text-slate-700 mb-1">Sheet Format</label>
+                            <select id="paperFormat" onchange="onFormatChange()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-sky-600 focus:outline-none">
+                                <option value="us_letter" selected>US Letter (8.5 × 11 in)</option>
+                                <option value="us_tabloid">US Tabloid (11 × 17 in)</option>
+                                <option value="us_superb">Super B / Arch B (13 × 19 in)</option>
+                                <option value="70x100">28 × 40 in (70×100 cm Offset)</option>
+                                <option value="64x88">25 × 35 in (64×88 cm Press)</option>
+                                <option value="a4">A4 (210 × 297 mm)</option>
+                                <option value="a3">A3 (297 × 420 mm)</option>
+                                <option value="sra3">SRA3 (320 × 450 mm)</option>
+                                <option value="custom">Custom...</option>
+                            </select>
+                        </div>
+
+                        <!-- Copies Run -->
+                        <div>
+                            <label id="lblCopies" class="block text-xs font-bold text-slate-700 mb-1">Print Run (Copies)</label>
+                            <input type="number" inputmode="decimal" id="copiesCount" value="1000" min="1" step="50" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 font-mono tabular-nums focus:ring-2 focus:ring-sky-600 focus:outline-none">
+                        </div>
+
+                        <!-- Custom Dimensions (hidden by default) with Unit Switcher -->
+                        <div id="customDimBox" class="sm:col-span-2 hidden p-3 bg-sky-50/50 rounded-none border border-sky-200 space-y-2">
+                            <div class="flex items-center justify-between pb-1 border-b border-sky-200/60">
+                                <span class="text-[11px] font-bold text-rose-900 uppercase tracking-wide">Custom Dimensions</span>
+                                <div class="inline-flex p-0.5 bg-white rounded-none border border-sky-200 gap-1 text-[10px] font-bold">
+                                    <button type="button" id="copUnitIn" onclick="setCopUnit('in')" class="px-2 py-0.5 rounded bg-rose-100 text-sky-800 font-extrabold">in</button>
+                                    <button type="button" id="copUnitCm" onclick="setCopUnit('cm')" class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900">cm</button>
+                                    <button type="button" id="copUnitMm" onclick="setCopUnit('mm')" class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900">mm</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Sheet Width (<span class="copUnitBadge">in</span>)</label>
+                                    <input type="number" inputmode="decimal" id="customWidth" value="8.5" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Sheet Height (<span class="copUnitBadge">in</span>)</label>
+                                    <input type="number" inputmode="decimal" id="customHeight" value="11" min="1" max="3000" oninput="calculateCosts()" class="w-full bg-white border border-slate-300 rounded-none px-2.5 py-1.5 text-xs font-bold font-mono tabular-nums">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Print Technology Preset -->
+                        <div>
+                            <label id="lblTech" class="block text-xs font-bold text-slate-700 mb-1">Print Process & Ink Yield</label>
+                            <select id="techPreset" onchange="onTechChange()" class="w-full bg-slate-50 border border-slate-300 rounded-none px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-sky-600 focus:outline-none">
+                                <option value="laser" selected>Digital Laser Toner (~1.2 g/m² @ 100%)</option>
+                                <option value="inkjet">Water-Based Inkjet Plotter (~1.8 g/m² @ 100%)</option>
+                                <option value="offset">Sheetfed Offset (~1.5 g/m² @ 100%)</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <!-- Ink Price -->
+                        <div>
+                            <label id="lblInkPrice" class="block text-xs font-bold text-slate-700 mb-1">Ink / Toner Cost ($ per kg or Cartridge)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-xs font-bold text-slate-400">$</span>
+                                <input type="number" inputmode="decimal" id="inkPricePerKg" value="45.00" min="1" step="0.5" oninput="calculateCosts()" class="w-full bg-slate-50 border border-slate-300 rounded-none pl-7 pr-3 py-2 text-xs font-bold text-slate-800 font-mono tabular-nums focus:ring-2 focus:ring-sky-600 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
         </div>
 
