@@ -301,10 +301,21 @@ html.omni-dark #topNewToolDropdown .nav-tool-badge {
     }
 }
 
+@media (min-width: 768px) {
+    #omniUnifiedDesktopHeader {
+        display: flex !important;
+    }
+}
+@media (max-width: 767px) {
+    #omniUnifiedDesktopHeader {
+        display: none !important;
+    }
+}
+
 /* Unified Header, Main & Footer Container Width (1200px desktop width across Home + all tools) */
 body[data-omni-tool] main,
-body[data-omni-tool] header > .max-w-5xl,
-body[data-omni-tool] header > .max-w-4xl,
+body[data-omni-tool] header .max-w-5xl,
+body[data-omni-tool] header .max-w-4xl,
 body[data-omni-tool] footer > .max-w-5xl,
 body[data-omni-tool] footer > .max-w-4xl,
 body:not([data-omni-tool]) header > .max-w-5xl,

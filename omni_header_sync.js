@@ -366,6 +366,8 @@
         let bar = document.getElementById('omniChromeTabsBar');
         if (!bar) return;
 
+        const CAT_HEX = { building: '#D97706', graph: '#0369A1', finance: '#059669', food: '#C2410C' };
+        const divColor = CAT_HEX[currentTool.cat] || '#2563EB';
         const homeUrl = isEn ? '/en/' : '/';
         const isHome = !current;
         const homeCls = isHome
@@ -453,31 +455,38 @@
         const toolName = isEn ? currentTool.enName : currentTool.itName;
         const toolBadge = isEn ? currentTool.enBadge : currentTool.itBadge;
         const helpLabel = isEn ? 'Guide' : 'Guida';
+        const CAT_HEX = { building: '#D97706', graph: '#0369A1', finance: '#059669', food: '#C2410C' };
+        const divColor = CAT_HEX[currentTool.cat] || '#2563EB';
         const homeUrl = isEn ? '/en/' : '/';
         const dropHTML = buildDropdownHTML(isEn, currentTool);
 
-        // A. Desktop <header>
+        // A. Desktop <header> (Single Clean Row: Home Brand + Tool Title/Badge on Left | Guida + Lang/Theme + Installa on Right)
         const oldHeader = document.querySelector('header');
         if (oldHeader) {
-            const newHeaderHTML = `<header id="omniUnifiedDesktopHeader" class="hidden md:flex no-print bg-white dark:bg-[#0f172a] border-b border-[#E2E8F0] dark:border-slate-800 sticky top-[42px] z-40 h-[64px] items-center" style="border-radius:0px;">
-                <div class="max-w-5xl mx-auto px-3 sm:px-6 w-full flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <a href="${homeUrl}" class="flex items-center gap-2 shrink-0 group select-none" style="text-decoration:none;" title="OmniTools Lab — Home">
-                            <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white p-1.5 shadow-xs shrink-0" style="border-radius:0px;">
+            const newHeaderHTML = `<header id="omniUnifiedDesktopHeader" class="hidden md:flex no-print bg-white dark:bg-[#0B1120] border-b border-[#E2E8F0] dark:border-slate-800 sticky top-[42px] z-40 items-center shadow-xs" style="border-radius:0px;min-height:66px;padding:8px 0;">
+                <div class="max-w-5xl mx-auto px-3 sm:px-6 w-full flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <a href="${homeUrl}" class="flex items-center gap-2.5 group omni-brand-logo select-none shrink-0" style="text-decoration:none;" title="OmniTools Lab — Precision Engineering Suite">
+                            <div style="border-radius:0px;width:40px;height:40px;min-width:40px;min-height:40px;" class="bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm p-1.5 shrink-0 transition-transform group-hover:scale-105">
                                 ${BRAND_LOGO_SVG}
                             </div>
-                            <div class="flex items-center gap-1 leading-none">
-                                <span class="font-jakarta font-black text-[15px] text-slate-900 dark:text-white tracking-tight">Omni<span class="text-blue-600">Tools</span></span>
-                                <span class="font-jakarta font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200/80 dark:border-blue-700/60 text-[8.5px] px-1 py-0.5" style="border-radius:0px;">LAB</span>
+                            <div class="flex flex-col justify-center">
+                                <div class="flex items-center gap-1.5 leading-none">
+                                    <span class="font-jakarta font-black text-lg text-slate-900 dark:text-white tracking-tight leading-none">Omni<span class="text-blue-600">Tools</span></span>
+                                    <span class="text-[10px] font-jakarta font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 px-1.5 py-0.5 border border-blue-200/80 dark:border-blue-700/60 leading-none" style="border-radius:0px;">LAB</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium inline leading-tight mt-0.5">Precision Utilities Suite</span>
                             </div>
                         </a>
-                        <span class="h-5 w-px bg-slate-200 dark:bg-slate-700 shrink-0" aria-hidden="true"></span>
-                        <div class="relative">
+
+                        <span class="shrink-0" style="width:2px;height:28px;background-color:${divColor};" aria-hidden="true"></span>
+
+                        <div class="relative min-w-0">
                             <button type="button" id="headerToolMenuBtn" onclick="window.toggleHeaderToolMenu(event)" class="flex items-center gap-2 px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer select-none border border-transparent hover:border-slate-300 dark:hover:border-slate-700" style="border-radius:0px;" title="${isEn ? 'Switch suite calculator' : 'Cambia calcolatore suite'}">
-                                <div class="w-[34px] h-[34px] ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1.5 shadow-2xs" style="border-radius:0px;">
-                                    <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${currentTool.svg}</svg>
+                                <div style="border-radius:0px;width:30px;height:30px;min-width:30px;min-height:30px;" class="${currentTool.color} flex items-center justify-center text-white shrink-0 p-1 shadow-2xs">
+                                    <svg class="w-full h-full" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${currentTool.svg}</svg>
                                 </div>
-                                <span class="text-[16px] font-bold text-[#0F172A] dark:text-slate-100 truncate tracking-tight">${toolName}</span>
+                                <span class="font-bold text-[#0F172A] dark:text-slate-100 truncate tracking-tight" style="font-size:15px;">${toolName}</span>
                                 <svg id="headerToolMenuChevron" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                             </button>
                             <div id="headerToolDropdown" class="hidden absolute left-0 mt-1 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[80vh] overflow-y-auto" style="border-radius:0px;">
@@ -488,11 +497,15 @@
                     </div>
 
                     <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" id="headerHelpBtn" onclick="if(window.openHelpDrawer) window.openHelpDrawer()" class="no-print inline-flex items-center justify-center gap-1.5 h-[34px] px-3 text-xs font-semibold border ${cat.helpCls} transition cursor-pointer shrink-0" style="border-radius:0px;" title="${isEn ? 'Quick Guide & Formulas' : 'Guida Rapida & Formule'}">
+                        <button type="button" id="headerHelpBtn" onclick="if(window.openHelpDrawer) window.openHelpDrawer()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 text-xs font-semibold border ${cat.helpCls} transition cursor-pointer shrink-0" style="border-radius:0px;height:36px;" title="${isEn ? 'Quick Guide & Formulas' : 'Guida Rapida & Formule'}">
                             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                             <span id="headerHelpText" class="text-[12px] font-semibold">${helpLabel}</span>
                         </button>
                         ${buildLangThemePillHTML(isEn, false)}
+                        <button type="button" onclick="if(window.triggerInstall){window.triggerInstall();}else if(window.triggerPwaInstall){window.triggerPwaInstall();}" id="headerInstallBtn" class="inline-flex items-center gap-1.5 px-3 text-xs font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 border border-[#0F172A] dark:border-slate-400 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0" style="border-radius:0px;height:36px;" title="${isEn ? 'Install OmniTools Lab' : 'Installa OmniTools Lab'}">
+                            <svg width="14" height="14" class="w-3.5 h-3.5 text-[#475569] dark:text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span id="headerInstallText" class="tracking-tight">${isEn ? 'Install' : 'Installa'}</span>
+                        </button>
                     </div>
                 </div>
             </header>`;
