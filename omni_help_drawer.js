@@ -3,7 +3,10 @@
     // Determine tool identifier from URL (order matters: specific multi-word slugs first!)
     const pathname = window.location.pathname.toLowerCase();
     let toolId = 'rampe';
-    if (pathname.includes('impasti') || pathname.includes('batch-scaler')) toolId = 'impasti';
+    if (pathname.includes('roi-immobiliare') || pathname.includes('real-estate-roi')) toolId = 'roi-immobiliare';
+    else if (pathname.includes('food-cost')) toolId = 'food-cost';
+    else if (pathname.includes('sezione-cavi') || pathname.includes('wire-size')) toolId = 'sezione-cavi';
+    else if (pathname.includes('impasti') || pathname.includes('batch-scaler')) toolId = 'impasti';
     else if (pathname.includes('idratazione') || pathname.includes('hydration')) toolId = 'idratazione';
     else if (pathname.includes('shelflife') || pathname.includes('shelf-life')) toolId = 'shelflife';
     else if (pathname.includes('nutriexport') || pathname.includes('nutri-export')) toolId = 'nutriexport';
@@ -1046,6 +1049,119 @@
                         <div class="font-mono text-[11px] p-2.5 rounded-xl bg-slate-900 text-amber-300">
                             <strong>Ice (g) = Total_Water × (Tap_Temp - Target_Water_Temp) / (80 + Tap_Temp)</strong>
                         </div>
+                    </div>
+                `
+            }
+        },
+        'roi-immobiliare': {
+            themeColor: 'emerald',
+            it: {
+                btn: 'Guida',
+                title: 'Guida Rapida — ROI Immobiliare',
+                subtitle: 'Cap Rate, Cash-on-Cash Return & Affitto vs Acquisto',
+                faqBtn: '↓ Vai alle FAQ complete',
+                closeBtn: 'Chiudi',
+                html: `
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-emerald-700">1. Indicatori Principali</h3>
+                        <ul class="space-y-1.5 list-disc pl-4">
+                            <li><strong>Cap Rate Netto:</strong> <code>NOI / Prezzo Immobile</code>. Misura la redditività dell'immobile indipendentemente dal mutuo.</li>
+                            <li><strong>Cash-on-Cash Return:</strong> <code>Cash Flow Netto Annuo / Capitale Proprio</code> (anticipo + spese acquisto/notaio).</li>
+                            <li><strong>Affitto vs Acquisto:</strong> confronta il patrimonio netto immobiliare (valore casa − mutuo residuo) con l'investimento in ETF di anticipo e risparmio mensile.</li>
+                        </ul>
+                        <p class="text-[11px] text-slate-500 pt-1">Nota: simulazioni matematiche indicative (non consulenza finanziaria o fiscale).</p>
+                    </div>
+                `
+            },
+            en: {
+                btn: 'Guide',
+                title: 'Quick Guide — Real Estate ROI',
+                subtitle: 'Cap Rate, Cash-on-Cash Return & Rent vs Buy',
+                faqBtn: '↓ Jump to full FAQ',
+                closeBtn: 'Close',
+                html: `
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-emerald-700">1. Core Metrics</h3>
+                        <ul class="space-y-1.5 list-disc pl-4">
+                            <li><strong>Net Cap Rate:</strong> <code>NOI / Purchase Price</code>. Measures unlevered property yield before debt service.</li>
+                            <li><strong>Cash-on-Cash Return:</strong> <code>Annual Net Cash Flow / Total Cash Invested</code> (down payment + closing costs).</li>
+                            <li><strong>Rent vs Buy:</strong> compares projected homeowner equity (home value minus loan balance & selling costs) against investing upfront cash + monthly savings in an ETF.</li>
+                        </ul>
+                        <p class="text-[11px] text-slate-500 pt-1">Note: informational estimates only — not financial, legal, or tax advice.</p>
+                    </div>
+                `
+            }
+        },
+        'food-cost': {
+            themeColor: 'orange',
+            it: {
+                btn: 'Guida',
+                title: 'Guida Rapida — FoodCost Pro',
+                subtitle: 'Costo Netto con Scarto, Margine & Prezzo Menu',
+                faqBtn: '↓ Vai alle FAQ complete',
+                closeBtn: 'Chiudi',
+                html: `
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-orange-700">1. Formule Utilizzate</h3>
+                        <ul class="space-y-1.5 list-disc pl-4">
+                            <li><strong>Costo Netto Ingrediente:</strong> <code>(Prezzo/kg × Grammi/1000) / (1 − Scarto%)</code>.</li>
+                            <li><strong>Food Cost % Reale:</strong> <code>Costo Porzione / Prezzo Netto (IVA escl.)</code>. Benchmark tipico: 20%–32%.</li>
+                            <li><strong>Prezzo Matematico Target:</strong> <code>Costo Porzione / Target FC% × (1 + IVA%)</code>.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            en: {
+                btn: 'Guide',
+                title: 'Quick Guide — Food Cost Pro',
+                subtitle: 'Waste-Adjusted Cost, Margin & Menu Pricing',
+                faqBtn: '↓ Jump to full FAQ',
+                closeBtn: 'Close',
+                html: `
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-orange-700">1. Formulas Used</h3>
+                        <ul class="space-y-1.5 list-disc pl-4">
+                            <li><strong>Waste-Adjusted Cost:</strong> <code>(Cost/kg × Grams/1000) / (1 − Waste%)</code>.</li>
+                            <li><strong>Actual Food Cost %:</strong> <code>Cost per Serving / Net Menu Price (ex-tax)</code>. Typical benchmark: 20%–32%.</li>
+                            <li><strong>Target Menu Price:</strong> <code>Cost per Serving / Target FC% × (1 + Tax%)</code>.</li>
+                        </ul>
+                    </div>
+                `
+            }
+        },
+        'sezione-cavi': {
+            themeColor: 'amber',
+            it: {
+                btn: 'Guida',
+                title: 'Guida Rapida — CaviFacili (CEI 64-8)',
+                subtitle: 'Stima Preliminare Sezione & Caduta di Tensione',
+                faqBtn: '↓ Vai alle FAQ complete',
+                closeBtn: 'Chiudi',
+                html: `
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">1. Formula & Limiti CEI 64-8</h3>
+                        <ul class="space-y-1.5 list-disc pl-4">
+                            <li><strong>Monofase / DC:</strong> <code>ΔV = (2 × ρ × L × I × cos φ) / S</code>.</li>
+                            <li><strong>Trifase 400V:</strong> <code>ΔV = (√3 × ρ × L × I × cos φ) / S</code> (resistività a caldo 70°C: Cu 0,0217 · Al 0,0355).</li>
+                            <li><strong>Sicurezza:</strong> verifica solo ΔV%. Portata termica (Iz), posa e protezioni vanno certificate da elettricista abilitato (D.M. 37/08).</li>
+                        </ul>
+                    </div>
+                `
+            },
+            en: {
+                btn: 'Guide',
+                title: 'Quick Guide — WireSize Pro (NEC / IEC)',
+                subtitle: 'Preliminary Wire Gauge & Ohmic Voltage Drop',
+                faqBtn: '↓ Jump to full FAQ',
+                closeBtn: 'Close',
+                html: `
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">1. Formula & NEC Guidelines</h3>
+                        <ul class="space-y-1.5 list-disc pl-4">
+                            <li><strong>Single-Phase / DC:</strong> <code>ΔV = (2 × ρ × L × I × cos φ) / S</code>.</li>
+                            <li><strong>Three-Phase AC:</strong> <code>ΔV = (√3 × ρ × L × I × cos φ) / S</code> (70°C loaded conductor resistivity).</li>
+                            <li><strong>Safety Notice:</strong> checks voltage drop only. Always verify NEC 310.16 ampacity, conduit fill, and breaker sizing with a licensed electrician.</li>
+                        </ul>
                     </div>
                 `
             }

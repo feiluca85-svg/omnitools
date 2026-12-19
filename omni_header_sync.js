@@ -299,7 +299,7 @@
                 ${flagSvg}
                 <span id="${labelId}" class="omni-unified-lang-code">${labelTxt}</span>
                 <svg width="11" height="11" style="width:11px;height:11px;opacity:0.6;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-                <select id="${selectId}" data-lang-switcher onchange="if(window.changeLanguage) window.changeLanguage(this.value)" class="omni-unified-lang-select" aria-label="Language Selector">
+                <select id="${selectId}" data-lang-switcher onchange="if(window.omniSwitchLanguage) window.omniSwitchLanguage(this.value); else if(window.changeLanguage) window.changeLanguage(this.value);" class="omni-unified-lang-select" aria-label="Language Selector">
                     <option value="it"${!isEn ? ' selected' : ''}>ITA</option>
                     <option value="en"${isEn ? ' selected' : ''}>USA</option>
                 </select>
@@ -462,6 +462,16 @@
             const newHeaderHTML = `<header id="omniUnifiedDesktopHeader" class="hidden md:flex no-print bg-white dark:bg-[#0f172a] border-b border-[#E2E8F0] dark:border-slate-800 sticky top-[42px] z-40 h-[64px] items-center" style="border-radius:0px;">
                 <div class="max-w-5xl mx-auto px-3 sm:px-6 w-full flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
+                        <a href="${homeUrl}" class="flex items-center gap-2 shrink-0 group select-none" style="text-decoration:none;" title="OmniTools Lab — Home">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white p-1.5 shadow-xs shrink-0" style="border-radius:0px;">
+                                ${BRAND_LOGO_SVG}
+                            </div>
+                            <div class="flex items-center gap-1 leading-none">
+                                <span class="font-jakarta font-black text-[15px] text-slate-900 dark:text-white tracking-tight">Omni<span class="text-blue-600">Tools</span></span>
+                                <span class="font-jakarta font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200/80 dark:border-blue-700/60 text-[8.5px] px-1 py-0.5" style="border-radius:0px;">LAB</span>
+                            </div>
+                        </a>
+                        <span class="h-5 w-px bg-slate-200 dark:bg-slate-700 shrink-0" aria-hidden="true"></span>
                         <div class="relative">
                             <button type="button" id="headerToolMenuBtn" onclick="window.toggleHeaderToolMenu(event)" class="flex items-center gap-2 px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer select-none border border-transparent hover:border-slate-300 dark:hover:border-slate-700" style="border-radius:0px;" title="${isEn ? 'Switch suite calculator' : 'Cambia calcolatore suite'}">
                                 <div class="w-[34px] h-[34px] ${currentTool.color} flex items-center justify-center text-white shrink-0 p-1.5 shadow-2xs" style="border-radius:0px;">
@@ -736,6 +746,34 @@
     };
 
     window.renderChromeTabs = renderUnifiedChromeTabs;
+
+    window.omniSwitchLanguage = function (lang) {
+        const targetLang = (lang === 'en') ? 'en' : 'it';
+        try { localStorage.setItem('omnitools_lang', targetLang); } catch (e) {}
+        const ctx = detectContext();
+        const search = window.location.search || '';
+        if (ctx.currentTool) {
+            const dest = targetLang === 'en' ? ctx.currentTool.enUrl : ctx.currentTool.itUrl;
+            if (dest && window.location.pathname.replace(/\.html$/, '') !== dest) {
+                window.location.href = dest + search;
+                return;
+            }
+        }
+        const mirror = document.body && document.body.getAttribute('data-mirror-url');
+        if (mirror && mirror !== window.location.pathname) {
+            const mirrorIsEn = mirror === '/en' || mirror === '/en/' || mirror.startsWith('/en/');
+            if ((targetLang === 'en' && mirrorIsEn) || (targetLang === 'it' && !mirrorIsEn)) {
+                window.location.href = mirror + search;
+                return;
+            }
+        }
+        const p = (window.location.pathname || '/').replace(/\.html$/, '').toLowerCase();
+        if (p === '/' && targetLang === 'en') { window.location.href = '/en/' + search; return; }
+        if ((p === '/en' || p === '/en/' || p === '/en/index') && targetLang === 'it') { window.location.href = '/' + search; return; }
+        if (typeof window.changeLanguage === 'function') {
+            window.changeLanguage(targetLang);
+        }
+    };
 
     window.toggleHeaderToolMenu = function (e) {
         if (e) e.stopPropagation();
