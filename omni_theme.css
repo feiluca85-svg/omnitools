@@ -50,6 +50,9 @@ html.omni-dark .omni-mobile-install-btn {
         grid-column: span 5 / span 5 !important;
         position: static !important;
     }
+    .omni-desktop-split > .omni-split-controls .sm\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
     .omni-desktop-split > .omni-split-results {
         grid-column: span 7 / span 7 !important;
         position: static !important;
@@ -65,6 +68,43 @@ html.omni-dark .omni-mobile-install-btn {
         max-width: 72rem !important;
     }
 }
+
+/* Unslop Dark Mode Contrast: soft tinted callouts & technical SVG labels */
+html.omni-dark .bg-amber-50,
+html.omni-dark [class*="bg-amber-50/"] {
+    background-color: rgba(120, 53, 15, 0.32) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fef3c7 !important;
+}
+html.omni-dark .bg-amber-50 *,
+html.omni-dark [class*="bg-amber-50/"] * {
+    color: #fef3c7;
+}
+html.omni-dark .bg-emerald-50,
+html.omni-dark [class*="bg-emerald-50/"] {
+    background-color: rgba(6, 78, 59, 0.32) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+    color: #d1fae5 !important;
+}
+html.omni-dark .bg-red-50,
+html.omni-dark [class*="bg-red-50/"],
+html.omni-dark .bg-rose-50,
+html.omni-dark [class*="bg-rose-50/"] {
+    background-color: rgba(127, 29, 29, 0.32) !important;
+    border-color: rgba(239, 68, 68, 0.35) !important;
+    color: #fee2e2 !important;
+}
+html.omni-dark .bg-sky-50,
+html.omni-dark [class*="bg-sky-50/"],
+html.omni-dark .bg-blue-50,
+html.omni-dark [class*="bg-blue-50/"] {
+    background-color: rgba(12, 74, 110, 0.32) !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+    color: #e0f2fe !important;
+}
+html.omni-dark #hypotenuseText { fill: #fbbf24 !important; }
+html.omni-dark #lengthText { fill: #cbd5e1 !important; }
+html.omni-dark #heightText { fill: #f87171 !important; }
 
 html.omni-dark #omniTabHome {
     background-color: #1e293b !important;
