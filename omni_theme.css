@@ -53,7 +53,7 @@ html.omni-dark .omni-mobile-install-btn {
         display: grid !important;
         grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
         gap: 1.5rem !important;
-        align-items: start !important;
+        align-items: stretch !important;
         grid-column: 1 / -1 !important;
     }
     .omni-split-row > * + * {
@@ -63,10 +63,6 @@ html.omni-dark .omni-mobile-install-btn {
     .omni-split-row > .omni-split-controls {
         grid-column: span 5 / span 5 !important;
         position: static !important;
-    }
-    .omni-split-row > .omni-split-controls {
-        position: sticky !important;
-        top: 5.5rem !important;
     }
     .omni-desktop-split > .omni-split-controls .sm\:grid-cols-4,
     .omni-split-row > .omni-split-controls .sm\:grid-cols-4 {
@@ -79,10 +75,6 @@ html.omni-dark .omni-mobile-install-btn {
         border-top-width: 0 !important;
         padding-top: 0 !important;
     }
-    .omni-split-row > .omni-split-results {
-        position: sticky !important;
-        top: 5.5rem !important;
-    }
     .omni-desktop-split > .omni-split-results > #metricsRow,
     .omni-split-row > .omni-split-results > #metricsRow {
         border-top-width: 0 !important;
@@ -92,15 +84,16 @@ html.omni-dark .omni-mobile-install-btn {
     .lg\:grid-cols-12 > *:not(.lg\:col-span-5):not(.lg\:col-span-7):not(.lg\:col-span-6):not(.lg\:col-span-4):not(.lg\:col-span-8) {
         grid-column: 1 / -1 !important;
     }
-    /* Confined sticky on native 2-column equal calculator grids */
+    /* Static calm columns on native 2-column calculator grids (zero floating sticky) */
     body[data-omni-tool] .lg\:grid-cols-2.gap-6,
     body[data-omni-tool] .lg\:grid-cols-2.gap-8 {
         align-items: start !important;
     }
     body[data-omni-tool] .lg\:grid-cols-2.gap-6 > div,
-    body[data-omni-tool] .lg\:grid-cols-2.gap-8 > div {
-        position: sticky !important;
-        top: 5.5rem !important;
+    body[data-omni-tool] .lg\:grid-cols-2.gap-8 > div,
+    body[data-omni-tool] main .sticky,
+    body[data-omni-tool] main .lg\:sticky {
+        position: static !important;
     }
 }
 
@@ -800,5 +793,744 @@ html.omni-dark #omniEmbedCreditBar a {
         font-size: 10px;
         color: #475569;
         page-break-inside: avoid;
+    }
+}
+
+/* =====================================================================
+   UNIFIED BRANCH PALETTE, HEADER BADGES & TOOL HERO (ALL 26 TOOLS)
+   ===================================================================== */
+body[data-omni-cat="building"] {
+    --omni-br-accent: #D97706;
+    --omni-br-soft: #FFFBEB;
+    --omni-br-border: #FCD34D;
+    --omni-br-text: #92400E;
+    --omni-br-hover: #FEF3C7;
+}
+body[data-omni-cat="finance"] {
+    --omni-br-accent: #059669;
+    --omni-br-soft: #ECFDF5;
+    --omni-br-border: #6EE7B7;
+    --omni-br-text: #065F46;
+    --omni-br-hover: #D1FAE5;
+}
+body[data-omni-cat="graph"] {
+    --omni-br-accent: #0369A1;
+    --omni-br-soft: #F0F9FF;
+    --omni-br-border: #7DD3FC;
+    --omni-br-text: #075985;
+    --omni-br-hover: #E0F2FE;
+}
+body[data-omni-cat="food"] {
+    --omni-br-accent: #C2410C;
+    --omni-br-soft: #FFF7ED;
+    --omni-br-border: #FDBA74;
+    --omni-br-text: #9A3412;
+    --omni-br-hover: #FFEDD5;
+}
+
+html.omni-dark body[data-omni-cat="building"] {
+    --omni-br-soft: rgba(217, 119, 6, 0.16);
+    --omni-br-border: rgba(251, 191, 36, 0.42);
+    --omni-br-text: #FCD34D;
+    --omni-br-hover: rgba(217, 119, 6, 0.28);
+}
+html.omni-dark body[data-omni-cat="finance"] {
+    --omni-br-soft: rgba(5, 150, 105, 0.16);
+    --omni-br-border: rgba(52, 211, 153, 0.42);
+    --omni-br-text: #6EE7B7;
+    --omni-br-hover: rgba(5, 150, 105, 0.28);
+}
+html.omni-dark body[data-omni-cat="graph"] {
+    --omni-br-soft: rgba(3, 105, 161, 0.20);
+    --omni-br-border: rgba(56, 189, 248, 0.42);
+    --omni-br-text: #7DD3FC;
+    --omni-br-hover: rgba(3, 105, 161, 0.32);
+}
+html.omni-dark body[data-omni-cat="food"] {
+    --omni-br-soft: rgba(194, 65, 12, 0.18);
+    --omni-br-border: rgba(251, 146, 60, 0.42);
+    --omni-br-text: #FDBA74;
+    --omni-br-hover: rgba(194, 65, 12, 0.30);
+}
+
+.omni-branch-pill {
+    background-color: var(--omni-br-soft, #F8FAFC) !important;
+    border: 1px solid var(--omni-br-border, #CBD5E1) !important;
+    color: var(--omni-br-text, #0F172A) !important;
+    border-radius: 0px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    padding: 3px 8px !important;
+    line-height: 1.2 !important;
+}
+
+.omni-branch-help-btn {
+    background-color: var(--omni-br-soft, #F8FAFC) !important;
+    border: 1px solid var(--omni-br-border, #CBD5E1) !important;
+    color: var(--omni-br-text, #0F172A) !important;
+    border-radius: 0px !important;
+}
+.omni-branch-help-btn:hover {
+    background-color: var(--omni-br-hover, #F1F5F9) !important;
+}
+
+#headerInstallBtn {
+    border: 1px solid #0F172A !important;
+}
+html.omni-dark #headerInstallBtn {
+    border-color: #64748B !important;
+}
+
+/* Unified Tool Hero Layout across all 26 calculators */
+.omni-tool-hero-wrap {
+    border-bottom: 1px solid #E2E8F0 !important;
+    padding-top: 4px !important;
+    padding-bottom: 16px !important;
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+    text-align: left !important;
+}
+html.omni-dark .omni-tool-hero-wrap {
+    border-bottom-color: #1E293B !important;
+}
+
+.omni-tool-hero-text {
+    border-left: 4px solid var(--omni-br-accent, #2563EB) !important;
+    padding-left: 14px !important;
+    text-align: left !important;
+}
+
+.omni-tool-kicker {
+    display: block !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 4px 0 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--omni-br-accent, #2563EB) !important;
+    line-height: 1.2 !important;
+}
+html.omni-dark .omni-tool-kicker {
+    color: var(--omni-br-text, #93C5FD) !important;
+}
+
+.omni-tool-h1 {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    margin: 0 0 6px 0 !important;
+    text-align: left !important;
+    color: #0F172A !important;
+}
+@media (min-width: 640px) {
+    .omni-tool-h1 {
+        font-size: 26px !important;
+    }
+}
+html.omni-dark .omni-tool-h1 {
+    color: #F8FAFC !important;
+}
+
+.omni-tool-sub {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    color: #475569 !important;
+    max-width: 760px !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+html.omni-dark .omni-tool-sub {
+    color: #94A3B8 !important;
+}
+
+.omni-calc-top-accent {
+    border-top: 3px solid var(--omni-br-accent, #2563EB) !important;
+}
+
+/* =====================================================================
+   UNIFORM HORIZONTAL PADDING ACROSS ALL 26 TOOLS (DESKTOP >= 640px)
+   ===================================================================== */
+@media (min-width: 640px) {
+    body[data-omni-tool] main,
+    body[data-omni-tool] header > div,
+    body[data-omni-tool] footer > .max-w-5xl {
+        max-width: 75rem !important;
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* =====================================================================
+   SOFT GRAPHITE DARK MODE — EYE-FRIENDLY, LOW-GLARE PALETTE
+   (Replaces harsh pitch-black & neon accents across all 26 tools + Home)
+   ===================================================================== */
+html.omni-dark,
+html.omni-dark body {
+    background-color: #161920 !important;
+    color: #E2E6EE !important;
+}
+
+/* Top Chrome Tabs & Header */
+html.omni-dark #omniChromeTabsBar {
+    background-color: #1A1E26 !important;
+    border-bottom-color: #2A303C !important;
+}
+html.omni-dark #omniChromeTabsTrack .omni-dyn-tab,
+html.omni-dark #omniTabHome {
+    background-color: #1F242E !important;
+    color: #A0AAB8 !important;
+    border-right-color: #2A303C !important;
+}
+html.omni-dark #omniChromeTabsTrack .omni-dyn-tab:hover,
+html.omni-dark #omniTabHome:hover {
+    background-color: #282E3B !important;
+    color: #E2E6EE !important;
+}
+html.omni-dark #omniChromeTabsTrack .omni-dyn-tab.active-tab,
+html.omni-dark #omniTabActive {
+    background-color: #161920 !important;
+    color: #EDF1F7 !important;
+    border-top-color: #5B8DEF !important;
+}
+html.omni-dark header,
+html.omni-dark #omniUnifiedDesktopHeader,
+html.omni-dark #omniMobileDualHeader,
+html.omni-dark #omniMobileDualHeader .mobile-tier-1,
+html.omni-dark #omniMobileDualHeader .mobile-tier-2 {
+    background-color: #1C2028 !important;
+    border-color: #2A303C !important;
+}
+
+/* Elevated Surfaces & Cards (Soft Anthracite, Zero Harsh Glow) */
+html.omni-dark .bg-white,
+html.omni-dark .dark\:bg-slate-900,
+html.omni-dark .dark\:bg-slate-950,
+html.omni-dark .dark\:bg-\[\#0B1120\],
+html.omni-dark .dark\:bg-\[\#0f172a\] {
+    background-color: #1F242D !important;
+}
+html.omni-dark .bg-slate-50,
+html.omni-dark .bg-gray-50,
+html.omni-dark .dark\:bg-slate-800,
+html.omni-dark .dark\:bg-slate-800\/80,
+html.omni-dark .dark\:bg-slate-800\/60,
+html.omni-dark .dark\:bg-slate-900\/70 {
+    background-color: #252B36 !important;
+}
+html.omni-dark .bg-slate-100,
+html.omni-dark .bg-gray-100 {
+    background-color: #2B3240 !important;
+}
+
+/* Subtle, Calm Borders */
+html.omni-dark .border-slate-200,
+html.omni-dark .border-slate-300,
+html.omni-dark .border-gray-200,
+html.omni-dark .dark\:border-slate-800,
+html.omni-dark .dark\:border-slate-700,
+html.omni-dark .dark\:border-slate-700\/80 {
+    border-color: #2E3543 !important;
+}
+html.omni-dark .shadow-lg,
+html.omni-dark .shadow-xl,
+html.omni-dark .shadow-md,
+html.omni-dark .shadow-sm {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Calm, Crisp Typography (Zero Pure-White Halation) */
+html.omni-dark .text-slate-900,
+html.omni-dark .text-slate-800,
+html.omni-dark .text-gray-900,
+html.omni-dark .dark\:text-white,
+html.omni-dark .dark\:text-slate-100,
+html.omni-dark .omni-tool-h1 {
+    color: #E5E9F0 !important;
+}
+html.omni-dark .text-slate-700,
+html.omni-dark .text-slate-600,
+html.omni-dark .dark\:text-slate-200,
+html.omni-dark .dark\:text-slate-300,
+html.omni-dark .omni-tool-sub {
+    color: #A8B1C0 !important;
+}
+html.omni-dark .text-slate-500,
+html.omni-dark .text-slate-400,
+html.omni-dark .dark\:text-slate-400 {
+    color: #848E9F !important;
+}
+
+/* Clean Inputs & Selects (No Electric-Blue Numbers!) */
+html.omni-dark main input[type="text"],
+html.omni-dark main input[type="number"],
+html.omni-dark main input[type="date"],
+html.omni-dark main select,
+html.omni-dark main textarea {
+    background-color: #161920 !important;
+    border-color: #353E4F !important;
+    color: #E5E9F0 !important;
+}
+html.omni-dark main input:focus,
+html.omni-dark main select:focus,
+html.omni-dark main textarea:focus {
+    border-color: #5B8DEF !important;
+    outline: none !important;
+}
+
+/* Soft, Desaturated Accent Colors (No Neon Fatigue) */
+html.omni-dark .text-amber-600,
+html.omni-dark .text-amber-500,
+html.omni-dark .text-amber-400,
+html.omni-dark .text-yellow-500,
+html.omni-dark .text-yellow-400,
+html.omni-dark .dark\:text-amber-400 {
+    color: #E6B450 !important;
+}
+html.omni-dark .text-emerald-600,
+html.omni-dark .text-emerald-500,
+html.omni-dark .text-emerald-400,
+html.omni-dark .text-green-600,
+html.omni-dark .dark\:text-emerald-400 {
+    color: #4AC29A !important;
+}
+html.omni-dark .text-sky-700,
+html.omni-dark .text-sky-600,
+html.omni-dark .text-blue-600,
+html.omni-dark .text-blue-500,
+html.omni-dark .dark\:text-sky-400,
+html.omni-dark .dark\:text-blue-400 {
+    color: #6CB4EE !important;
+}
+html.omni-dark .text-orange-700,
+html.omni-dark .text-orange-600,
+html.omni-dark .dark\:text-orange-400 {
+    color: #E89262 !important;
+}
+html.omni-dark .text-rose-600,
+html.omni-dark .text-rose-500,
+html.omni-dark .text-red-600,
+html.omni-dark .text-red-500,
+html.omni-dark .dark\:text-rose-400,
+html.omni-dark .dark\:text-red-400 {
+    color: #E57C7C !important;
+}
+
+/* Subtle Tinted Callouts (Low Saturation, Zero Heavy Brown/Green Blocks) */
+html.omni-dark .bg-amber-50,
+html.omni-dark [class*="bg-amber-50/"],
+html.omni-dark .bg-amber-100,
+html.omni-dark .bg-yellow-50 {
+    background-color: rgba(230, 180, 80, 0.11) !important;
+    border-color: rgba(230, 180, 80, 0.28) !important;
+    color: #E9DEC5 !important;
+}
+html.omni-dark .bg-emerald-50,
+html.omni-dark [class*="bg-emerald-50/"],
+html.omni-dark .bg-emerald-100,
+html.omni-dark .bg-green-50 {
+    background-color: rgba(74, 194, 154, 0.11) !important;
+    border-color: rgba(74, 194, 154, 0.28) !important;
+    color: #D2EDE3 !important;
+}
+html.omni-dark .bg-sky-50,
+html.omni-dark [class*="bg-sky-50/"],
+html.omni-dark .bg-blue-50,
+html.omni-dark [class*="bg-blue-50/"] {
+    background-color: rgba(108, 180, 238, 0.11) !important;
+    border-color: rgba(108, 180, 238, 0.28) !important;
+    color: #D6E7F5 !important;
+}
+html.omni-dark .bg-orange-50,
+html.omni-dark [class*="bg-orange-50/"],
+html.omni-dark .bg-orange-100 {
+    background-color: rgba(232, 146, 98, 0.11) !important;
+    border-color: rgba(232, 146, 98, 0.28) !important;
+    color: #F0DFD4 !important;
+}
+html.omni-dark .bg-rose-50,
+html.omni-dark .bg-red-50 {
+    background-color: rgba(229, 124, 124, 0.11) !important;
+    border-color: rgba(229, 124, 124, 0.28) !important;
+    color: #F2D8D8 !important;
+}
+
+/* Fix White Rectangles inside SVGs (e.g. HygroBalance Thermometer) in Dark Mode */
+html.omni-dark main svg rect[fill="#ffffff"],
+html.omni-dark main svg rect[fill="#fff"],
+html.omni-dark main svg rect[fill="white"],
+html.omni-dark main svg rect[fill="#f8fafc"],
+html.omni-dark main svg rect[fill="#f1f5f9"] {
+    fill: #1C2028 !important;
+    stroke: #353E4F !important;
+}
+html.omni-dark main svg text[fill="#0f172a"],
+html.omni-dark main svg text[fill="#1e293b"],
+html.omni-dark main svg text[fill="#334155"] {
+    fill: #E2E6EE !important;
+}
+html.omni-dark main svg text[fill="#64748b"],
+html.omni-dark main svg text[fill="#475569"] {
+    fill: #9BA4B5 !important;
+}
+
+/* Growth Strip & Embed Bar in Soft Dark Mode */
+html.omni-dark #omniToolGrowthStrip,
+html.omni-dark #omniEmbedCreditBar {
+    background-color: #1C2028 !important;
+    border-color: #2E3543 !important;
+}
+html.omni-dark .omni-growth-btn {
+    background-color: #252B36 !important;
+    border-color: #363F50 !important;
+    color: #E5E9F0 !important;
+}
+html.omni-dark .omni-growth-btn:hover {
+    background-color: #2E3543 !important;
+}
+html.omni-dark .omni-growth-btn-primary {
+    background-color: #E5E9F0 !important;
+    border-color: #E5E9F0 !important;
+    color: #161920 !important;
+}
+
+/* Fix FAQ <details> & translucent slate backgrounds in Soft Dark Mode (e.g. food-cost, roi, cavi) */
+html.omni-dark [class*="bg-slate-50/"],
+html.omni-dark [class*="bg-slate-100/"],
+html.omni-dark [class*="bg-gray-50/"],
+html.omni-dark main details,
+html.omni-dark #faqSection details {
+    background-color: #252B36 !important;
+    border-color: #323A49 !important;
+    color: #E5E9F0 !important;
+}
+html.omni-dark main details summary,
+html.omni-dark #faqSection summary {
+    background-color: transparent !important;
+    color: #E5E9F0 !important;
+}
+html.omni-dark main details summary:hover,
+html.omni-dark #faqSection summary:hover {
+    background-color: #2C3340 !important;
+}
+html.omni-dark main details > div,
+html.omni-dark main details > p,
+html.omni-dark #faqSection details > div,
+html.omni-dark #faqSection details > p {
+    color: #A8B1C0 !important;
+    border-color: #323A49 !important;
+}
+
+/* Centralized Unified Sponsor Banner & Recommended Tool Cards (Light + Soft Dark) */
+#omniSponsorBanner.omni-unified-sponsor {
+    background-color: #FFFFFF !important;
+    border: 1.5px dashed var(--omni-br-border, #CBD5E1) !important;
+    border-radius: 0px !important;
+    padding: 18px 20px !important;
+    color: #0F172A !important;
+}
+html.omni-dark #omniSponsorBanner.omni-unified-sponsor {
+    background-color: #1F242D !important;
+    border-color: var(--omni-br-border, #353E4F) !important;
+    color: #E5E9F0 !important;
+}
+.omni-sponsor-icon-box {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--omni-br-soft, #F8FAFC);
+    border: 1px solid var(--omni-br-border, #CBD5E1);
+    color: var(--omni-br-accent, #2563EB);
+    border-radius: 0px;
+}
+html.omni-dark .omni-sponsor-icon-box {
+    color: var(--omni-br-text, #E5E9F0);
+}
+.omni-sponsor-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    background-color: var(--omni-br-accent, #2563EB) !important;
+    border: none;
+    border-radius: 0px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.15s ease;
+}
+.omni-sponsor-cta:hover {
+    opacity: 0.9;
+}
+
+.omni-rel-box {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 0px !important;
+    padding: 20px !important;
+}
+html.omni-dark .omni-rel-box {
+    background-color: #1F242D !important;
+    border-color: #2E3543 !important;
+}
+.omni-rel-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background-color: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 0px !important;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.omni-rel-card:hover {
+    background-color: #FFFFFF !important;
+    border-color: #94A3B8 !important;
+}
+html.omni-dark .omni-rel-card {
+    background-color: #252B36 !important;
+    border-color: #323A49 !important;
+}
+html.omni-dark .omni-rel-card:hover {
+    background-color: #2B3240 !important;
+    border-color: #4B5568 !important;
+}
+
+/* Fix Suggestion Strip & Light Gradients in Soft Dark Mode (all 26 tools + Home) */
+html.omni-dark div:has(> div > #suggestBannerText),
+html.omni-dark [class*="from-blue-50"],
+html.omni-dark [class*="from-indigo-50"],
+html.omni-dark [class*="from-slate-50"] {
+    background-image: none !important;
+    background-color: #1F242D !important;
+    border-color: #2E3543 !important;
+    color: #E5E9F0 !important;
+}
+html.omni-dark #suggestBannerText {
+    color: #E5E9F0 !important;
+}
+html.omni-dark footer .border,
+html.omni-dark footer [class*="border-slate-"],
+html.omni-dark footer [class*="border-blue-"] {
+    border-color: #2E3543 !important;
+}
+
+/* =====================================================================
+   UNIFIED CALCULATOR DESIGN SYSTEM (ALL 26 TOOLS — IT & EN)
+   Consistent typography, input heights, branch sliders, readable scale
+   and calm balanced spacing so switching tools feels seamless.
+   ===================================================================== */
+body[data-omni-tool] {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+body[data-omni-tool] main {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Calm, compact vertical rhythm between calculator sections (no big empty gaps) */
+body[data-omni-tool] main.space-y-6 > :not([hidden]) ~ :not([hidden]),
+body[data-omni-tool] main.space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 20px !important;
+}
+
+/* Readable Floor: prevent eye-straining tiny 8px–10px micro-text inside calculators */
+body[data-omni-tool] main .text-\[8px\],
+body[data-omni-tool] main .text-\[9px\],
+body[data-omni-tool] main .text-\[10px\] {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+}
+body[data-omni-tool] main .text-\[11px\] {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+body[data-omni-tool] main .text-xs {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+}
+
+/* Uniform Parameter Labels across all 26 tools */
+body[data-omni-tool] main label {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: #334155 !important;
+    letter-spacing: -0.005em;
+}
+html.omni-dark body[data-omni-tool] main label {
+    color: #C8D0DC !important;
+}
+
+/* Uniform Section Headings inside Calculator Cards */
+body[data-omni-tool] main h2,
+body[data-omni-tool] main h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+    letter-spacing: -0.015em;
+}
+
+/* Uniform Inputs & Selects (preserves pl-*/pr-* for unit suffixes like €, cm, %) */
+body[data-omni-tool] main input[type="number"],
+body[data-omni-tool] main input[type="text"],
+body[data-omni-tool] main input[type="date"],
+body[data-omni-tool] main select {
+    min-height: 42px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+    border-radius: 0px !important;
+    border: 1px solid #CBD5E1 !important;
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+html.omni-dark body[data-omni-tool] main input[type="number"],
+html.omni-dark body[data-omni-tool] main input[type="text"],
+html.omni-dark body[data-omni-tool] main input[type="date"],
+html.omni-dark body[data-omni-tool] main select {
+    background-color: #161920 !important;
+    border-color: #353E4F !important;
+    color: #E5E9F0 !important;
+}
+body[data-omni-tool] main input[type="number"]:focus,
+body[data-omni-tool] main input[type="text"]:focus,
+body[data-omni-tool] main input[type="date"]:focus,
+body[data-omni-tool] main select:focus {
+    border-color: var(--omni-br-accent, #2563EB) !important;
+    box-shadow: 0 0 0 2px var(--omni-br-soft, rgba(37, 99, 235, 0.14)) !important;
+    outline: none !important;
+}
+
+/* Compact row inputs inside dynamic tables/lists (e.g. TaglioOttimo, FoodCost, BatchScaler) */
+body[data-omni-tool] main table input[type="number"],
+body[data-omni-tool] main table input[type="text"],
+body[data-omni-tool] main table select,
+body[data-omni-tool] main .grid-cols-12 input[type="number"],
+body[data-omni-tool] main .grid-cols-12 input[type="text"],
+body[data-omni-tool] main .grid-cols-12 select {
+    min-height: 36px !important;
+    height: 36px !important;
+    font-size: 13.5px !important;
+}
+
+/* Unified Branch-Colored Sliders across ALL 26 tools */
+body[data-omni-tool] main input[type="range"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100%;
+    height: 6px !important;
+    background: #E2E8F0 !important;
+    border-radius: 0px !important;
+    outline: none !important;
+    cursor: pointer !important;
+}
+html.omni-dark body[data-omni-tool] main input[type="range"] {
+    background: #2E3543 !important;
+}
+body[data-omni-tool] main input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: var(--omni-br-accent, #2563EB) !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25) !important;
+    border-radius: 0px !important;
+    cursor: pointer !important;
+}
+html.omni-dark body[data-omni-tool] main input[type="range"]::-webkit-slider-thumb {
+    border-color: #161920 !important;
+}
+body[data-omni-tool] main input[type="range"]::-moz-range-thumb {
+    width: 16px !important;
+    height: 16px !important;
+    background: var(--omni-br-accent, #2563EB) !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25) !important;
+    border-radius: 0px !important;
+    cursor: pointer !important;
+}
+
+/* Uniform Data Tables inside Calculators */
+body[data-omni-tool] main table {
+    font-size: 13px !important;
+    font-variant-numeric: tabular-nums !important;
+}
+body[data-omni-tool] main table th {
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    padding: 10px 12px !important;
+}
+body[data-omni-tool] main table td {
+    padding: 9px 12px !important;
+    line-height: 1.4 !important;
+}
+
+/* Uniform Action Buttons (CSV, Stampa, Copia) */
+body[data-omni-tool] main button[onclick*="export"],
+body[data-omni-tool] main button[onclick*="Export"],
+body[data-omni-tool] main button[onclick*="print"],
+body[data-omni-tool] main button[onclick*="copy"] {
+    min-height: 38px;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    border-radius: 0px !important;
+}
+
+/* Balanced Split Spacing on Desktop (zero awkward vertical gaps) */
+@media (min-width: 1024px) {
+    body[data-omni-tool] .omni-desktop-split,
+    body[data-omni-tool] .omni-split-row {
+        gap: 20px !important;
+    }
+    body[data-omni-tool] .omni-split-controls,
+    body[data-omni-tool] .omni-split-results {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    body[data-omni-tool] .omni-split-controls > *,
+    body[data-omni-tool] .omni-split-results > * {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+}
+
+/* Uniform Soft Card Surfaces in Light Mode (crisp borders, calm elevation) */
+body[data-omni-tool] main > div.bg-white,
+body[data-omni-tool] main > section.bg-white {
+    border-color: #DCE3EC !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Global Input Grid Baseline Alignment (prevents stair-stepped inputs when labels wrap to 2 lines) */
+body[data-omni-tool] main .grid:has(> div > input),
+body[data-omni-tool] main .grid:has(> div > select),
+body[data-omni-tool] main .grid:has(> div > .relative > input),
+body[data-omni-tool] main .grid:has(> div > .relative > select) {
+    align-items: end !important;
+}
+
+/* Keep right-column visual diagrams expanding cleanly to match left column bottom */
+@media (min-width: 1024px) {
+    body[data-omni-tool] .omni-split-row > .omni-split-controls,
+    body[data-omni-tool] .omni-split-row > .omni-split-results {
+        height: 100%;
     }
 }

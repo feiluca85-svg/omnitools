@@ -1924,7 +1924,7 @@
                     </div>
 
                     <!-- Custom Tile Dimensions -->
-                    <div class="grid grid-cols-3 gap-3">
+                    <div class="grid grid-cols-3 gap-3 items-end">
                         <div>
                             <label for="tileWidth" id="lblTileW" class="block text-[11px] font-bold text-slate-800 dark:text-slate-200 mb-1">Larghezza Piastrella</label>
                             <div class="relative">
@@ -1949,7 +1949,7 @@
                     </div>
 
                     <!-- Layout Pattern & Packaging Info -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    <div class="space-y-3 pt-1">
                         <div>
                             <label for="selectPattern" id="lblPattern" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Schema di Posa & Sfrido</label>
                             <select id="selectPattern" onchange="onPatternChange()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-none px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:ring-2 focus:ring-amber-500 focus:outline-none transition">
@@ -1965,7 +1965,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-2 gap-3 items-end">
                             <div>
                                 <label for="boxCoverage" id="lblBoxCoverage" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Copertura Scatola</label>
                                 <div class="relative">
@@ -1989,7 +1989,7 @@
                     </div>
                     <p id="secMaterialsDesc" class="text-xs text-slate-500 hidden">Stima precisa dei consumi di cantiere in base al sottofondo e alla fuga.</p>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
                         <div>
                             <label for="groutWidth" id="lblGroutWidth" class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Larghezza Fuga</label>
                             <div class="relative">
@@ -2069,14 +2069,14 @@
             </div>
 
             <!-- DYNAMIC PATTERN VISUAL PREVIEW -->
-            <div class="space-y-2 no-print">
+            <div class="space-y-2 no-print flex-1 flex flex-col" style="flex:1 1 auto;display:flex;flex-direction:column;">
                 <div class="flex items-center justify-between">
                     <span id="previewTitle" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Anteprima Grafica Schema di Posa</span>
                     <span id="previewPatternBadge" class="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-none border border-amber-200 dark:border-amber-800/60">Dritta (+10%)</span>
                 </div>
 
                 <!-- SVG Grid Canvas -->
-                <div class="w-full h-40 sm:h-52 bg-slate-100 dark:bg-slate-900 rounded-none border border-slate-200/90 dark:border-slate-800 overflow-hidden flex items-center justify-center relative p-2 shadow-inner">
+                <div class="w-full flex-1 min-h-[300px] bg-slate-100 dark:bg-slate-900 rounded-none border border-slate-200/90 dark:border-slate-800 overflow-hidden flex items-center justify-center relative p-3 shadow-inner" style="flex:1 1 auto;min-height:300px;">
                     <svg id="patternSvg" class="w-full h-full" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
                         <!-- Injected dynamically via JS -->
                     </svg>
@@ -2231,7 +2231,7 @@
                     </div>
                     <span id="footerRelSub" class="text-[10px] font-bold text-slate-400">Precision Utilities • 100% Gratuito</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
                     
         <a href="/rampe" class="group p-3.5 bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700/80 hover:border-amber-500 transition-all duration-200 shadow-2xs hover:shadow-md flex flex-col justify-between" style="border-radius: 0px;">
             <div class="flex items-center justify-between mb-2.5">

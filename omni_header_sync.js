@@ -20,8 +20,8 @@
             dot: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500',
             pillCls: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
             helpCls: 'text-amber-900 bg-amber-50 hover:bg-amber-100 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800',
-            itNetTitle: 'OmniBuilding (7 Cantiere & Fabbricazione)',
-            enNetTitle: 'OmniBuilding (7 Construction & Fabrication)'
+            itNetTitle: 'OmniBuilding (8 Cantiere & Fabbricazione)',
+            enNetTitle: 'OmniBuilding (8 Construction & Fabrication)'
         },
         {
             key: 'graph', label: 'OmniGraph',
@@ -36,16 +36,16 @@
             dot: 'bg-emerald-600', text: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-600',
             pillCls: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
             helpCls: 'text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800',
-            itNetTitle: 'OmniFinance (6 Finanza & Business)',
-            enNetTitle: 'OmniFinance (6 Finance & Business)'
+            itNetTitle: 'OmniFinance (7 Finanza & Business)',
+            enNetTitle: 'OmniFinance (7 Finance & Business)'
         },
         {
             key: 'food', label: 'OmniFood',
             dot: 'bg-orange-700', text: 'text-orange-700 dark:text-orange-400', bg: 'bg-orange-700',
             pillCls: 'bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
             helpCls: 'text-orange-900 bg-orange-50 hover:bg-orange-100 border-orange-300 dark:bg-orange-950/60 dark:text-orange-200 dark:border-orange-800',
-            itNetTitle: 'OmniFood (4 FoodTech & Export)',
-            enNetTitle: 'OmniFood (4 FoodTech & Export Compliance)'
+            itNetTitle: 'OmniFood (5 FoodTech & Export)',
+            enNetTitle: 'OmniFood (5 FoodTech & Export Compliance)'
         }
     ];
 
@@ -383,12 +383,12 @@
                 ? 'omni-dyn-tab active-tab group flex items-center gap-2 px-3 h-[34px] text-[12px] border-t-2 border-r transition shrink-0 cursor-pointer bg-[#FFFFFF] dark:bg-slate-900 text-[#0F172A] dark:text-slate-100 border-t-blue-600 border-r-slate-300 dark:border-r-slate-700 font-bold shadow-xs'
                 : 'omni-dyn-tab inactive-tab group flex items-center gap-2 px-3 h-[34px] text-[12px] border-t-2 border-r transition shrink-0 cursor-pointer bg-[#F8FAFC] dark:bg-[#1e293b] hover:bg-slate-100 dark:hover:bg-slate-700 text-[#475569] dark:text-slate-300 border-t-transparent border-r-slate-200 dark:border-r-slate-700 font-medium';
 
-            return `<div${isActive ? ' id="omniTabActive"' : ''} class="${cls}" style="border-radius:0px;">
-                <a href="${targetUrl}" class="flex items-center gap-1.5 text-inherit no-underline pr-1">
+            return `<div${isActive ? ' id="omniTabActive"' : ''} class="${cls}" style="border-radius:0px;width:175px;min-width:175px;max-width:175px;justify-content:space-between;">
+                <a href="${targetUrl}" class="flex items-center gap-1.5 text-inherit no-underline min-w-0 flex-1">
                     <span class="w-4 h-4 ${tool.color} text-white flex items-center justify-center p-0.5 shrink-0" style="border-radius:0px;"><svg class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${tool.svg}</svg></span>
-                    <span class="truncate max-w-[120px] sm:max-w-[150px]">${name}</span>
+                    <span class="truncate block">${name}</span>
                 </a>
-                <button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab ml-0.5 w-4 h-4 flex items-center justify-center text-slate-400 hover:text-white hover:bg-rose-600 transition cursor-pointer" style="border-radius:0px;" title="${closeTitle}">
+                <button type="button" onclick="event.preventDefault(); event.stopPropagation(); window.closeToolTab('${id}')" class="close-tab ml-1 w-4 h-4 flex items-center justify-center text-slate-400 hover:text-white hover:bg-rose-600 transition cursor-pointer shrink-0" style="border-radius:0px;" title="${closeTitle}">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>`;
@@ -396,7 +396,7 @@
 
         bar.className = 'hidden md:flex bg-white dark:bg-[#0b1120] px-3 pt-2 pb-0 items-center justify-start border-b border-slate-200 dark:border-slate-800 text-xs select-none sticky top-0 z-50 shadow-xs no-print';
         bar.innerHTML = `<div id="omniChromeTabsTrack" class="flex items-center gap-1 overflow-x-auto no-scrollbar w-full">
-            <a href="${homeUrl}" id="omniTabHome" class="${homeCls}" style="border-radius:0px;" title="${isEn ? 'Back to Home' : 'Torna alla Home'}">
+            <a href="${homeUrl}" id="omniTabHome" class="${homeCls}" style="border-radius:0px;width:175px;min-width:175px;max-width:175px;justify-content:center;" title="${isEn ? 'Back to Home' : 'Torna alla Home'}">
                 <div class="w-[20px] h-[20px] bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-2xs shrink-0" style="border-radius:0px;width:20px;height:20px;">
                     ${BRAND_LOGO_SVG}
                 </div>
@@ -449,6 +449,7 @@
         }
 
         document.body.setAttribute('data-omni-tool', currentTool.id);
+        document.body.setAttribute('data-omni-cat', currentTool.cat);
         const cat = CAT_BY_KEY[currentTool.cat] || CATEGORIES[0];
         const toolName = isEn ? currentTool.enName : currentTool.itName;
         const toolBadge = isEn ? currentTool.enBadge : currentTool.itBadge;
@@ -491,11 +492,11 @@
                                 ${dropHTML}
                             </div>
                         </div>
-                        <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-[0.04em] px-2 py-0.5 border ${cat.pillCls} shrink-0" style="border-radius:0px;">${toolBadge}</span>
+                        <span class="hidden sm:inline-block omni-branch-pill shrink-0" style="border-radius:0px;">${toolBadge}</span>
                     </div>
 
                     <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" id="headerHelpBtn" onclick="if(window.openHelpDrawer) window.openHelpDrawer()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 text-xs font-semibold border ${cat.helpCls} transition cursor-pointer shrink-0" style="border-radius:0px;height:36px;" title="${isEn ? 'Quick Guide & Formulas' : 'Guida Rapida & Formule'}">
+                        <button type="button" id="headerHelpBtn" onclick="if(window.openHelpDrawer) window.openHelpDrawer()" class="no-print omni-branch-help-btn inline-flex items-center justify-center gap-1.5 px-3 text-xs font-semibold transition cursor-pointer shrink-0" style="border-radius:0px;height:36px;" title="${isEn ? 'Quick Guide & Formulas' : 'Guida Rapida & Formule'}">
                             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                             <span id="headerHelpText" class="text-[12px] font-semibold">${helpLabel}</span>
                         </button>
@@ -548,7 +549,7 @@
                             ${dropHTML}
                         </div>
                     </div>
-                    <button type="button" onclick="if(window.openHelpDrawer) window.openHelpDrawer()" class="inline-flex items-center gap-1 h-[30px] px-2.5 text-[11px] font-semibold border ${cat.helpCls} cursor-pointer shrink-0" style="border-radius:0px;">
+                    <button type="button" onclick="if(window.openHelpDrawer) window.openHelpDrawer()" class="omni-branch-help-btn inline-flex items-center gap-1 h-[30px] px-2.5 text-[11px] font-semibold cursor-pointer shrink-0" style="border-radius:0px;">
                         <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                         <span>${helpLabel}</span>
                     </button>
@@ -557,20 +558,55 @@
             oldMobile.outerHTML = newMobileHTML;
         }
 
-        // C. Normalize Hero alignment on all calculators
-        const h1 = document.querySelector('main h1, h1#heroTitle, h1#mainTitle');
-        if (h1) {
-            const heroWrap = h1.closest('.text-center');
-            if (heroWrap) {
-                heroWrap.classList.remove('text-center', 'items-center', 'mx-auto');
-                heroWrap.classList.add('text-left', 'items-start');
+        // C. Normalize Hero & Primary Calculator Card identically across all 26 tools
+        const mainEl = document.querySelector('main');
+        const h1 = mainEl ? mainEl.querySelector('h1, h1#heroTitle, h1#mainTitle') : null;
+        if (h1 && mainEl) {
+            const heroTextCol = h1.parentElement;
+            let heroWrap = heroTextCol;
+            while (heroWrap && heroWrap.parentElement && heroWrap.parentElement !== mainEl) {
+                heroWrap = heroWrap.parentElement;
             }
+
+            if (heroWrap && heroWrap !== mainEl) {
+                heroWrap.classList.remove('text-center', 'items-center', 'mx-auto');
+                heroWrap.classList.add('omni-tool-hero-wrap');
+            }
+            if (heroTextCol && heroTextCol !== mainEl) {
+                heroTextCol.classList.remove('text-center', 'items-center', 'mx-auto');
+                heroTextCol.classList.add('omni-tool-hero-text');
+            }
+
+            // Standardize Kicker (Branch + Badge) above H1
+            const catNames = { building: 'OMNIBUILDING', finance: 'OMNIFINANCE', graph: 'OMNIGRAPH', food: 'OMNIFOOD' };
+            const kickerText = `${catNames[currentTool.cat] || 'OMNITOOLS'} · ${toolBadge.toUpperCase()}`;
+            const prevEl = h1.previousElementSibling;
+            if (prevEl && !prevEl.matches('h1, h2, p, button, select, input')) {
+                prevEl.className = 'omni-tool-kicker';
+                prevEl.textContent = kickerText;
+            } else {
+                const k = document.createElement('div');
+                k.className = 'omni-tool-kicker';
+                k.textContent = kickerText;
+                h1.insertAdjacentElement('beforebegin', k);
+            }
+
+            // Standardize H1 & Subtitle
             h1.classList.remove('text-center', 'mx-auto');
-            h1.classList.add('text-left');
-            const p = h1.parentElement ? h1.parentElement.querySelector('p') : null;
+            h1.classList.add('omni-tool-h1');
+            const p = heroTextCol ? heroTextCol.querySelector('p') : null;
             if (p) {
                 p.classList.remove('text-center', 'mx-auto');
-                p.classList.add('text-left');
+                p.classList.add('omni-tool-sub');
+            }
+
+            // Standardize top colored accent bar on primary calculator card
+            let nextCard = heroWrap ? heroWrap.nextElementSibling : null;
+            while (nextCard && (nextCard.classList.contains('print-only') || nextCard.tagName === 'SCRIPT' || nextCard.tagName === 'STYLE')) {
+                nextCard = nextCard.nextElementSibling;
+            }
+            if (nextCard) {
+                nextCard.classList.add('omni-calc-top-accent');
             }
         }
     }
@@ -700,7 +736,8 @@
         }
         if (discEl) {
             discEl.textContent = discText;
-            discEl.className = 'text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl mx-auto text-center pt-3';
+            discEl.className = 'text-[11px] leading-relaxed text-slate-600 dark:text-slate-400 w-full text-left pt-3';
+            discEl.style.maxWidth = '100%';
         }
     }
 
@@ -1066,13 +1103,159 @@
         }
     }
 
+    function syncSponsorAndRecommended(isEn, currentTool) {
+        if (!currentTool) return;
+        const CAT_HEX = { building: '#D97706', finance: '#059669', graph: '#0369A1', food: '#C2410C' };
+        const CAT_LABEL_IT = { building: 'EDILIZIA', finance: 'FINANZA', graph: 'GRAFICA', food: 'FOODTECH' };
+        const CAT_LABEL_EN = { building: 'BUILDING', finance: 'FINANCE', graph: 'PRINT', food: 'FOODTECH' };
+        const CAT_SVG = {
+            building: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/>',
+            finance: '<path d="M4 20v-5"/><path d="M9 20v-9"/><path d="M14 20v-7"/><path d="M19 20V8"/><path d="M3 10l6-4 5 3 6-5"/><polyline points="16 4 20 4 20 8"/>',
+            graph: '<circle cx="12" cy="8.5" r="4.5"/><circle cx="8.5" cy="14.5" r="4.5"/><circle cx="15.5" cy="14.5" r="4.5"/>',
+            food: '<path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><circle cx="12" cy="8" r="1.5"/><path d="M2 20h20"/>'
+        };
+        const SPONSOR_COPY = {
+            building: {
+                itBadge: 'SLOT SPONSOR TECNICO • OMNIBUILDING',
+                enBadge: 'TECHNICAL SPONSOR SLOT • OMNIBUILDING',
+                itTitle: 'Produci sistemi per edilizia, impianti elettrici, tubazioni o attrezzature da cantiere?',
+                enTitle: 'Do you supply construction materials, electrical systems, plumbing, or job-site tools?',
+                itDesc: 'Posiziona il tuo brand e le tue schede tecniche davanti a Geometri, Architetti, Ingegneri e Imprese Edili mentre eseguono i calcoli.',
+                enDesc: 'Place your brand directly in front of contractors, engineers, and builders while they run job-site calculations.'
+            },
+            finance: {
+                itBadge: 'SLOT SPONSOR TECNICO • OMNIFINANCE',
+                enBadge: 'TECHNICAL SPONSOR SLOT • OMNIFINANCE',
+                itTitle: 'Offri mutui, conti investimento, broker ETF o consulenza immobiliare e finanziaria?',
+                enTitle: 'Do you offer mortgages, brokerage accounts, real estate financing, or financial software?',
+                itDesc: 'Mostra la tua offerta in modo trasparente a utenti ad alto intento mentre simulano mutui, PAC, ROI immobiliare e piani FIRE.',
+                enDesc: 'Reach high-intent users actively modeling mortgages, real estate ROI, compounding, and FIRE targets.'
+            },
+            graph: {
+                itBadge: 'SLOT SPONSOR TECNICO • OMNIGRAPH',
+                enBadge: 'TECHNICAL SPONSOR SLOT • OMNIGRAPH',
+                itTitle: 'Sei una Cartiera, Tipografia Online, Service di Stampa o Fornitore Packaging?',
+                enTitle: 'Are you a Print Shop, Paper Mill, Packaging Supplier, or Prepress Software Brand?',
+                itDesc: 'Mostra le tue carte, profili colore e servizi di stampa a Grafici, Case Editrici, Tipografie e autori KDP mentre preparano gli esecutivi.',
+                enDesc: 'Showcase your print services, paper stocks, and prepress tools to designers, print shops, and KDP publishers.'
+            },
+            food: {
+                itBadge: 'SLOT SPONSOR TECNICO • OMNIFOOD',
+                enBadge: 'TECHNICAL SPONSOR SLOT • OMNIFOOD',
+                itTitle: 'Produci etichette, packaging alimentare, bilance, forni o consulenza HACCP/Export?',
+                enTitle: 'Do you supply food packaging, label printers, commercial bakery gear, or FDA compliance?',
+                itDesc: 'Posiziona il tuo brand davanti a Pasticcerie, Panifici, Ristoratori e Responsabili Qualità alimentare mentre preparano lotti e schede export.',
+                enDesc: 'Connect with bakeries, restaurants, food labs, and QA managers calculating shelf life, food cost, and FDA labels.'
+            }
+        };
+
+        // 1. Unified Sponsor Banner (100% branch-aligned Light & Dark)
+        const sp = document.getElementById('omniSponsorBanner');
+        if (sp) {
+            const copy = SPONSOR_COPY[currentTool.cat] || SPONSOR_COPY.building;
+            const svgPath = CAT_SVG[currentTool.cat] || CAT_SVG.building;
+            const partnerUrl = isEn ? '/en/partnership' : '/partnership';
+            sp.className = 'no-print omni-unified-sponsor';
+            sp.removeAttribute('style');
+            sp.innerHTML = `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+                <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
+                    <div class="omni-sponsor-icon-box" style="flex-shrink:0;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${svgPath}</svg>
+                    </div>
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+                            <span id="sponsorBannerBadge" class="omni-branch-pill">${isEn ? copy.enBadge : copy.itBadge}</span>
+                            <span id="sponsorBannerAvail" style="font-size:11px;font-weight:600;color:#64748b;" class="dark:text-slate-400">&bull; ${isEn ? 'Exclusive Slot Available' : 'Postazione Esclusiva Disponibile'}</span>
+                        </div>
+                        <div id="sponsorBannerTitle" style="font-size:14px;font-weight:800;line-height:1.35;margin-bottom:4px;" class="text-slate-900 dark:text-slate-100">${isEn ? copy.enTitle : copy.itTitle}</div>
+                        <p id="sponsorBannerDesc" style="font-size:12px;line-height:1.5;margin:0;" class="text-slate-600 dark:text-slate-400">${isEn ? copy.enDesc : copy.itDesc}</p>
+                    </div>
+                </div>
+                <a id="sponsorBannerCta" href="${partnerUrl}" class="omni-sponsor-cta">
+                    <span>${isEn ? 'Become a Partner' : 'Candida la tua Azienda'} &rarr;</span>
+                </a>
+            </div>`;
+        }
+
+        // 2. Unified "Altri Calcolatori Tecnici Consigliati" (Always 3 live tools, branch icons, clean cards, never self)
+        const relTitle = document.getElementById('footerRelTitle');
+        if (relTitle) {
+            const relBox = relTitle.closest('div.border, section, div[class*="p-5"], div[class*="p-6"]') || relTitle.parentElement?.parentElement;
+            const grid = relBox ? relBox.querySelector('.grid') : null;
+            if (relBox && grid) {
+                relBox.classList.add('omni-rel-box');
+                const sameCat = TOOLS.filter(t => t.cat === currentTool.cat && t.id !== currentTool.id);
+                const otherCat = TOOLS.filter(t => t.cat !== currentTool.cat);
+                const picks = [];
+                if (sameCat.length > 0) picks.push(sameCat[0]);
+                if (sameCat.length > 1) picks.push(sameCat[1]);
+                if (otherCat.length > 0) picks.push(otherCat[0]);
+                while (picks.length < 3 && otherCat.length > picks.length) {
+                    picks.push(otherCat[picks.length]);
+                }
+
+                grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3';
+                grid.innerHTML = picks.slice(0, 3).map(t => {
+                    const url = isEn ? t.enUrl : t.itUrl;
+                    const name = isEn ? t.enName : t.itName;
+                    const badge = isEn ? t.enBadge : t.itBadge;
+                    const catLabel = isEn ? (CAT_LABEL_EN[t.cat] || 'TOOL') : (CAT_LABEL_IT[t.cat] || 'TOOL');
+                    const hex = CAT_HEX[t.cat] || '#2563EB';
+                    return `<a href="${url}" onclick="if(window.openToolInTab) window.openToolInTab('${t.id}');" class="omni-rel-card" style="border-left:3px solid ${hex} !important;">
+                        <div>
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                                <span style="width:28px;height:28px;min-width:28px;background-color:${hex};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;border-radius:0px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${t.svg}</svg>
+                                </span>
+                                <span style="font-size:10px;font-weight:700;letter-spacing:0.05em;padding:2px 6px;border:1px solid #cbd5e1;color:#64748b;" class="dark:border-slate-700 dark:text-slate-400">${catLabel}</span>
+                            </div>
+                            <div style="font-size:14px;font-weight:800;line-height:1.25;margin-bottom:4px;" class="text-slate-900 dark:text-slate-100">${name}</div>
+                            <div style="font-size:12px;line-height:1.4;" class="text-slate-600 dark:text-slate-400">${badge}</div>
+                        </div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.22);font-size:11.5px;font-weight:700;color:${hex};">
+                            <span>${isEn ? 'Open Calculator' : 'Apri Calcolatore'}</span>
+                            <span>&rarr;</span>
+                        </div>
+                    </a>`;
+                }).join('');
+            }
+        }
+    }
+
+    function normalizeActionBars(currentTool) {
+        if (!currentTool) return;
+        const mainEl = document.querySelector('main');
+        if (!mainEl) return;
+        const printBtn = mainEl.querySelector('button[onclick*="window.print"]');
+        if (!printBtn) return;
+        const resultsCol = printBtn.closest('.omni-split-results');
+        if (!resultsCol) return;
+        const splitRow = resultsCol.closest('.omni-split-row');
+        if (!splitRow || !splitRow.parentNode) return;
+        let actionBar = printBtn.parentElement;
+        if (actionBar && actionBar.parentElement && actionBar.parentElement !== resultsCol && actionBar.parentElement.querySelectorAll('button').length <= 5 && actionBar.parentElement.querySelectorAll('input, select, table, svg.w-full').length === 0) {
+            actionBar = actionBar.parentElement;
+        }
+        if (actionBar && actionBar !== resultsCol && !actionBar.querySelector('input, select, table')) {
+            actionBar.classList.add('omni-unified-action-bar');
+            actionBar.style.gridColumn = '1 / -1';
+            actionBar.style.width = '100%';
+            actionBar.style.marginTop = '16px';
+            actionBar.style.paddingTop = '14px';
+            actionBar.style.borderTop = '1px solid rgba(148, 163, 184, 0.28)';
+            splitRow.insertAdjacentElement('afterend', actionBar);
+        }
+    }
+
     function init() {
         const { isEn, current } = detectContext();
         mountUnifiedHeaders(isEn, current);
         renderUnifiedChromeTabs();
         syncNetworkFooter(isEn);
+        syncSponsorAndRecommended(isEn, current);
         syncDarkButtons(document.documentElement.classList.contains('omni-dark'));
         initUniversalUrlShare(current);
+        normalizeActionBars(current);
         mountGrowthStripAndPrintStamp(isEn, current);
         if (current) {
             setTimeout(() => {
@@ -1100,6 +1283,11 @@
     if (isEmbedMode()) {
         document.documentElement.classList.add('omni-embed-mode');
     }
+    try {
+        if (localStorage.getItem('omnitools_dark') === '1') {
+            document.documentElement.classList.add('omni-dark');
+        }
+    } catch (e) {}
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
