@@ -394,6 +394,8 @@
             </div>`;
         }).join('');
 
+        const plusTitle = isEn ? 'Open another tool' : 'Apri un altro strumento';
+        const plusDropdownHTML = buildDropdownHTML(isEn, current);
         bar.className = 'hidden md:flex bg-white dark:bg-[#0b1120] px-3 pt-2 pb-0 items-center justify-start border-b border-slate-200 dark:border-slate-800 text-xs select-none sticky top-0 z-50 shadow-xs no-print';
         bar.innerHTML = `<div id="omniChromeTabsTrack" class="flex items-center gap-1 overflow-x-auto no-scrollbar w-full">
             <a href="${homeUrl}" id="omniTabHome" class="${homeCls}" style="border-radius:0px;width:175px;min-width:175px;max-width:175px;justify-content:center;" title="${isEn ? 'Back to Home' : 'Torna alla Home'}">
@@ -406,7 +408,46 @@
                 </div>
             </a>
             ${tabsHTML}
+            <button type="button" id="omniChromeAddTabBtn" onclick="window.toggleChromePlusMenu(event)" class="flex items-center justify-center w-[34px] h-[34px] bg-[#F8FAFC] dark:bg-[#1e293b] hover:bg-slate-100 dark:hover:bg-slate-700 text-[#475569] dark:text-slate-200 border-t-2 border-t-transparent border-r border-slate-200 dark:border-slate-700 transition shrink-0 cursor-pointer" style="border-radius:0px;" title="${plusTitle}" aria-expanded="false">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+        </div>
+        <div id="chromePlusToolDropdown" class="hidden fixed w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-[70] space-y-2 text-left max-h-[80vh] overflow-y-auto" style="border-radius:0px;top:42px;left:12px;">
+            ${plusDropdownHTML}
         </div>`;
+
+        window.toggleChromePlusMenu = function (e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            const btn = document.getElementById('omniChromeAddTabBtn');
+            const drop = document.getElementById('chromePlusToolDropdown');
+            if (!btn || !drop) return;
+            const willOpen = drop.classList.contains('hidden');
+            if (willOpen) {
+                const rect = btn.getBoundingClientRect();
+                const leftPos = Math.max(12, Math.min(rect.left, window.innerWidth - 332));
+                drop.style.top = (rect.bottom + 2) + 'px';
+                drop.style.left = leftPos + 'px';
+                drop.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                drop.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        };
+        if (!window._omniChromePlusOutsideBound) {
+            window._omniChromePlusOutsideBound = true;
+            document.addEventListener('click', function (ev) {
+                const drop = document.getElementById('chromePlusToolDropdown');
+                const btn = document.getElementById('omniChromeAddTabBtn');
+                if (drop && !drop.classList.contains('hidden') && !drop.contains(ev.target) && (!btn || !btn.contains(ev.target))) {
+                    drop.classList.add('hidden');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
 
         // Keep #omniChromeTabsBar visibility and header.omni-home-header top offset in sync
         const homeHeader = document.querySelector('header.omni-home-header');
@@ -1175,6 +1216,80 @@
                     <span>${isEn ? 'Become a Partner' : 'Candida la tua Azienda'} &rarr;</span>
                 </a>
             </div>`;
+
+            // 1b. Affiliate Bar (Amazon Associates IT: omnitoolslab-21 | USA: omnitoolslab-20)
+            // Placed ABOVE #omniSponsorBanner so users see relevant gear before B2B sponsor slot
+            let affBar = document.getElementById('omniAffiliateBar');
+            if (!affBar) {
+                affBar = document.createElement('div');
+                affBar.id = 'omniAffiliateBar';
+                affBar.className = 'no-print';
+                sp.parentNode.insertBefore(affBar, sp);
+            }
+            const AFF_MAP = {
+                building: {
+                    itTitle: 'Ti servono livelle laser, distanziometri o strumenti da cantiere?',
+                    enTitle: 'Need laser levels, digital tape measures, or jobsite tools?',
+                    itSub: 'Confronta i modelli più usati dai professionisti su Amazon.it',
+                    enSub: 'Compare top-rated contractor & DIY gear on Amazon.com',
+                    itUrl: 'https://www.amazon.it/s?k=livella+laser+distanziometro+cantiere&tag=omnitoolslab-21',
+                    enUrl: 'https://www.amazon.com/s?k=laser+level+tape+measure+construction&tag=omnitoolslab-20'
+                },
+                graph: {
+                    itTitle: 'Stai preparando una stampa o un libro? Vedi taglierine e campionari colore',
+                    enTitle: 'Preparing a print run or KDP book? Check trimmers & color guides',
+                    itSub: 'Attrezzatura e carte professionali selezionate su Amazon.it',
+                    enSub: 'Prepress tools, paper cutters & Pantone guides on Amazon.com',
+                    itUrl: 'https://www.amazon.it/s?k=campionario+pantone+taglierina+carta+stampa&tag=omnitoolslab-21',
+                    enUrl: 'https://www.amazon.com/s?k=pantone+color+guide+paper+trimmer+print&tag=omnitoolslab-20'
+                },
+                finance: {
+                    itTitle: 'Vuoi approfondire investimenti, ETF, mutui e finanza immobiliare?',
+                    enTitle: 'Want to go deeper on investing, mortgages & real estate ROI?',
+                    itSub: 'I manuali più letti su finanza personale e immobiliare su Amazon.it',
+                    enSub: 'Top-rated personal finance & real estate books on Amazon.com',
+                    itUrl: 'https://www.amazon.it/s?k=libri+investimenti+etf+finanza+personale&tag=omnitoolslab-21',
+                    enUrl: 'https://www.amazon.com/s?k=real+estate+investing+personal+finance+books&tag=omnitoolslab-20'
+                },
+                food: {
+                    itTitle: 'Ti servono bilance di precisione, termometri HACCP o etichettatrici?',
+                    enTitle: 'Need precision lab scales, HACCP thermometers, or label printers?',
+                    itSub: 'Strumentazione per pasticcerie, panifici e laboratori su Amazon.it',
+                    enSub: 'Commercial bakery & food-lab essentials on Amazon.com',
+                    itUrl: 'https://www.amazon.it/s?k=bilancia+precisione+cucina+termometro+alimentare&tag=omnitoolslab-21',
+                    enUrl: 'https://www.amazon.com/s?k=digital+kitchen+scale+food+thermometer&tag=omnitoolslab-20'
+                }
+            };
+            const aff = AFF_MAP[currentTool.cat] || AFF_MAP.building;
+            const affUrl = isEn ? aff.enUrl : aff.itUrl;
+            const affTitle = isEn ? aff.enTitle : aff.itTitle;
+            const affSub = isEn ? aff.enSub : aff.itSub;
+            const affBadge = isEn ? 'GEAR &amp; TOOLS • AMAZON.COM' : 'ATTREZZATURA • AMAZON.IT';
+            const affCta = isEn ? 'Shop on Amazon.com' : 'Vedi su Amazon.it';
+            const affDisc = isEn
+                ? 'As an Amazon Associate, OmniTools Lab earns from qualifying purchases.'
+                : 'In qualità di Affiliato Amazon, OmniTools Lab riceve un guadagno dagli acquisti idonei.';
+            const ctaAlign = document.getElementById('sponsorBannerCta');
+            if (ctaAlign) {
+                ctaAlign.style.minWidth = '186px';
+                ctaAlign.style.justifyContent = 'center';
+            }
+            affBar.style.cssText = 'margin-bottom:14px;padding:16px 20px;border-radius:0px;border:1px solid rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;';
+            affBar.className = 'no-print bg-amber-50/40 dark:bg-slate-800/70';
+            affBar.innerHTML = `<div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
+                <div style="flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.12);color:#d97706;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                </div>
+                <div style="min-width:0;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:5px;">
+                        <span style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:0.04em;border:1px solid rgba(245,158,11,0.5);color:#b45309;background:rgba(245,158,11,0.14);" class="dark:text-amber-300">${affBadge}</span>
+                        <span style="font-size:11px;" class="text-slate-500 dark:text-slate-400">${affSub}</span>
+                    </div>
+                    <div style="font-size:14px;font-weight:800;line-height:1.35;margin-bottom:3px;" class="text-slate-900 dark:text-slate-100">${affTitle}</div>
+                    <div style="font-size:11px;line-height:1.4;" class="text-slate-500 dark:text-slate-400">${affDisc}</div>
+                </div>
+            </div>
+            <a href="${affUrl}" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:location.pathname.indexOf('/en/')===0?'amazon_us':'amazon_it',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:186px;padding:10px 16px;border-radius:0px;font-size:12px;font-weight:700;text-decoration:none;background:#f59e0b;color:#0f172a;white-space:nowrap;">${affCta} &rarr;</a>`;
         }
 
         // 2. Unified "Altri Calcolatori Tecnici Consigliati" (Always 3 live tools, branch icons, clean cards, never self)
