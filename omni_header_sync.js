@@ -556,24 +556,24 @@
         const oldMobile = document.getElementById('omniMobileDualHeader');
         if (oldMobile) {
             const newMobileHTML = `<div id="omniMobileDualHeader" class="md:hidden no-print sticky top-0 z-50 bg-white dark:bg-[#0f172a] border-b border-slate-200 dark:border-slate-800 shadow-xs" style="border-radius:0px;">
-                <div class="mobile-tier-1 bg-white dark:bg-[#0B1120] flex items-center justify-between border-b border-slate-200 dark:border-slate-800 select-none" style="padding:8px 12px;gap:6px;">
-                    <a href="${homeUrl}" class="flex items-center group omni-brand-logo select-none cursor-pointer shrink-0" style="gap:8px;text-decoration:none;" title="OmniTools Lab — Precision Engineering Suite">
-                        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm p-1.5 shrink-0" style="border-radius:0px;width:36px;height:36px;">
+                <div class="mobile-tier-1 bg-white dark:bg-[#0B1120] flex items-center justify-between border-b border-slate-200 dark:border-slate-800 select-none" style="padding:6px 10px;gap:6px;">
+                    <a href="${homeUrl}" class="flex items-center group omni-brand-logo select-none cursor-pointer shrink-0" style="gap:6px;text-decoration:none;" title="OmniTools Lab — Precision Engineering Suite">
+                        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-sm p-1 shrink-0" style="border-radius:0px;width:30px;height:30px;">
                             ${BRAND_LOGO_SVG}
                         </div>
                         <div class="flex flex-col justify-center">
                             <div class="flex items-center leading-none" style="gap:4px;">
-                                <span class="font-jakarta font-black text-slate-900 dark:text-white tracking-tight leading-none" style="font-size:16px;">Omni<span class="text-blue-600">Tools</span></span>
+                                <span class="font-jakarta font-black text-slate-900 dark:text-white tracking-tight leading-none" style="font-size:15px;">Omni<span class="text-blue-600">Tools</span></span>
                                 <span class="font-jakarta font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-200/80 dark:border-blue-700/60 leading-none" style="border-radius:0px;font-size:9px;padding:2px 4px;">LAB</span>
                             </div>
-                            <span class="text-slate-500 dark:text-slate-400 font-medium inline leading-tight mt-0.5" style="font-size:9px;">Precision Utilities Suite</span>
+                            <span class="hidden min-[420px]:inline text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5" style="font-size:9px;">Precision Utilities Suite</span>
                         </div>
                     </a>
                     <div class="flex items-center shrink-0" style="gap:6px;">
                         ${buildLangThemePillHTML(isEn, true)}
-                        <button type="button" id="installBtnMobile" onclick="if(window.triggerInstall){window.triggerInstall();}else if(window.triggerPwaInstall){window.triggerPwaInstall();}" class="omni-mobile-install-btn inline-flex items-center font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0" style="border-radius:0px;height:34px;padding:0 8px;font-size:11px;gap:4px;border:1px solid #0F172A;">
+                        <button type="button" id="installBtnMobile" aria-label="${isEn ? 'Install app offline' : 'Installa app offline'}" title="${isEn ? 'Use offline without browser' : 'Usalo offline in cantiere/laboratorio'}" onclick="if(window.triggerInstall){window.triggerInstall();}else if(window.triggerPwaInstall){window.triggerPwaInstall();}" class="omni-mobile-install-btn inline-flex items-center font-semibold text-[#0F172A] dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-[#F1F5F9] dark:hover:bg-slate-800 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0" style="border-radius:0px;height:32px;padding:0 8px;font-size:11px;gap:4px;border:1px solid #0F172A;">
                             <svg width="14" height="14" class="w-3.5 h-3.5 text-[#475569] dark:text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            <span class="tracking-tight">${isEn ? 'Install' : 'Installa'}</span>
+                            <span class="hidden min-[400px]:inline tracking-tight">${isEn ? 'Install' : 'Installa'}</span>
                         </button>
                     </div>
                 </div>
@@ -1217,20 +1217,163 @@
                 </a>
             </div>`;
 
-            // 1b. Affiliate Stack (Amazon Associates IT/USA + Awin Zenind on EN Finance)
-            // Mounted ABOVE #faqSection (or above #omniSponsorBanner if no #faqSection) for high visibility right after calculation
+            // 1b. Affiliate Stack (Amazon Associates IT/USA + Awin Zenind on EN Finance business tools)
+            // Always mounted identically ABOVE #faqSection on BOTH IT & EN pages
+            const findFaqAnchor = () => {
+                const byId = document.getElementById('faqSection');
+                if (byId) return byId;
+                const byTitle = document.getElementById('faqTitle');
+                if (byTitle) return byTitle.closest('section') || byTitle.closest('div');
+                const secs = document.querySelectorAll('main section');
+                for (let i = 0; i < secs.length; i++) {
+                    const txt = (secs[i].textContent || '').slice(0, 120);
+                    if (/domande frequenti|frequently asked/i.test(txt)) return secs[i];
+                }
+                return null;
+            };
             let affBar = document.getElementById('omniAffiliateBar');
             if (!affBar) {
                 affBar = document.createElement('div');
                 affBar.id = 'omniAffiliateBar';
                 affBar.className = 'no-print';
-                const faqAnchor = document.getElementById('faqSection');
+                const faqAnchor = findFaqAnchor();
                 if (faqAnchor && faqAnchor.parentNode) {
                     faqAnchor.parentNode.insertBefore(affBar, faqAnchor);
                 } else {
                     sp.parentNode.insertBefore(affBar, sp);
                 }
             }
+            // 1a. Cross-Tool Workflow Handoff Bar (#omniWorkflowHandoff)
+            const HANDOFF_MAP = {
+                mutuo: [
+                    { id: 'estinzione', it: 'Simula estinzione anticipata', en: 'Simulate early payoff' },
+                    { id: 'roi-immobiliare', it: 'Valuta ROI immobiliare', en: 'Analyze rental ROI' }
+                ],
+                estinzione: [{ id: 'mutuo', it: 'Ricalcola rata mutuo', en: 'Recalculate mortgage payment' }],
+                pac: [{ id: 'obiettivo', it: 'Calcola obiettivo risparmio', en: 'Plan savings target' }],
+                'food-cost': [{ id: 'margine', it: 'Verifica margine & markup', en: 'Check margin & markup' }],
+                impasti: [{ id: 'idratazione', it: 'Bilancia idratazione reale', en: 'Balance real hydration' }],
+                scale: [
+                    { id: 'rampe', it: 'Verifica rampe DM 236/89', en: 'Check ADA ramp slope' },
+                    { id: 'calcestruzzo', it: 'Calcola volume calcestruzzo', en: 'Calculate concrete volume' }
+                ],
+                rampe: [{ id: 'scale', it: 'Progetta scale collegate', en: 'Design stair geometry' }],
+                piastrelle: [{ id: 'calcestruzzo', it: 'Calcola massetto / calcestruzzo', en: 'Calculate slab concrete' }],
+                dorso: [
+                    { id: 'dpi', it: 'Verifica DPI copertina', en: 'Verify cover DPI' },
+                    { id: 'barcode', it: 'Genera barcode ISBN / EAN', en: 'Generate ISBN / EAN barcode' }
+                ]
+            };
+            const handoffs = HANDOFF_MAP[currentTool.id] || [];
+            if (handoffs.length > 0 && !document.getElementById('omniWorkflowHandoff')) {
+                const hw = document.createElement('div');
+                hw.id = 'omniWorkflowHandoff';
+                hw.className = 'no-print bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700';
+                hw.style.cssText = 'margin:14px 0 0 0;padding:10px 14px;border-radius:0px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;';
+                const linksHTML = handoffs.map(h => {
+                    const t = TOOLS_BY_ID[h.id];
+                    if (!t) return '';
+                    const href = isEn ? t.enUrl : t.itUrl;
+                    const label = isEn ? h.en : h.it;
+                    return `<a href="${href}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:border-blue-600 hover:text-blue-700 dark:hover:text-blue-300 px-3 py-1.5 transition" style="border-radius:0px;text-decoration:none;">${label} &rarr;</a>`;
+                }).join('');
+                hw.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">${isEn ? 'Next step in your workflow' : 'Continua il flusso di lavoro'}</span><div style="display:flex;flex-wrap:wrap;gap:8px;">${linksHTML}</div>`;
+                affBar.parentNode.insertBefore(hw, affBar);
+            }
+
+            // 1a-bis. Unified Save Calculation Bar (#omniActionSaveBar) — ALWAYS full <main> width, ALWAYS same position above Workflow Handoff / FAQ on all 26 IT & EN tools
+            (function initActionSaveBar() {
+                if (document.getElementById('omniActionSaveBar')) return;
+                const targetParent = affBar.parentNode;
+                const targetBefore = document.getElementById('omniWorkflowHandoff') || affBar;
+                if (!targetParent) return;
+
+                const saveKey = 'omni_saved_' + currentTool.id;
+                const wrap = document.createElement('div');
+                wrap.id = 'omniActionSaveBar';
+                wrap.className = 'no-print w-full';
+                wrap.style.cssText = 'margin:14px 0 0 0;';
+                targetParent.insertBefore(wrap, targetBefore);
+
+                let isOpen = false;
+                const readList = () => {
+                    try { return JSON.parse(localStorage.getItem(saveKey) || '[]'); } catch (e) { return []; }
+                };
+                const captureInputs = () => {
+                    const data = {};
+                    document.querySelectorAll('main input, main select').forEach(el => {
+                        if (!el.id || el.id === 'omniActionSaveInput' || el.type === 'hidden' || el.type === 'password' || el.type === 'file') return;
+                        data[el.id] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value;
+                    });
+                    return data;
+                };
+                const applyInputs = (data) => {
+                    Object.keys(data).forEach(id => {
+                        const el = document.getElementById(id);
+                        if (!el) return;
+                        if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!data[id];
+                        else el.value = data[id];
+                        el.dispatchEvent(new Event('input', { bubbles: true }));
+                        el.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+                };
+                const render = () => {
+                    const list = readList();
+                    const rows = list.length ? list.map((item, idx) =>
+                        `<div class="flex items-center justify-between border-t border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70" style="border-radius:0px;">
+                            <button type="button" data-omni-load="${idx}" class="flex-1 text-left px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-blue-50 dark:hover:bg-slate-700 truncate cursor-pointer" style="border:none;background:transparent;">${item.name.replace(/</g, '&lt;')}</button>
+                            <button type="button" data-omni-del="${idx}" title="${isEn ? 'Delete' : 'Elimina'}" class="px-3 py-2 text-xs text-slate-400 hover:text-rose-600 cursor-pointer shrink-0" style="border:none;border-left:1px solid rgba(148,163,184,0.3);background:transparent;">&times;</button>
+                        </div>`
+                    ).join('') : `<div class="border-t border-slate-200 dark:border-slate-700 px-3 py-2 text-xs text-slate-400">${isEn ? 'No saved calculations yet.' : 'Nessun calcolo salvato.'}</div>`;
+
+                    wrap.innerHTML = `<div class="w-full border border-[#CBD5E1] dark:border-slate-700 bg-white dark:bg-slate-900" style="border-radius:0px;">
+                        <div class="flex items-center w-full" style="min-height:36px;">
+                            <input type="text" id="omniActionSaveInput" maxlength="32" placeholder="${isEn ? 'Name this calculation...' : 'Nome del calcolo...'}" class="flex-1 min-w-0 px-3 py-2 text-xs bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400" style="border:none;outline:none;border-radius:0px;">
+                            <button type="button" id="omniActionSaveBtn" class="h-[36px] px-3 sm:px-4 text-[11px] sm:text-[12px] font-bold bg-slate-900 dark:bg-blue-600 text-white hover:opacity-90 cursor-pointer shrink-0 whitespace-nowrap" style="border:none;border-left:1px solid #CBD5E1;border-radius:0px;">${isEn ? 'Save' : 'Salva'}</button>
+                            <button type="button" id="omniActionSavedToggle" class="h-[36px] px-2.5 sm:px-3 text-[11px] sm:text-[12px] font-semibold bg-slate-50 dark:bg-slate-800 text-[#0F172A] dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 inline-flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap" style="border:none;border-left:1px solid #CBD5E1;border-radius:0px;">
+                                <span>${isEn ? 'Saved' : 'Salvati'} (${list.length})</span>
+                                <svg class="w-3 h-3 text-slate-500 dark:text-slate-400 shrink-0" style="transform:rotate(${isOpen ? 180 : 0}deg);transition:transform 0.15s;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                        </div>
+                        ${isOpen ? `<div>${rows}</div>` : ''}
+                    </div>`;
+
+                    const inp = document.getElementById('omniActionSaveInput');
+                    const saveBtn = document.getElementById('omniActionSaveBtn');
+                    const toggleBtn = document.getElementById('omniActionSavedToggle');
+                    const doSave = () => {
+                        const raw = inp ? inp.value.trim() : '';
+                        if (!raw) { if (inp) inp.focus(); return; }
+                        const next = readList();
+                        next.unshift({ name: raw.slice(0, 32), data: captureInputs(), ts: Date.now() });
+                        try { localStorage.setItem(saveKey, JSON.stringify(next.slice(0, 5))); } catch (e) {}
+                        isOpen = true;
+                        render();
+                    };
+                    if (saveBtn) saveBtn.addEventListener('click', doSave);
+                    if (inp) inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') doSave(); });
+                    if (toggleBtn) toggleBtn.addEventListener('click', () => { isOpen = !isOpen; render(); });
+                    wrap.querySelectorAll('[data-omni-load]').forEach(b => {
+                        b.addEventListener('click', () => {
+                            const item = readList()[parseInt(b.getAttribute('data-omni-load'), 10)];
+                            if (item && item.data) applyInputs(item.data);
+                            isOpen = false;
+                            render();
+                        });
+                    });
+                    wrap.querySelectorAll('[data-omni-del]').forEach(b => {
+                        b.addEventListener('click', () => {
+                            const next = readList();
+                            next.splice(parseInt(b.getAttribute('data-omni-del'), 10), 1);
+                            try { localStorage.setItem(saveKey, JSON.stringify(next)); } catch (e) {}
+                            render();
+                        });
+                    });
+                };
+                render();
+            })();
+
+
             const AFF_MAP = {
                 building: {
                     itTitle: 'Ti servono livelle laser, distanziometri o strumenti da cantiere?',
