@@ -1280,7 +1280,8 @@
                 ctaAlign.style.minWidth = '186px';
                 ctaAlign.style.justifyContent = 'center';
             }
-            const zenindCardHTML = (isEn && currentTool.cat === 'finance') ? `<div class="bg-emerald-50/50 dark:bg-slate-800/70" style="padding:16px 20px;border-radius:0px;border:1px solid rgba(16,185,129,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;">
+            const isZenindBusinessTool = isEn && ['roi-immobiliare', 'margine', 'food-cost'].includes(currentTool.id);
+            const zenindCardHTML = isZenindBusinessTool ? `<div class="bg-emerald-50/50 dark:bg-slate-800/70" style="padding:16px 20px;border-radius:0px;border:1px solid rgba(16,185,129,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;">
                 <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
                     <div class="text-emerald-600 dark:text-emerald-300" style="flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.14);">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>

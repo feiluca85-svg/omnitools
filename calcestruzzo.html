@@ -19,7 +19,7 @@
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Calcolo Volume Calcestruzzo m³ e Sacchi 25 kg | OmniTools">
-    <meta property="og:description" content="Calcola subito piastrelle in m², % di sfrido (posa dritta/diagonale), numero scatole, sacchi di colla (kg) e stucco per fughe (mm). Gratis, senza login.">
+    <meta property="og:description" content="Calcola il volume geometrico di calcestruzzo in m³, litri e numero di sacchi da 25 kg o 40 kg per solette, cordoli e plinti cilindrici con margine di sfrido e scheda A4.">
     <meta property="og:url" content="https://www.omnitoolslab.com/calcestruzzo">
     <meta property="og:site_name" content="OmniTools Lab">
     <meta property="og:image" content="https://www.omnitoolslab.com/og-building.png">
@@ -69,26 +69,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Quanto sfrido devo considerare per il mio pavimento?",
+          "name": "Quanti sacchi di calcestruzzo da 25 kg servono per 1 metro cubo (m³)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Per una posa dritta standard in ambienti regolari si consiglia il 10% di scorta. Per posa diagonale o a correre (sfalsata) è consigliabile il 12-15%. Per ambienti irregolari con molti tagli e nicchie si raccomanda il 15-20%."
+            "text": "Un sacco da 25 kg di calcestruzzo premiscelato rende circa 12,5 - 13 litri di impasto (0,013 m³). Per ottenere 1 metro cubo pieno servono quindi circa 77 - 80 sacchi da 25 kg, più un 5-10% di margine di sfrido per assestamento e casseforme."
           }
         },
         {
           "@type": "Question",
-          "name": "Come si calcola la quantità di colla adesiva per piastrelle?",
+          "name": "Come si calcola il volume di calcestruzzo per una soletta o un pilastro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Il consumo varia da 2,5 a 6 kg/m² in base alla dimensione dei denti della spatola (da 6 mm a 12 mm). Per grandi formati (>60x60 cm) è prescritta la doppia spalmatura (fondo e piastrella) con un consumo medio di 6-8 kg/m²."
+            "text": "Per solette e cordoli rettangolari si moltiplica Lunghezza × Larghezza × Spessore (in metri) per ottenere i m³. Per pilastri o plinti cilindrici si applica π × r² × Altezza. Moltiplicando per 1.000 si ottengono i litri totali."
           }
         },
         {
           "@type": "Question",
-          "name": "Come si stima il consumo di stucco per fughe?",
+          "name": "Che percentuale di sfrido conviene aggiungere in cantiere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Si applica la formula tecnica standard internazionale: (Larghezza + Lunghezza piastrella) / (Larghezza × Lunghezza) × Spessore × Larghezza fuga × 1.6 g/cm³. Più la piastrella è grande e la fuga sottile, minore sarà il consumo in kg/m²."
+            "text": "Per getti semplici in casseri regolari è consigliabile aggiungere almeno il 5% di margine. Su terreni irregolari, scavi senza cassero o piccoli getti frazionati conviene considerare l'8-10% per evitare interruzioni del getto."
           }
         }
       ]
@@ -112,9 +112,7 @@
     </script>
     
     <!-- Unified OmniDesk Floating Dock -->
-    <script src="/desk_dock.js" defer></script>
-
-    <style>
+<style>
         html, body { overflow-x: clip; }
         /* Modern subtle scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -1227,7 +1225,7 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
                 <div class="text-right text-[10px] text-slate-600 font-mono tabular-nums leading-tight">
                 <div id="omniUniversalPrintDate" class="font-bold text-slate-900">Data: --/--/----</div>
                 <div>Specifica: Superfici & Posa</div>
-                <div class="text-amber-700 font-bold">www.omnitoolslab.com/piastrelle</div>
+                <div class="text-amber-700 font-bold">www.omnitoolslab.com/calcestruzzo</div>
             </div>
                 <img id="omniPrintQrImg" class="w-10 h-10 rounded border border-slate-300 bg-white p-0.5 shrink-0" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&margin=0&data=https://www.omnitoolslab.com" />
             </div></div>
@@ -1799,7 +1797,7 @@ html.omni-dark #btnPrintConcrete { background-color: #d97706 !important; color: 
             <div class="flex justify-between items-start">
                 <div>
                     <div class="text-[10px] font-bold uppercase tracking-widest text-amber-700">OMNITOOLS LAB · OMNIBUILDING</div>
-                    <h1 class="text-xl font-black text-slate-900">CalcestruzzoPro — Scheda Stima Geometrica Volume &amp; Sacchi</h1>
+                    <div class="text-xl font-black text-slate-900">CalcestruzzoPro — Scheda Stima Geometrica Volume &amp; Sacchi</div>
                 </div>
                 <div class="text-right text-[10px] text-slate-500">
                     <div>Data Stampa: <span id="printTimestamp"></span></div>
@@ -2669,10 +2667,7 @@ function openDeskTool(toolType) {
     if (window.OmniDesk) {
         trigger();
     } else {
-        const s = document.createElement('script');
-        s.src = '/desk_dock.js';
-        s.onload = trigger;
-        document.head.appendChild(s);
+        /* OmniDesk retired */
     }
 }
 
@@ -3788,11 +3783,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.head.appendChild(u);
             }
             if (!document.getElementById('omnidesk-script')) {
-                const s = document.createElement('script');
-                s.id = 'omnidesk-script';
-                s.src = '/desk_dock.js';
-                s.defer = true;
-                document.body.appendChild(s);
+                /* OmniDesk retired */
             }
         })();
 

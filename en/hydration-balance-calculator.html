@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <script>(function(){try{if(location.search.indexOf('notrack=1')!==-1)localStorage.setItem('omni_notrack','1');if(location.search.indexOf('notrack=0')!==-1)localStorage.removeItem('omni_notrack');if(localStorage.getItem('omni_notrack')==='1'){window.va=function(){};return;}}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-M4LJX6HEQC');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-M4LJX6HEQC';document.head.appendChild(s);})();</script>
     <meta name="google-site-verification" content="MRdbDm9lLhokeD3I0FOpUSOhNaF_2WaveKvu52FxtG4">
@@ -2742,10 +2742,7 @@ function openDeskTool(toolType) {
     if (window.OmniDesk) {
         trigger();
     } else {
-        const s = document.createElement('script');
-        s.src = '/desk_dock.js';
-        s.onload = trigger;
-        document.head.appendChild(s);
+        /* OmniDesk retired */
     }
 }
 
@@ -3850,11 +3847,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.head.appendChild(u);
             }
             if (!document.getElementById('omnidesk-script')) {
-                const s = document.createElement('script');
-                s.id = 'omnidesk-script';
-                s.src = '/desk_dock.js';
-                s.defer = true;
-                document.body.appendChild(s);
+                /* OmniDesk retired */
             }
         })();
         let currentLang = 'it';

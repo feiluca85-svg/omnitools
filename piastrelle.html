@@ -128,9 +128,7 @@
     </script>
     
     <!-- Unified OmniDesk Floating Dock -->
-    <script src="/desk_dock.js" defer></script>
-
-    <style>
+<style>
         html, body { overflow-x: clip; }
         /* Modern subtle scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -3007,10 +3005,7 @@ function openDeskTool(toolType) {
     if (window.OmniDesk) {
         trigger();
     } else {
-        const s = document.createElement('script');
-        s.src = '/desk_dock.js';
-        s.onload = trigger;
-        document.head.appendChild(s);
+        /* OmniDesk retired */
     }
 }
 
@@ -4126,11 +4121,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.head.appendChild(u);
             }
             if (!document.getElementById('omnidesk-script')) {
-                const s = document.createElement('script');
-                s.id = 'omnidesk-script';
-                s.src = '/desk_dock.js';
-                s.defer = true;
-                document.body.appendChild(s);
+                /* OmniDesk retired */
             }
         })();
 
