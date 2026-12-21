@@ -1217,14 +1217,19 @@
                 </a>
             </div>`;
 
-            // 1b. Affiliate Bar (Amazon Associates IT: omnitoolslab-21 | USA: omnitoolslab-20)
-            // Placed ABOVE #omniSponsorBanner so users see relevant gear before B2B sponsor slot
+            // 1b. Affiliate Stack (Amazon Associates IT/USA + Awin Zenind on EN Finance)
+            // Mounted ABOVE #faqSection (or above #omniSponsorBanner if no #faqSection) for high visibility right after calculation
             let affBar = document.getElementById('omniAffiliateBar');
             if (!affBar) {
                 affBar = document.createElement('div');
                 affBar.id = 'omniAffiliateBar';
                 affBar.className = 'no-print';
-                sp.parentNode.insertBefore(affBar, sp);
+                const faqAnchor = document.getElementById('faqSection');
+                if (faqAnchor && faqAnchor.parentNode) {
+                    faqAnchor.parentNode.insertBefore(affBar, faqAnchor);
+                } else {
+                    sp.parentNode.insertBefore(affBar, sp);
+                }
             }
             const AFF_MAP = {
                 building: {
@@ -1269,27 +1274,46 @@
             const affDisc = isEn
                 ? 'As an Amazon Associate, OmniTools Lab earns from qualifying purchases.'
                 : 'In qualità di Affiliato Amazon, OmniTools Lab riceve un guadagno dagli acquisti idonei.';
+            const affNetwork = isEn ? 'amazon_us' : 'amazon_it';
             const ctaAlign = document.getElementById('sponsorBannerCta');
             if (ctaAlign) {
                 ctaAlign.style.minWidth = '186px';
                 ctaAlign.style.justifyContent = 'center';
             }
-            affBar.style.cssText = 'margin-bottom:14px;padding:16px 20px;border-radius:0px;border:1px solid rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;';
-            affBar.className = 'no-print bg-amber-50/40 dark:bg-slate-800/70';
-            affBar.innerHTML = `<div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
-                <div style="flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.12);color:#d97706;">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                </div>
-                <div style="min-width:0;">
-                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:5px;">
-                        <span style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:0.04em;border:1px solid rgba(245,158,11,0.5);color:#b45309;background:rgba(245,158,11,0.14);" class="dark:text-amber-300">${affBadge}</span>
-                        <span style="font-size:11px;" class="text-slate-500 dark:text-slate-400">${affSub}</span>
+            const zenindCardHTML = (isEn && currentTool.cat === 'finance') ? `<div class="bg-emerald-50/50 dark:bg-slate-800/70" style="padding:16px 20px;border-radius:0px;border:1px solid rgba(16,185,129,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;">
+                <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
+                    <div class="text-emerald-600 dark:text-emerald-300" style="flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.14);">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>
                     </div>
-                    <div style="font-size:14px;font-weight:800;line-height:1.35;margin-bottom:3px;" class="text-slate-900 dark:text-slate-100">${affTitle}</div>
-                    <div style="font-size:11px;line-height:1.4;" class="text-slate-500 dark:text-slate-400">${affDisc}</div>
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:5px;">
+                            <span class="text-emerald-800 dark:text-emerald-200" style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:0.04em;border:1px solid rgba(16,185,129,0.5);background:rgba(16,185,129,0.18);">BUSINESS PARTNER &bull; ZENIND</span>
+                            <span class="text-slate-600 dark:text-slate-300" style="font-size:12.5px;">Zenind U.S. Company Formation &mdash; Awin Partner</span>
+                        </div>
+                        <div style="font-size:15px;font-weight:800;line-height:1.35;margin-bottom:4px;" class="text-slate-900 dark:text-slate-100">Forming a U.S. LLC or scaling a business? Start online in minutes</div>
+                        <div style="font-size:12px;line-height:1.4;" class="text-slate-600 dark:text-slate-300">Affiliate partner link: OmniTools Lab may earn a commission at no extra cost to you.</div>
+                    </div>
                 </div>
-            </div>
-            <a href="${affUrl}" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:location.pathname.indexOf('/en/')===0?'amazon_us':'amazon_it',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:186px;padding:10px 16px;border-radius:0px;font-size:12px;font-weight:700;text-decoration:none;background:#f59e0b;color:#0f172a;white-space:nowrap;">${affCta} &rarr;</a>`;
+                <a href="https://tidd.ly/4BQQh4x" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:'awin_zenind',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:210px;min-width:210px;padding:11px 16px;border-radius:0px;font-size:12.5px;font-weight:800;text-decoration:none;background:#059669;color:#ffffff;white-space:nowrap;">Start Your U.S. LLC &rarr;</a>
+            </div>` : '';
+            affBar.style.cssText = 'margin:14px 0;';
+            affBar.className = 'no-print';
+            affBar.innerHTML = `${zenindCardHTML}<div class="bg-amber-50/40 dark:bg-slate-800/70" style="padding:16px 20px;border-radius:0px;border:1px solid rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+                <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
+                    <div class="text-amber-600 dark:text-amber-300" style="flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.14);">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    </div>
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:5px;">
+                            <span class="text-amber-800 dark:text-amber-200" style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:0.04em;border:1px solid rgba(245,158,11,0.5);background:rgba(245,158,11,0.18);">${affBadge}</span>
+                            <span class="text-slate-600 dark:text-slate-300" style="font-size:12.5px;">${affSub}</span>
+                        </div>
+                        <div style="font-size:15px;font-weight:800;line-height:1.35;margin-bottom:4px;" class="text-slate-900 dark:text-slate-100">${affTitle}</div>
+                        <div style="font-size:12px;line-height:1.4;" class="text-slate-600 dark:text-slate-300">${affDisc}</div>
+                    </div>
+                </div>
+                <a href="${affUrl}" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:'${affNetwork}',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:210px;min-width:210px;padding:11px 16px;border-radius:0px;font-size:12.5px;font-weight:800;text-decoration:none;background:#f59e0b;color:#0f172a;white-space:nowrap;">${affCta} &rarr;</a>
+            </div>`;
         }
 
         // 2. Unified "Altri Calcolatori Tecnici Consigliati" (Always 3 live tools, branch icons, clean cards, never self)
