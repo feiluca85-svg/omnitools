@@ -269,6 +269,25 @@
             const raw = localStorage.getItem(TABS_KEY) || sessionStorage.getItem(TABS_KEY);
             const parsed = raw ? JSON.parse(raw) : [];
             return Array.isArray(parsed) ? parsed.filter(id => !!TOOLS_BY_ID[id]) : [];
+            // 1c. Private Build Version Badge (visible ONLY on localhost BETA or when omni_notrack=1)
+            (function mountPrivateVersionBadge() {
+                if (document.getElementById('omniPrivateVerBadge')) return;
+                const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                let isNoTrack = false;
+                try { isNoTrack = localStorage.getItem('omni_notrack') === '1'; } catch (e) {}
+                if (!isLocal && !isNoTrack) return;
+
+                const badge = document.createElement('div');
+                badge.id = 'omniPrivateVerBadge';
+                badge.className = 'no-print';
+                const ver = 'v129';
+                const envLabel = isLocal ? 'BETA' : 'WEB';
+                const bg = isLocal ? '#dc2626' : '#2563eb';
+                badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
+                badge.textContent = ver + ' \u00B7 ' + envLabel;
+                document.body.appendChild(badge);
+            })();
+
         } catch (e) {
             return [];
         }
@@ -280,6 +299,25 @@
             const data = JSON.stringify(clean);
             localStorage.setItem(TABS_KEY, data);
             sessionStorage.setItem(TABS_KEY, data);
+            // 1c. Private Build Version Badge (visible ONLY on localhost BETA or when omni_notrack=1)
+            (function mountPrivateVersionBadge() {
+                if (document.getElementById('omniPrivateVerBadge')) return;
+                const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                let isNoTrack = false;
+                try { isNoTrack = localStorage.getItem('omni_notrack') === '1'; } catch (e) {}
+                if (!isLocal && !isNoTrack) return;
+
+                const badge = document.createElement('div');
+                badge.id = 'omniPrivateVerBadge';
+                badge.className = 'no-print';
+                const ver = 'v129';
+                const envLabel = isLocal ? 'BETA' : 'WEB';
+                const bg = isLocal ? '#dc2626' : '#2563eb';
+                badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
+                badge.textContent = ver + ' \u00B7 ' + envLabel;
+                document.body.appendChild(badge);
+            })();
+
         } catch (e) {}
     }
 
@@ -917,6 +955,25 @@
     function isEmbedMode() {
         try {
             return new URLSearchParams(window.location.search).get('embed') === '1';
+            // 1c. Private Build Version Badge (visible ONLY on localhost BETA or when omni_notrack=1)
+            (function mountPrivateVersionBadge() {
+                if (document.getElementById('omniPrivateVerBadge')) return;
+                const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                let isNoTrack = false;
+                try { isNoTrack = localStorage.getItem('omni_notrack') === '1'; } catch (e) {}
+                if (!isLocal && !isNoTrack) return;
+
+                const badge = document.createElement('div');
+                badge.id = 'omniPrivateVerBadge';
+                badge.className = 'no-print';
+                const ver = 'v129';
+                const envLabel = isLocal ? 'BETA' : 'WEB';
+                const bg = isLocal ? '#dc2626' : '#2563eb';
+                badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
+                badge.textContent = ver + ' \u00B7 ' + envLabel;
+                document.body.appendChild(badge);
+            })();
+
         } catch (e) {
             return false;
         }
@@ -1123,6 +1180,25 @@
                     });
                 }
             }
+            // 1c. Private Build Version Badge (visible ONLY on localhost BETA or when omni_notrack=1)
+            (function mountPrivateVersionBadge() {
+                if (document.getElementById('omniPrivateVerBadge')) return;
+                const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                let isNoTrack = false;
+                try { isNoTrack = localStorage.getItem('omni_notrack') === '1'; } catch (e) {}
+                if (!isLocal && !isNoTrack) return;
+
+                const badge = document.createElement('div');
+                badge.id = 'omniPrivateVerBadge';
+                badge.className = 'no-print';
+                const ver = 'v129';
+                const envLabel = isLocal ? 'BETA' : 'WEB';
+                const bg = isLocal ? '#dc2626' : '#2563eb';
+                badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
+                badge.textContent = ver + ' \u00B7 ' + envLabel;
+                document.body.appendChild(badge);
+            })();
+
         } catch (e) {}
 
         if (typeof window.copyShareLink === 'function') return;
@@ -1136,7 +1212,26 @@
                         u.searchParams.set('omni', JSON.stringify(state));
                         window.history.replaceState(null, '', u.toString());
                     }
-                } catch (e) {}
+                    // 1c. Private Build Version Badge (visible ONLY on localhost BETA or when omni_notrack=1)
+            (function mountPrivateVersionBadge() {
+                if (document.getElementById('omniPrivateVerBadge')) return;
+                const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                let isNoTrack = false;
+                try { isNoTrack = localStorage.getItem('omni_notrack') === '1'; } catch (e) {}
+                if (!isLocal && !isNoTrack) return;
+
+                const badge = document.createElement('div');
+                badge.id = 'omniPrivateVerBadge';
+                badge.className = 'no-print';
+                const ver = 'v129';
+                const envLabel = isLocal ? 'BETA' : 'WEB';
+                const bg = isLocal ? '#dc2626' : '#2563eb';
+                badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
+                badge.textContent = ver + ' \u00B7 ' + envLabel;
+                document.body.appendChild(badge);
+            })();
+
+        } catch (e) {}
                 return origCopy.apply(this, arguments);
             };
             wrapped._omniWrapped = true;
@@ -1572,10 +1667,28 @@
         }
     } catch (e) {}
 
+    function mountPrivateVersionBadge() {
+        if (!document.body || document.getElementById('omniPrivateVerBadge')) return;
+        const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        let isNoTrack = false;
+        try { isNoTrack = localStorage.getItem('omni_notrack') === '1'; } catch (e) {}
+        if (!isLocal && !isNoTrack) return;
+        const badge = document.createElement('div');
+        badge.id = 'omniPrivateVerBadge';
+        badge.className = 'no-print';
+        const ver = 'v129';
+        const envLabel = isLocal ? 'BETA' : 'WEB';
+        const bg = isLocal ? '#dc2626' : '#2563eb';
+        badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.92;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
+        badge.textContent = ver + ' \u00B7 ' + envLabel;
+        document.body.appendChild(badge);
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded', function () { init(); mountPrivateVersionBadge(); });
     } else {
         init();
+        mountPrivateVersionBadge();
     }
     window.addEventListener('load', renderUnifiedChromeTabs);
     window.addEventListener('pageshow', renderUnifiedChromeTabs);
