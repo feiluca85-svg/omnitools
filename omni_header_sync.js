@@ -280,7 +280,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v129';
+                const ver = 'v130';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -310,7 +310,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v129';
+                const ver = 'v130';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -966,7 +966,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v129';
+                const ver = 'v130';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1191,7 +1191,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v129';
+                const ver = 'v130';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1223,7 +1223,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v129';
+                const ver = 'v130';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1676,7 +1676,7 @@
         const badge = document.createElement('div');
         badge.id = 'omniPrivateVerBadge';
         badge.className = 'no-print';
-        const ver = 'v129';
+        const ver = 'v130';
         const envLabel = isLocal ? 'BETA' : 'WEB';
         const bg = isLocal ? '#dc2626' : '#2563eb';
         badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.92;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
