@@ -2539,8 +2539,23 @@ input[type="range"] {
                         </div>
                     </div>
 
-                    <!-- Primary Inputs: Date + Duration aligned pixel-perfect -->
+                    <!-- Primary Inputs: Source Standard first, then Date + Duration -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" style="align-items:start !important;">
+
+                        <!-- Market Context / Origin Standard -->
+                        <div class="space-y-1.5 sm:col-span-2" id="originMarketBox">
+                            <label for="selOriginMarket" class="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+                                <span id="lblOriginMarket">Source Date Standard</span>
+                            </label>
+                            <select id="selOriginMarket" onchange="onOriginMarketChange()" class="w-full h-[40px] px-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-none text-sm font-semibold text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-orange-600">
+                                <option value="USA" selected>USA / FDA (MM/DD/YYYY &middot; US Standard)</option>
+                                <option value="EU">Europe / UK (DD/MM/YYYY &middot; Reg. 1169/2011)</option>
+                                <option value="CA">Canada / CFIA (YYYY-MM-DD &middot; Bilingual)</option>
+                                <option value="UK">United Kingdom / FSA (DD/MM/YYYY)</option>
+                                <option value="GCC">Gulf Countries / GSO 150 (DD/MM/YYYY or MM/YYYY)</option>
+                                <option value="JP">Japan / CAA (YYYY.MM.DD)</option>
+                            </select>
+                        </div>
 
                         <!-- Production Date Input (Mode 1) -->
                         <div id="prodDateBox" class="space-y-1.5">
@@ -2590,21 +2605,6 @@ input[type="range"] {
                                 </div>
                                 <input type="text" id="inpReverseDate" placeholder="E.g. 02/12/2027 or FEB 12 2027" oninput="calculate()" class="w-full h-[40px] px-3 font-mono font-bold text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-none text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-orange-600 num-tabular tabular-nums" style="height:40px;">
                             </div>
-                        </div>
-
-                        <!-- Market Context / Origin Standard -->
-                        <div class="space-y-1.5 sm:col-span-2" id="originMarketBox">
-                            <label for="selOriginMarket" class="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                                <span id="lblOriginMarket">Source Date Standard</span>
-                            </label>
-                            <select id="selOriginMarket" onchange="onOriginMarketChange()" class="w-full h-[40px] px-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-none text-sm font-semibold text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-orange-600">
-                                <option value="USA" selected>USA / FDA (MM/DD/YYYY &middot; US Standard)</option>
-                                <option value="EU">Europe / UK (DD/MM/YYYY &middot; Reg. 1169/2011)</option>
-                                <option value="CA">Canada / CFIA (YYYY-MM-DD &middot; Bilingual)</option>
-                                <option value="UK">United Kingdom / FSA (DD/MM/YYYY)</option>
-                                <option value="GCC">Gulf Countries / GSO 150 (DD/MM/YYYY or MM/YYYY)</option>
-                                <option value="JP">Japan / CAA (YYYY.MM.DD)</option>
-                            </select>
                         </div>
 
                         <!-- Product Name Input -->
@@ -2905,13 +2905,18 @@ input[type="range"] {
             return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
         }
 
+        function normalizeOriginKey(origin) {
+            return ({ USA: 'usa', EU: 'europa', CA: 'canada', UK: 'uk', GCC: 'gcc', JP: 'jp' }[String(origin || '').toUpperCase()] || String(origin || 'europa').toLowerCase());
+        }
+
         function formatDateByOrigin(d, origin) {
+            const key = normalizeOriginKey(origin);
             const dd = pad2(d.getDate());
             const mm = pad2(d.getMonth() + 1);
             const yy = d.getFullYear();
-            if (origin === 'usa') return `${mm}/${dd}/${yy}`;
-            if (origin === 'canada') return `${yy} ${CFIA_MONTHS[d.getMonth()]} ${dd}`;
-            if (origin === 'jp') return `${yy}.${mm}.${dd}`;
+            if (key === 'usa') return `${mm}/${dd}/${yy}`;
+            if (key === 'canada') return `${yy} ${CFIA_MONTHS[d.getMonth()]} ${dd}`;
+            if (key === 'jp') return `${yy}.${mm}.${dd}`;
             return `${dd}/${mm}/${yy}`; // europa, uk & gcc
         }
 
@@ -2922,23 +2927,23 @@ input[type="range"] {
             const lbl = document.getElementById('lblProdDateOrigin');
             const st = document.getElementById('prodDateStatus');
 
-            const isEn = (document.documentElement.lang === 'en') || (document.getElementById('langSelect')?.value === 'en');
+            const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en') || (document.getElementById('langSelect')?.value === 'en');
             const meta = isEn ? {
-                europa: { label: 'Europe Production Date (DD/MM/YYYY)', ph: 'E.g. 14/11/2026' },
-                usa: { label: 'USA Production Date (MM/DD/YYYY)', ph: 'E.g. 11/14/2026' },
-                uk: { label: 'UK Production Date (DD/MM/YYYY)', ph: 'E.g. 14/11/2026' },
-                canada: { label: 'Canada Production Date (YYYY AL MM DD)', ph: 'E.g. 2026 NO 14' },
-                gcc: { label: 'GCC Production Date (DD/MM/YYYY)', ph: 'E.g. 14/11/2026' },
-                jp: { label: 'Japan Production Date (YYYY.MM.DD)', ph: 'E.g. 2026.11.14' }
+                europa: { label: 'Production Date', ph: 'E.g. 14/11/2026' },
+                usa: { label: 'Production Date', ph: 'E.g. 11/14/2026' },
+                uk: { label: 'Production Date', ph: 'E.g. 14/11/2026' },
+                canada: { label: 'Production Date', ph: 'E.g. 2026 NO 14' },
+                gcc: { label: 'Production Date', ph: 'E.g. 14/11/2026' },
+                jp: { label: 'Production Date', ph: 'E.g. 2026.11.14' }
             } : {
-                europa: { label: 'Data Produzione Europa (GG/MM/AAAA)', ph: 'Es. 14/11/2026' },
-                usa: { label: 'Data Produzione USA (MM/DD/YYYY)', ph: 'Es. 11/14/2026' },
-                uk: { label: 'Data Produzione UK (DD/MM/YYYY)', ph: 'Es. 14/11/2026' },
-                canada: { label: 'Data Produzione Canada (YYYY AL MM DD)', ph: 'Es. 2026 NO 14' },
-                gcc: { label: 'Data Produzione GCC (DD/MM/YYYY)', ph: 'Es. 14/11/2026' },
-                jp: { label: 'Data Produzione Giappone (AAAA.MM.GG)', ph: 'Es. 2026.11.14' }
+                europa: { label: 'Data di Produzione', ph: 'Es. 14/11/2026' },
+                usa: { label: 'Data di Produzione', ph: 'Es. 11/14/2026' },
+                uk: { label: 'Data di Produzione', ph: 'Es. 14/11/2026' },
+                canada: { label: 'Data di Produzione', ph: 'Es. 2026 NO 14' },
+                gcc: { label: 'Data di Produzione', ph: 'Es. 14/11/2026' },
+                jp: { label: 'Data di Produzione', ph: 'Es. 2026.11.14' }
             };
-            const normOrigin = ({ USA: 'usa', EU: 'europa', CA: 'canada', UK: 'uk', GCC: 'gcc', JP: 'jp' }[String(origin).toUpperCase()] || String(origin).toLowerCase());
+            const normOrigin = normalizeOriginKey(origin);
             const m = meta[normOrigin] || meta.usa;
             if (lbl) lbl.textContent = m.label;
             if (inpFmt) inpFmt.placeholder = m.ph;
@@ -2946,7 +2951,7 @@ input[type="range"] {
             if (isoVal && inpFmt) {
                 const d = new Date(isoVal + 'T12:00:00');
                 if (!isNaN(d.getTime())) {
-                    inpFmt.value = formatDateByOrigin(d, origin);
+                    inpFmt.value = formatDateByOrigin(d, normOrigin);
                     if (st) st.classList.add('hidden');
                 }
             }
@@ -2968,7 +2973,7 @@ input[type="range"] {
         }
 
         function onProdDateFormattedInput() {
-            const origin = document.getElementById('selOriginMarket')?.value || 'europa';
+            const origin = normalizeOriginKey(document.getElementById('selOriginMarket')?.value || 'usa');
             const raw = document.getElementById('inpProdDateFormatted')?.value || '';
             const st = document.getElementById('prodDateStatus');
             const srcKey = (origin === 'europa' || origin === 'gcc' || origin === 'uk') ? 'gcc' : origin;
@@ -3368,7 +3373,7 @@ input[type="range"] {
             return dt;
         }
 
-        const selectedMarkets = { EU: true, USA: true, UK: true, CA: true, GCC: true, JP: true };
+        const selectedMarkets = { EU: true, USA: false, UK: false, CA: false, GCC: false, JP: false };
 
         function getSelectedMarkets() {
             return selectedMarkets;
