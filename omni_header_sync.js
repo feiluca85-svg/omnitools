@@ -280,7 +280,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v134';
+                const ver = 'v135';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -310,7 +310,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v134';
+                const ver = 'v135';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -966,7 +966,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v134';
+                const ver = 'v135';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1191,7 +1191,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v134';
+                const ver = 'v135';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1223,7 +1223,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v134';
+                const ver = 'v135';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1572,7 +1572,7 @@
                         <div style="font-size:12px;line-height:1.4;" class="text-slate-600 dark:text-slate-300">Affiliate partner link: OmniTools Lab may earn a commission at no extra cost to you.</div>
                     </div>
                 </div>
-                <a href="https://tidd.ly/4fWwbNM" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:'awin_einstar',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:210px;min-width:210px;padding:11px 16px;border-radius:0px;font-size:12.5px;font-weight:800;text-decoration:none;background:#b45309;color:#ffffff;white-space:nowrap;">Explore EINSTAR &rarr;</a>
+                <a href="https://www.awin1.com/cread.php?awinmid=105805&awinaffid=3194628&ued=https%3A%2F%2Fus.einstar.com%2F&platform=ma" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:'awin_einstar',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:210px;min-width:210px;padding:11px 16px;border-radius:0px;font-size:12.5px;font-weight:800;text-decoration:none;background:#b45309;color:#ffffff;white-space:nowrap;">Explore EINSTAR &rarr;</a>
             </div>` : '';
             affBar.style.cssText = 'margin:14px 0;';
             affBar.className = 'no-print';
@@ -1715,7 +1715,7 @@
         const badge = document.createElement('div');
         badge.id = 'omniPrivateVerBadge';
         badge.className = 'no-print';
-        const ver = 'v134';
+        const ver = 'v135';
         const envLabel = isLocal ? 'BETA' : 'WEB';
         const bg = isLocal ? '#dc2626' : '#2563eb';
         badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.92;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
