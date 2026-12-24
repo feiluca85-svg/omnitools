@@ -5,7 +5,7 @@
  *   2. Desktop Calculator Header (<header>) + Language/Flag/Dark-Mode Pill
  *   3. Mobile Dual-Tier Header (#omniMobileDualHeader)
  *   4. Hub Language/Flag/Dark-Mode Pill (index.html & en/index.html)
- *   5. Footer OMNITOOLS NETWORK 23-Tool Directory
+ *   5. Footer OMNITOOLS NETWORK Suite Directory
  *   6. Hero & FAQ Left-Aligned Layout Standard
  */
 (function () {
@@ -20,39 +20,39 @@
             dot: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500',
             pillCls: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
             helpCls: 'text-amber-900 bg-amber-50 hover:bg-amber-100 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800',
-            itNetTitle: 'OmniBuilding (8 Cantiere & Fabbricazione)',
-            enNetTitle: 'OmniBuilding (8 Construction & Fabrication)'
+            itNetTitle: 'OmniBuilding — Cantiere & Fabbricazione',
+            enNetTitle: 'OmniBuilding — Construction & Fabrication'
         },
         {
             key: 'graph', label: 'OmniGraph',
             dot: 'bg-sky-700', text: 'text-sky-700 dark:text-sky-400', bg: 'bg-sky-700',
             pillCls: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
             helpCls: 'text-sky-900 bg-sky-50 hover:bg-sky-100 border-sky-300 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800',
-            itNetTitle: 'OmniGraph (6 Grafica & Stampa)',
-            enNetTitle: 'OmniGraph (6 Print & Prepress)'
+            itNetTitle: 'OmniGraph — Grafica & Stampa',
+            enNetTitle: 'OmniGraph — Print & Prepress'
         },
         {
             key: 'finance', label: 'OmniFinance',
             dot: 'bg-emerald-600', text: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-600',
             pillCls: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
             helpCls: 'text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800',
-            itNetTitle: 'OmniFinance (7 Finanza & Business)',
-            enNetTitle: 'OmniFinance (7 Finance & Business)'
+            itNetTitle: 'OmniFinance — Finanza & Business',
+            enNetTitle: 'OmniFinance — Finance & Business'
         },
         {
             key: 'food', label: 'OmniFood',
             dot: 'bg-orange-700', text: 'text-orange-700 dark:text-orange-400', bg: 'bg-orange-700',
             pillCls: 'bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
             helpCls: 'text-orange-900 bg-orange-50 hover:bg-orange-100 border-orange-300 dark:bg-orange-950/60 dark:text-orange-200 dark:border-orange-800',
-            itNetTitle: 'OmniFood (5 FoodTech & Export)',
-            enNetTitle: 'OmniFood (5 FoodTech & Export Compliance)'
+            itNetTitle: 'OmniFood — FoodTech & Export',
+            enNetTitle: 'OmniFood — FoodTech & Export Compliance'
         }
     ];
 
     const CAT_BY_KEY = Object.fromEntries(CATEGORIES.map(c => [c.key, c]));
 
     const TOOLS = [
-        // OmniBuilding (7)
+        // OmniBuilding
         {
             id: 'rampe', cat: 'building', color: 'bg-amber-500',
             itName: 'RampaFacile', enName: 'RampMaster',
@@ -109,7 +109,7 @@
             itBadge: 'CEI 64-8', enBadge: 'NEC / AWG',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>'
         },
-        // OmniGraph (6)
+        // OmniGraph
         {
             id: 'dorso', cat: 'graph', color: 'bg-sky-700',
             itName: 'DorsoFacile', enName: 'SpineCalc',
@@ -152,7 +152,7 @@
             itBadge: 'Imposizione', enBadge: 'Imposition',
             svg: '<rect x="3" y="3" width="18" height="18" rx="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3v18"/>'
         },
-        // OmniFinance (6)
+        // OmniFinance
         {
             id: 'mutuo', cat: 'finance', color: 'bg-emerald-600',
             itName: 'MutuoFacile', enName: 'MortgageCalc',
@@ -202,7 +202,7 @@
             itBadge: 'Cap Rate & Affitto', enBadge: 'Rent vs Buy',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-7 9 7v11a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V10z"/>'
         },
-        // OmniFood (4)
+        // OmniFood
         {
             id: 'shelflife', cat: 'food', color: 'bg-orange-700',
             itName: 'ShelfLife Export', enName: 'ShelfLife Export',
@@ -280,7 +280,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v132';
+                const ver = 'v133';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -310,7 +310,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v132';
+                const ver = 'v133';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -637,7 +637,7 @@
             oldMobile.outerHTML = newMobileHTML;
         }
 
-        // C. Normalize Hero & Primary Calculator Card identically across all 26 tools
+        // C. Normalize Hero & Primary Calculator Card identically across all tools
         const mainEl = document.querySelector('main');
         const h1 = mainEl ? mainEl.querySelector('h1, h1#heroTitle, h1#mainTitle') : null;
         if (h1 && mainEl) {
@@ -690,7 +690,7 @@
         }
     }
 
-    // 3. Replace ALL 4 Divisions inside Footer OMNITOOLS NETWORK box with ONE canonical 23-tool directory
+    // 3. Replace ALL 4 Divisions inside Footer OMNITOOLS NETWORK box with ONE canonical suite directory
 
     // Centralized Home Branch Bar rendered across all tool pages (exact match with Home icons & colors)
     function renderSharedBranchBar(isEn, currentTool) {
@@ -966,7 +966,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v132';
+                const ver = 'v133';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1191,7 +1191,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v132';
+                const ver = 'v133';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1223,7 +1223,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v132';
+                const ver = 'v133';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1370,7 +1370,7 @@
                     if (!t) return '';
                     const href = isEn ? t.enUrl : t.itUrl;
                     const label = isEn ? h.en : h.it;
-                    return `<a href="${href}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:border-blue-600 hover:text-blue-700 dark:hover:text-blue-300 px-3 py-1.5 transition" style="border-radius:0px;text-decoration:none;">${label} &rarr;</a>`;
+                    return `<a href="${href}" onclick="try{if(window.gtag)gtag('event','cross_tool_click',{from_slug:'${currentTool.id}',to_slug:'${h.id}'});}catch(e){}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:border-blue-600 hover:text-blue-700 dark:hover:text-blue-300 px-3 py-1.5 transition" style="border-radius:0px;text-decoration:none;">${label} &rarr;</a>`;
                 }).join('');
                 hw.innerHTML = `<span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">${isEn ? 'Next step in your workflow' : 'Continua il flusso di lavoro'}</span><div style="display:flex;flex-wrap:wrap;gap:8px;">${linksHTML}</div>`;
                 affBar.parentNode.insertBefore(hw, affBar);
@@ -1566,9 +1566,9 @@
                     <div style="min-width:0;">
                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:5px;">
                             <span class="text-amber-800 dark:text-amber-200" style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:0.04em;border:1px solid rgba(217,119,6,0.5);background:rgba(217,119,6,0.18);">3D SCANNING &bull; EINSTAR</span>
-                            <span class="text-slate-600 dark:text-slate-300" style="font-size:12.5px;">EINSTAR 3D Scanners &mdash; Awin Partner</span>
+                            <span class="text-slate-600 dark:text-slate-300" style="font-size:12.5px;">EINSTAR 3D Scanners &mdash; Save $50 with code <strong class="text-slate-900 dark:text-white">EINSTARSAS</strong></span>
                         </div>
-                        <div style="font-size:15px;font-weight:800;line-height:1.35;margin-bottom:4px;" class="text-slate-900 dark:text-slate-100">Fast CAD measurements? Capture real-world parts with EINSTAR 3D scanners</div>
+                        <div style="font-size:15px;font-weight:800;line-height:1.35;margin-bottom:4px;" class="text-slate-900 dark:text-slate-100">Fast CAD measurements? Get $50 off EINSTAR 3D scanners (Code: EINSTARSAS)</div>
                         <div style="font-size:12px;line-height:1.4;" class="text-slate-600 dark:text-slate-300">Affiliate partner link: OmniTools Lab may earn a commission at no extra cost to you.</div>
                     </div>
                 </div>
@@ -1715,7 +1715,7 @@
         const badge = document.createElement('div');
         badge.id = 'omniPrivateVerBadge';
         badge.className = 'no-print';
-        const ver = 'v132';
+        const ver = 'v133';
         const envLabel = isLocal ? 'BETA' : 'WEB';
         const bg = isLocal ? '#dc2626' : '#2563eb';
         badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.92;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1723,11 +1723,61 @@
         document.body.appendChild(badge);
     }
 
+    function initStandardFunnelEvents() {
+        try {
+            if (window.__omniFunnelBound) return;
+            window.__omniFunnelBound = true;
+            const ctx = detectContext();
+            if (!ctx || !ctx.current) return;
+            const slug = ctx.current.id;
+            const branch = ctx.current.cat;
+            const lang = ctx.isEn ? 'en' : 'it';
+            const emit = (name, extra) => {
+                try {
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', name, Object.assign({ tool_slug: slug, branch: branch, lang: lang }, extra || {}));
+                    }
+                } catch (e) {}
+            };
+            emit('tool_view');
+
+            let inputStarted = false;
+            let calcSuccessSent = false;
+            let calcTimer = null;
+            const mainEl = document.querySelector('main');
+            if (mainEl) {
+                const onFirstInput = function (ev) {
+                    if (ev && ev.target && /^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) {
+                        if (!inputStarted) {
+                            inputStarted = true;
+                            emit('tool_input_start');
+                        }
+                        if (!calcSuccessSent) {
+                            clearTimeout(calcTimer);
+                            calcTimer = setTimeout(function () {
+                                const hasErr = !!mainEl.querySelector('[aria-invalid="true"], .text-red-600:not(.hidden), .border-red-500');
+                                if (hasErr) {
+                                    emit('tool_calculate_error', { error_code: 'validation_error' });
+                                } else if (!calcSuccessSent) {
+                                    calcSuccessSent = true;
+                                    emit('tool_calculate_success');
+                                }
+                            }, 900);
+                        }
+                    }
+                };
+                mainEl.addEventListener('input', onFirstInput, true);
+                mainEl.addEventListener('change', onFirstInput, true);
+            }
+        } catch (e) {}
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { init(); mountPrivateVersionBadge(); });
+        document.addEventListener('DOMContentLoaded', function () { init(); mountPrivateVersionBadge(); initStandardFunnelEvents(); });
     } else {
         init();
         mountPrivateVersionBadge();
+        initStandardFunnelEvents();
     }
     window.addEventListener('load', renderUnifiedChromeTabs);
     window.addEventListener('pageshow', renderUnifiedChromeTabs);
