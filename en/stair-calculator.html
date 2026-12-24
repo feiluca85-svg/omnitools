@@ -945,7 +945,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 <div id="topNewToolDropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-none shadow-2xl border border-slate-200 z-50 p-2 space-y-2 text-left max-h-[82vh] overflow-y-auto">
                     <div class="px-2 pt-1 pb-0.5 border-b border-slate-100 flex items-center justify-between text-[11px] font-extrabold text-slate-400 uppercase">
                         <span id="topDropChooseCalc">Choose Calculator</span>
-                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono">22 Tool</span>
+                        <span id="topDropToolCount" class="text-blue-600 font-bold font-mono">Tools</span>
                     </div>
 
                     <!-- Category: OmniBuilding -->
@@ -1272,8 +1272,8 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 <!-- Mobile Header Tool Dropdown -->
                 <div id="mobileHeaderToolDropdown" class="hidden absolute left-0 top-full mt-1 w-72 max-w-[85vw] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[75vh] overflow-y-auto" style="border-radius: 0px;">
                     <div class="px-2 pt-1 pb-1 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                        <span>All 22 Calculators</span>
-                        <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">22 Tool</span>
+                        <span>All Calculators</span>
+                        <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">Tools</span>
                     </div>
 
                     <!-- 1. OmniFinance (Active Division - First) -->
@@ -1508,8 +1508,8 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     <!-- Contextual Tool Dropdown (rounded-none, border, z-50) -->
                     <div id="headerToolDropdown" class="hidden absolute left-0 mt-1 w-72 sm:w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl p-2 z-50 space-y-2 text-left max-h-[80vh] overflow-y-auto" style="border-radius: 0px;">
                         <div class="px-2 pt-1 pb-1 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                            <span id="headerDropTitle">All 22 Calculators</span>
-                            <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">22 Tool</span>
+                            <span id="headerDropTitle">All Calculators</span>
+                            <span class="text-blue-600 dark:text-blue-400 font-mono font-bold">Tools</span>
                         </div>
 
                         <!-- 1. OmniFinance (Active Division - First) -->
@@ -2514,7 +2514,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                     </div>
                 </details>
 
-                <!-- Division 4: OmniFood (4 Tools - Clean 3-col Grid like other categories) -->
+                <!-- Division 4: OmniFood (Tools - Clean 3-col Grid like other categories) -->
                 <details class="group/cat space-y-1.5 pt-1">
                     <summary class="text-[10px] font-extrabold uppercase tracking-wider text-orange-400 flex items-center justify-between cursor-pointer list-none select-none hover:text-orange-300 transition [&::-webkit-details-marker]:hidden">
                         <span class="flex items-center gap-1.5">
@@ -2575,7 +2575,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
         "share_btn": "Condividi",
         "suggest_banner": "Have an idea for a new construction, print, or finance calculator?",
         "suggest_btn": "Suggerisci",
-        "net_sub": "19 Strumenti Gratuiti • Precision Utilities Suite",
+        "net_sub": "Strumenti Gratuiti • Precision Utilities Suite",
         "cat_building": "OmniBuilding — Cantiere & Fabbricazione",
         "cat_graph": "OmniGraph (6 Print & Packaging)",
         "cat_finance": "OmniFinance (6 Finance & FIRE)",
@@ -3013,7 +3013,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
             if (successBox) successBox.classList.remove('hidden');
         }
 
-        // Universal A4 Print Header & Footer Coordinator (Ensures all 17 tools print with a unified header, date & footer)
+        // Universal A4 Print Header & Footer Coordinator (Ensures all tools print with a unified header, date & footer)
         function syncUniversalPrintSheet() {
             const nowStr = new Date().toLocaleDateString(localStorage.getItem('omnitools_lang') || 'it-IT');
             // 1. Update any existing date stamps across all tools
@@ -3028,7 +3028,7 @@ main .text-xs { font-size: 0.84375rem !important; line-height: 1.5 !important; }
                 }
             });
 
-            // 2. Standardize all 17 tools to use #omniUniversalPrintHeader (except TintaPerfetta which has its press-operator strip)
+            // 2. Standardize all tools to use #omniUniversalPrintHeader (except TintaPerfetta which has its press-operator strip)
             const curPath = window.location.pathname.replace('.html', '').replace('/', '');
             if (curPath !== 'tinta') {
                 document.querySelectorAll('#printHeader, main > .print-only, body > .print-only').forEach(el => {
