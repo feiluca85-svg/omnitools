@@ -54,11 +54,11 @@
     const TOOLS = [
         // OmniBuilding
         {
-            id: 'rampe', cat: 'building', color: 'bg-amber-500',
-            itName: 'Rampe Accesso Lab', enName: 'RampSlope Lab',
-            itUrl: '/rampe', enUrl: '/en/ramp-slope-calculator',
-            itBadge: 'DM 236/89', enBadge: 'ADA 1:12',
-            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/>'
+            id: 'tubi', cat: 'building', color: 'bg-amber-500',
+            itName: 'Pendenza Tubi Lab', enName: 'PipeSlope Lab',
+            itUrl: '/tubi', enUrl: '/en/pipe-slope-calculator',
+            itBadge: 'Scarichi', enBadge: 'Drain Slope',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/>'
         },
         {
             id: 'scale', cat: 'building', color: 'bg-amber-500',
@@ -68,18 +68,18 @@
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 20h4v-4h4v-4h4v-4h4"/>'
         },
         {
-            id: 'tubi', cat: 'building', color: 'bg-amber-500',
-            itName: 'Pendenza Tubi Lab', enName: 'PipeSlope Lab',
-            itUrl: '/tubi', enUrl: '/en/pipe-slope-calculator',
-            itBadge: 'Scarichi', enBadge: 'Drain Slope',
-            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 14h6a4 4 0 004-4V4"/>'
+            id: 'rampe', cat: 'building', color: 'bg-amber-500',
+            itName: 'Rampe Accesso Lab', enName: 'RampSlope Lab',
+            itUrl: '/rampe', enUrl: '/en/ramp-slope-calculator',
+            itBadge: 'DM 236/89', enBadge: 'ADA 1:12',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L3 8v12z"/>'
         },
         {
-            id: 'tetto', cat: 'building', color: 'bg-amber-500',
-            itName: 'Falda & Tetto Lab', enName: 'RoofSlope Lab',
-            itUrl: '/tetto', enUrl: '/en/roof-pitch-calculator',
-            itBadge: 'Pendenza & Falda', enBadge: 'Pitch & Rafters',
-            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>'
+            id: 'piastrelle', cat: 'building', color: 'bg-amber-500',
+            itName: 'Posa Piastrelle Lab', enName: 'TileGrout Lab',
+            itUrl: '/piastrelle', enUrl: '/en/tile-grout-calculator',
+            itBadge: 'Superfici & Posa', enBadge: 'Tile & Grout',
+            svg: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
         },
         {
             id: 'taglio', cat: 'building', color: 'bg-amber-500',
@@ -89,11 +89,11 @@
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879a3 3 0 11-4.242-4.242L10.758 10.758m0 0l2.879-2.879a3 3 0 10-4.242-4.242L6.515 6.515"/>'
         },
         {
-            id: 'piastrelle', cat: 'building', color: 'bg-amber-500',
-            itName: 'Posa Piastrelle Lab', enName: 'TileGrout Lab',
-            itUrl: '/piastrelle', enUrl: '/en/tile-grout-calculator',
-            itBadge: 'Superfici & Posa', enBadge: 'Tile & Grout',
-            svg: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+            id: 'tetto', cat: 'building', color: 'bg-amber-500',
+            itName: 'Falda & Tetto Lab', enName: 'RoofSlope Lab',
+            itUrl: '/tetto', enUrl: '/en/roof-pitch-calculator',
+            itBadge: 'Pendenza & Falda', enBadge: 'Pitch & Rafters',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"/>'
         },
         {
             id: 'calcestruzzo', cat: 'building', color: 'bg-amber-500',
@@ -118,20 +118,6 @@
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>'
         },
         {
-            id: 'dpi', cat: 'graph', color: 'bg-sky-700',
-            itName: 'PrintDPI Lab', enName: 'PrintDPI Lab',
-            itUrl: '/dpi', enUrl: '/en/print-resolution-calculator',
-            itBadge: '300 DPI', enBadge: '300 DPI',
-            svg: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>'
-        },
-        {
-            id: 'tinta', cat: 'graph', color: 'bg-sky-700',
-            itName: 'InkMatch Lab', enName: 'InkMatch Lab',
-            itUrl: '/tinta', enUrl: '/en/pantone-ink-mixing-calculator',
-            itBadge: 'CMYK / Pantone', enBadge: 'CMYK / Pantone',
-            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>'
-        },
-        {
             id: 'barcode', cat: 'graph', color: 'bg-sky-700',
             itName: 'OmniBarcode', enName: 'OmniBarcode',
             itUrl: '/barcode', enUrl: '/en/barcode-generator',
@@ -151,6 +137,20 @@
             itUrl: '/resa', enUrl: '/en/paper-cutting-yield-calculator',
             itBadge: 'Imposizione', enBadge: 'Imposition',
             svg: '<rect x="3" y="3" width="18" height="18" rx="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M12 3v18"/>'
+        },
+        {
+            id: 'dpi', cat: 'graph', color: 'bg-sky-700',
+            itName: 'PrintDPI Lab', enName: 'PrintDPI Lab',
+            itUrl: '/dpi', enUrl: '/en/print-resolution-calculator',
+            itBadge: '300 DPI', enBadge: '300 DPI',
+            svg: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>'
+        },
+        {
+            id: 'tinta', cat: 'graph', color: 'bg-sky-700',
+            itName: 'InkMatch Lab', enName: 'InkMatch Lab',
+            itUrl: '/tinta', enUrl: '/en/pantone-ink-mixing-calculator',
+            itBadge: 'CMYK / Pantone', enBadge: 'CMYK / Pantone',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>'
         },
         // OmniFinance
         {
@@ -175,20 +175,6 @@
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16l4-4 4 3 5-7"/>'
         },
         {
-            id: 'margine', cat: 'finance', color: 'bg-emerald-600',
-            itName: 'Margin & Markup Lab', enName: 'MarginMarkup Lab',
-            itUrl: '/margine', enUrl: '/en/margin-markup-calculator',
-            itBadge: 'Margine / Markup', enBadge: 'Margin / Markup',
-            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
-        },
-        {
-            id: 'risparmio', cat: 'finance', color: 'bg-emerald-600',
-            itName: 'SavingsGoal Lab', enName: 'SavingsGoal Lab',
-            itUrl: '/risparmio', enUrl: '/en/savings-goal-calculator',
-            itBadge: 'Obiettivo', enBadge: 'Sinking Fund',
-            svg: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
-        },
-        {
             id: 'fire', cat: 'finance', color: 'bg-emerald-600',
             itName: 'FIRE 4% Lab', enName: 'FIRE 4% Lab',
             itUrl: '/fire', enUrl: '/en/fire-financial-independence-calculator',
@@ -202,6 +188,20 @@
             itBadge: 'Cap Rate & Affitto', enBadge: 'Rent vs Buy',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-7 9 7v11a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V10z"/>'
         },
+        {
+            id: 'margine', cat: 'finance', color: 'bg-emerald-600',
+            itName: 'Margin & Markup Lab', enName: 'MarginMarkup Lab',
+            itUrl: '/margine', enUrl: '/en/margin-markup-calculator',
+            itBadge: 'Margine / Markup', enBadge: 'Margin / Markup',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+        },
+        {
+            id: 'risparmio', cat: 'finance', color: 'bg-emerald-600',
+            itName: 'SavingsGoal Lab', enName: 'SavingsGoal Lab',
+            itUrl: '/risparmio', enUrl: '/en/savings-goal-calculator',
+            itBadge: 'Obiettivo', enBadge: 'Sinking Fund',
+            svg: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
+        },
         // OmniFood
         {
             id: 'shelflife', cat: 'food', color: 'bg-orange-700',
@@ -211,20 +211,6 @@
             svg: '<rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/>'
         },
         {
-            id: 'nutriexport', cat: 'food', color: 'bg-orange-700',
-            itName: 'NutriExport Lab', enName: 'NutriExport Lab',
-            itUrl: '/nutriexport', enUrl: '/en/nutri-export-converter',
-            itBadge: 'FDA 21 CFR', enBadge: 'FDA 21 CFR',
-            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>'
-        },
-        {
-            id: 'impasti', cat: 'food', color: 'bg-orange-700',
-            itName: 'BatchScaler Lab', enName: 'BatchScaler Lab',
-            itUrl: '/impasti', enUrl: '/en/batch-scaler-calculator',
-            itBadge: "Baker's %", enBadge: "Baker's %",
-            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M7 12h10M10 18h4"/>'
-        },
-        {
             id: 'idratazione', cat: 'food', color: 'bg-orange-700',
             itName: 'Idratazione Impasti', enName: 'DoughHydration',
             itUrl: '/idratazione', enUrl: '/en/hydration-balance-calculator',
@@ -232,11 +218,25 @@
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>'
         },
         {
+            id: 'nutriexport', cat: 'food', color: 'bg-orange-700',
+            itName: 'NutriExport Lab', enName: 'NutriExport Lab',
+            itUrl: '/nutriexport', enUrl: '/en/nutri-export-converter',
+            itBadge: 'FDA 21 CFR', enBadge: 'FDA 21 CFR',
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>'
+        },
+        {
             id: 'food-cost', cat: 'food', color: 'bg-orange-700',
             itName: 'Food Cost Ricette', enName: 'RecipeCost',
             itUrl: '/food-cost', enUrl: '/en/food-cost-calculator',
             itBadge: 'Food Cost & Menu', enBadge: 'Menu Pricing',
             svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 2a7 7 0 00-7 7v4h14V9a7 7 0 00-7-7zM5 13v7h14v-7"/>'
+        },
+        {
+            id: 'impasti', cat: 'food', color: 'bg-orange-700',
+            itName: 'BatchScaler Lab', enName: 'BatchScaler Lab',
+            itUrl: '/impasti', enUrl: '/en/batch-scaler-calculator',
+            itBadge: "Baker's %", enBadge: "Baker's %",
+            svg: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M7 12h10M10 18h4"/>'
         }
     ];
 
@@ -280,7 +280,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v136';
+                const ver = 'v137';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -310,7 +310,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v136';
+                const ver = 'v137';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -966,7 +966,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v136';
+                const ver = 'v137';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1191,7 +1191,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v136';
+                const ver = 'v137';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1223,7 +1223,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v136';
+                const ver = 'v137';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1715,7 +1715,7 @@
         const badge = document.createElement('div');
         badge.id = 'omniPrivateVerBadge';
         badge.className = 'no-print';
-        const ver = 'v136';
+        const ver = 'v137';
         const envLabel = isLocal ? 'BETA' : 'WEB';
         const bg = isLocal ? '#dc2626' : '#2563eb';
         badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.92;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
