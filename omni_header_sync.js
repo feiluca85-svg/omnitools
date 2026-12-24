@@ -280,7 +280,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v137';
+                const ver = 'v138';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -310,7 +310,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v137';
+                const ver = 'v138';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -966,7 +966,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v137';
+                const ver = 'v138';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1191,7 +1191,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v137';
+                const ver = 'v138';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1223,7 +1223,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v137';
+                const ver = 'v138';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1664,9 +1664,62 @@
         }
     }
 
+    function syncUnifiedPrintHeader(isEn, currentTool) {
+        if (!currentTool) return;
+        const titleEl = document.getElementById('omniPrintHeaderTitle');
+        const box = document.getElementById('omniUniversalPrintHeader') || (titleEl ? (titleEl.closest('.print-only') || titleEl.closest('[class*="print-only"]')) : null);
+        if (!box) return;
+
+        const THEME = {
+            building: { label: 'OMNIBUILDING', grad: 'linear-gradient(135deg,#f59e0b 0%,#b45309 100%)', hex: '#b45309', bg: '#fffbeb', brd: '#fde68a' },
+            graph:    { label: 'OMNIGRAPH',    grad: 'linear-gradient(135deg,#0284c7 0%,#075985 100%)', hex: '#0369a1', bg: '#f0f9ff', brd: '#bae6fd' },
+            finance:  { label: 'OMNIFINANCE',  grad: 'linear-gradient(135deg,#10b981 0%,#047857 100%)', hex: '#047857', bg: '#ecfdf5', brd: '#a7f3d0' },
+            food:     { label: 'OMNIFOOD',     grad: 'linear-gradient(135deg,#ea580c 0%,#9a3412 100%)', hex: '#9a3412', bg: '#fff7ed', brd: '#fed7aa' }
+        };
+        const th = THEME[currentTool.cat] || THEME.building;
+        const toolName = isEn ? currentTool.enName : currentTool.itName;
+        const badge = isEn ? currentTool.enBadge : currentTool.itBadge;
+        const urlPath = isEn ? currentTool.enUrl : currentTool.itUrl;
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        const dateStr = isEn ? `${mm}/${dd}/${yyyy}` : `${dd}/${mm}/${yyyy}`;
+        const dateLabel = isEn ? `Date: ${dateStr}` : `Data: ${dateStr}`;
+        const specLabel = isEn ? `Spec: ${badge}` : `Specifica: ${badge}`;
+        const fullUrl = 'https://www.omnitoolslab.com' + urlPath;
+        const shortUrl = 'omnitoolslab.com' + urlPath;
+        const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=72x72&data=' + encodeURIComponent(fullUrl);
+
+        box.style.cssText = 'margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #0f172a;width:100%;';
+        box.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <div style="width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:4px;background:${th.grad} !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;border-radius:0px;">
+                    <svg viewBox="0 0 64 64" style="width:24px;height:24px;" fill="none"><circle cx="32" cy="32" r="24" stroke="#ffffff" stroke-width="5"/><rect x="17" y="19" width="30" height="4.5" fill="#ffffff"/><rect x="29.5" y="19" width="5" height="27" fill="#ffffff"/><rect x="29.5" y="19" width="5" height="4.5" fill="#FACC15"/></svg>
+                </div>
+                <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;">
+                        <span style="font-size:15px;font-weight:900;letter-spacing:-0.02em;color:#0f172a;white-space:nowrap;">Omni<span style="color:${th.hex};">Tools</span> Lab</span>
+                        <span style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;padding:2px 6px;border:1px solid ${th.brd};background:${th.bg} !important;color:${th.hex};white-space:nowrap;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;">A4 &bull; ${th.label}</span>
+                    </div>
+                    <div id="omniPrintHeaderTitle" style="font-size:11px;font-weight:700;color:#334155;margin-top:2px;white-space:nowrap;">${toolName} &mdash; ${badge}</div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:16px;">
+                <div style="text-align:right;font-size:9px;line-height:1.35;font-family:JetBrains Mono,ui-monospace,monospace;color:#475569;white-space:nowrap;">
+                    <div id="omniUniversalPrintDate" style="font-weight:700;color:#0f172a;">${dateLabel}</div>
+                    <div>${specLabel}</div>
+                    <div style="font-weight:700;color:${th.hex};">${shortUrl}</div>
+                </div>
+                <img id="omniPrintQrImg" src="${qrSrc}" alt="QR Code" style="width:36px;height:36px;border:1px solid #cbd5e1;background:#ffffff;padding:2px;flex-shrink:0;border-radius:0px;" />
+            </div>
+        </div>`;
+    }
+
     function init() {
         const { isEn, current } = detectContext();
         mountUnifiedHeaders(isEn, current);
+        syncUnifiedPrintHeader(isEn, current);
         renderUnifiedChromeTabs();
         syncNetworkFooter(isEn);
         syncSponsorAndRecommended(isEn, current);
@@ -1715,7 +1768,7 @@
         const badge = document.createElement('div');
         badge.id = 'omniPrivateVerBadge';
         badge.className = 'no-print';
-        const ver = 'v137';
+        const ver = 'v138';
         const envLabel = isLocal ? 'BETA' : 'WEB';
         const bg = isLocal ? '#dc2626' : '#2563eb';
         badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.92;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
