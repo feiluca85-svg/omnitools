@@ -280,7 +280,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v131';
+                const ver = 'v132';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -310,7 +310,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v131';
+                const ver = 'v132';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -966,7 +966,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v131';
+                const ver = 'v132';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1191,7 +1191,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v131';
+                const ver = 'v132';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1223,7 +1223,7 @@
                 const badge = document.createElement('div');
                 badge.id = 'omniPrivateVerBadge';
                 badge.className = 'no-print';
-                const ver = 'v131';
+                const ver = 'v132';
                 const envLabel = isLocal ? 'BETA' : 'WEB';
                 const bg = isLocal ? '#dc2626' : '#2563eb';
                 badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.9;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
@@ -1535,9 +1535,48 @@
                 </div>
                 <a href="https://tidd.ly/4BQQh4x" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:'awin_zenind',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:210px;min-width:210px;padding:11px 16px;border-radius:0px;font-size:12.5px;font-weight:800;text-decoration:none;background:#059669;color:#ffffff;white-space:nowrap;">Start Your U.S. LLC &rarr;</a>
             </div>` : '';
+            const isRetouchGraphTool = ['dpi', 'tinta'].includes(currentTool.id);
+            const r4mBadge = isEn ? 'PHOTO &amp; PRINT AI &bull; RETOUCH4ME' : 'AI FOTO &amp; STAMPA &bull; RETOUCH4ME';
+            const r4mSub = isEn ? 'Retouch4me AI Plugins &mdash; 20 Free Retouches, No Card' : 'Plugin AI Retouch4me &mdash; 20 ritocchi gratis, senza carta';
+            const r4mTitle = isEn ? 'Preparing photos for print? Retouch portraits in 1 click (Photoshop / Standalone)' : 'Prepari foto per la stampa? Ritocco AI professionale in 1 click (Photoshop / Standalone)';
+            const r4mDisc = isEn ? 'Affiliate partner link: OmniTools Lab may earn a commission at no extra cost to you.' : 'Link affiliato partner: OmniTools Lab può ricevere una commissione senza costi extra per te.';
+            const r4mCta = isEn ? 'Try 20 Free Retouches &rarr;' : 'Prova 20 Ritocchi Gratis &rarr;';
+            const retouchCardHTML = isRetouchGraphTool ? `<div class="bg-sky-50/50 dark:bg-slate-800/70" style="padding:16px 20px;border-radius:0px;border:1px solid rgba(3,105,161,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;">
+                <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
+                    <div class="text-sky-700 dark:text-sky-300" style="flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(3,105,161,0.45);background:rgba(3,105,161,0.14);">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </div>
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:5px;">
+                            <span class="text-sky-800 dark:text-sky-200" style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:0.04em;border:1px solid rgba(3,105,161,0.5);background:rgba(3,105,161,0.18);">${r4mBadge}</span>
+                            <span class="text-slate-600 dark:text-slate-300" style="font-size:12.5px;">${r4mSub}</span>
+                        </div>
+                        <div style="font-size:15px;font-weight:800;line-height:1.35;margin-bottom:4px;" class="text-slate-900 dark:text-slate-100">${r4mTitle}</div>
+                        <div style="font-size:12px;line-height:1.4;" class="text-slate-600 dark:text-slate-300">${r4mDisc}</div>
+                    </div>
+                </div>
+                <a href="https://tidd.ly/4AGFRmS" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:'awin_retouch4me',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:210px;min-width:210px;padding:11px 16px;border-radius:0px;font-size:12.5px;font-weight:800;text-decoration:none;background:#0369a1;color:#ffffff;white-space:nowrap;">${r4mCta}</a>
+            </div>` : '';
+            const isEinstarBuildingTool = isEn && ['taglio', 'tubi', 'scale', 'rampe'].includes(currentTool.id);
+            const einstarCardHTML = isEinstarBuildingTool ? `<div class="bg-slate-50/70 dark:bg-slate-800/70" style="padding:16px 20px;border-radius:0px;border:1px solid rgba(217,119,6,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;">
+                <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
+                    <div class="text-amber-700 dark:text-amber-300" style="flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(217,119,6,0.45);background:rgba(217,119,6,0.14);">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <div style="min-width:0;">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:5px;">
+                            <span class="text-amber-800 dark:text-amber-200" style="display:inline-block;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:0.04em;border:1px solid rgba(217,119,6,0.5);background:rgba(217,119,6,0.18);">3D SCANNING &bull; EINSTAR</span>
+                            <span class="text-slate-600 dark:text-slate-300" style="font-size:12.5px;">EINSTAR 3D Scanners &mdash; Awin Partner</span>
+                        </div>
+                        <div style="font-size:15px;font-weight:800;line-height:1.35;margin-bottom:4px;" class="text-slate-900 dark:text-slate-100">Fast CAD measurements? Capture real-world parts with EINSTAR 3D scanners</div>
+                        <div style="font-size:12px;line-height:1.4;" class="text-slate-600 dark:text-slate-300">Affiliate partner link: OmniTools Lab may earn a commission at no extra cost to you.</div>
+                    </div>
+                </div>
+                <a href="https://tidd.ly/4fWwbNM" target="_blank" rel="sponsored noopener noreferrer" onclick="try{if(window.gtag)gtag('event','affiliate_click',{network:'awin_einstar',branch:'${currentTool.cat}',tool:'${currentTool.id}'});}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:210px;min-width:210px;padding:11px 16px;border-radius:0px;font-size:12.5px;font-weight:800;text-decoration:none;background:#b45309;color:#ffffff;white-space:nowrap;">Explore EINSTAR &rarr;</a>
+            </div>` : '';
             affBar.style.cssText = 'margin:14px 0;';
             affBar.className = 'no-print';
-            affBar.innerHTML = `${zenindCardHTML}<div class="bg-amber-50/40 dark:bg-slate-800/70" style="padding:16px 20px;border-radius:0px;border:1px solid rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+            affBar.innerHTML = `${zenindCardHTML}${retouchCardHTML}${einstarCardHTML}<div class="bg-amber-50/40 dark:bg-slate-800/70" style="padding:16px 20px;border-radius:0px;border:1px solid rgba(245,158,11,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
                 <div style="display:flex;align-items:flex-start;gap:14px;flex:1 1 320px;min-width:0;">
                     <div class="text-amber-600 dark:text-amber-300" style="flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.14);">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -1676,7 +1715,7 @@
         const badge = document.createElement('div');
         badge.id = 'omniPrivateVerBadge';
         badge.className = 'no-print';
-        const ver = 'v131';
+        const ver = 'v132';
         const envLabel = isLocal ? 'BETA' : 'WEB';
         const bg = isLocal ? '#dc2626' : '#2563eb';
         badge.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:90;padding:3px 8px;font-family:JetBrains Mono,monospace;font-size:10px;font-weight:800;letter-spacing:0.04em;color:#ffffff;background:' + bg + ';opacity:0.92;pointer-events:none;border-radius:0px;box-shadow:0 2px 6px rgba(0,0,0,0.2);';
