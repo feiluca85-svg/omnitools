@@ -672,12 +672,11 @@
                         <button type="button" data-quick-mode="recent" class="quick-mode-tab w-full text-center px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider cursor-pointer transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" style="border-radius:0px;">Recent</button>
                         <button type="button" data-quick-mode="recommended" class="quick-mode-tab w-full text-center px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider cursor-pointer transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" style="border-radius:0px;">Recommended</button>
                     </div>
-                    <div id="quickChipsList" class="flex flex-wrap items-center justify-center gap-1.5 min-h-[30px]">
-                        <a href="/en/mortgage-loan-amortization-calculator" class="px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #059669;">Mortgage Lab</a>
-                        <a href="/en/concrete-calculator" class="px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #D97706;">ConcreteMix</a>
-                        <a href="/en/stair-calculator" class="px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #D97706;">StairCalc</a>
-                        <a href="/en/book-spine-calculator" class="px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #0369A1;">BookSpine Lab</a>
-                        <a href="/en/shelf-life-calculator" class="px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #C2410C;">ShelfLife Lab</a>
+                    <div id="quickChipsList" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;max-width:540px;margin:0 auto;box-sizing:border-box;">
+                        <a href="/en/mortgage-loan-amortization-calculator" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #059669;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Mortgage Lab</a>
+                        <a href="/en/pipe-slope-calculator" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #D97706;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">PipeSlope Lab</a>
+                        <a href="/en/stair-calculator" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #D97706;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">StairCalc</a>
+                        <a href="/en/book-spine-calculator" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #0369A1;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">BookSpine Lab</a>
                     </div>
                 </div>
             </div>
@@ -3144,17 +3143,15 @@ document.addEventListener('click', (e) => {
 
             const MOST_USED = [
                 { id: 'mutuo', name: 'Mortgage Lab', url: '/en/mortgage-loan-amortization-calculator', color: '#059669' },
-                { id: 'calcestruzzo', name: 'ConcreteMix', url: '/en/concrete-calculator', color: '#D97706' },
+                { id: 'tubi', name: 'PipeSlope Lab', url: '/en/pipe-slope-calculator', color: '#D97706' },
                 { id: 'scale', name: 'StairCalc', url: '/en/stair-calculator', color: '#D97706' },
-                { id: 'dorso', name: 'BookSpine Lab', url: '/en/book-spine-calculator', color: '#0369A1' },
-                { id: 'shelflife', name: 'ShelfLife Lab', url: '/en/shelf-life-calculator', color: '#C2410C' }
+                { id: 'dorso', name: 'BookSpine Lab', url: '/en/book-spine-calculator', color: '#0369A1' }
             ];
             const RECOMMENDED = [
+                { id: 'shelflife', name: 'ShelfLife Lab', url: '/en/shelf-life-calculator', color: '#C2410C' },
                 { id: 'roi-immobiliare', name: 'RealEstate ROI Lab', url: '/en/real-estate-roi-calculator', color: '#059669' },
                 { id: 'food-cost', name: 'RecipeCost', url: '/en/food-cost-calculator', color: '#C2410C' },
-                { id: 'sezione-cavi', name: 'WireSize Lab', url: '/en/wire-size-voltage-drop-calculator', color: '#D97706' },
-                { id: 'tubi', name: 'PipeSlope Lab', url: '/en/pipe-slope-calculator', color: '#D97706' },
-                { id: 'nutriexport', name: 'NutriExport Lab', url: '/en/nutri-export-converter', color: '#C2410C' }
+                { id: 'sezione-cavi', name: 'WireSize Lab', url: '/en/wire-size-voltage-drop-calculator', color: '#D97706' }
             ];
             const RECENT_CANON = {
                 "piastrelle": { name: "TileGrout Lab", url: "/en/tile-grout-calculator", color: "#D97706" },
@@ -3203,20 +3200,20 @@ document.addEventListener('click', (e) => {
                     try {
                         const rec = JSON.parse(localStorage.getItem('omnitools_recent_tools') || '[]');
                         if (rec.length > 0) {
-                            items = rec.slice(0, 5).map(t => {
+                            items = rec.slice(0, 4).map(t => {
                                 const c = RECENT_CANON[t.id];
                                 return c ? { id: t.id, name: c.name, url: c.url, color: c.color } : { id: t.id, name: t.name, url: t.url, color: '#334155' };
                             });
                         } else {
-                            list.innerHTML = '<span class="text-[11px] text-slate-500 dark:text-slate-400 px-2 py-1">No recently opened tools yet</span>';
+                            list.innerHTML = '<span class="text-[11px] text-slate-500 dark:text-slate-400 px-2 py-1" style="grid-column:span 2;text-align:center;">No recently opened tools yet</span>';
                             return;
                         }
                     } catch (e) {
                         items = MOST_USED;
                     }
                 }
-                list.innerHTML = items.map(it =>
-                    `<a href="${it.url}" onclick="if(window.openToolInTab) window.openToolInTab('${it.id}');" class="px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid ${it.color};">${it.name}</a>`
+                list.innerHTML = items.slice(0, 4).map(it =>
+                    `<a href="${it.url}" onclick="if(window.openToolInTab) window.openToolInTab('${it.id}');" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid ${it.color};display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">${it.name}</a>`
                 ).join('');
             }
 
