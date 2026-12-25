@@ -674,10 +674,10 @@
                         <button type="button" data-quick-mode="recommended" class="quick-mode-tab w-full text-center px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider cursor-pointer transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" style="border-radius:0px;">Consigliati</button>
                     </div>
                     <div id="quickChipsList" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;max-width:540px;margin:0 auto;box-sizing:border-box;">
-                        <a href="/mutuo" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #059669;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Mutuo &amp; Rata Lab</a>
-                        <a href="/tubi" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #D97706;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Pendenza Tubi Lab</a>
-                        <a href="/scale" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #D97706;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Scale &amp; Gradini</a>
-                        <a href="/dorso" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #0369A1;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Dorso Libro Lab</a>
+                        <a href="/mutuo" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #059669;display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Mutuo &amp; Rata Lab</a>
+                        <a href="/tubi" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #D97706;display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Pendenza Tubi Lab</a>
+                        <a href="/scale" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #D97706;display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Scale &amp; Gradini</a>
+                        <a href="/dorso" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid #0369A1;display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">Dorso Libro Lab</a>
                     </div>
                 </div>
             </div>
@@ -3206,16 +3206,18 @@ document.addEventListener('click', (e) => {
                                 const c = RECENT_CANON[t.id];
                                 return c ? { id: t.id, name: c.name, url: c.url, color: c.color } : { id: t.id, name: t.name, url: t.url, color: '#334155' };
                             });
+                            MOST_USED.concat(RECOMMENDED).forEach(fb => {
+                                if (items.length < 4 && !items.some(x => x.id === fb.id)) items.push(fb);
+                            });
                         } else {
-                            list.innerHTML = '<span class="text-[11px] text-slate-500 dark:text-slate-400 px-2 py-1" style="grid-column:span 2;text-align:center;">Nessuno strumento aperto di recente</span>';
-                            return;
+                            items = MOST_USED;
                         }
                     } catch (e) {
                         items = MOST_USED;
                     }
                 }
                 list.innerHTML = items.slice(0, 4).map(it =>
-                    `<a href="${it.url}" onclick="if(window.openToolInTab) window.openToolInTab('${it.id}');" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid ${it.color};display:flex;align-items:center;justify-content:center;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">${it.name}</a>`
+                    `<a href="${it.url}" onclick="if(window.openToolInTab) window.openToolInTab('${it.id}');" class="px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition" style="border-radius:0px;border-left:4px solid ${it.color};display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;">${it.name}</a>`
                 ).join('');
             }
 
