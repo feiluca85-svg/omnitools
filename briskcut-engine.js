@@ -13,6 +13,7 @@
     '16:9': { width: 1280, height: 720, label: '16:9' }
   };
 
+  const APP_VERSION = 'v0.5';
   const PUBLIC_BETA_URL = 'https://www.omnitoolslab.com/briskcut-beta';
   const IDB_NAME = 'BriskCutDraftsDB';
   const IDB_STORE = 'drafts';
@@ -29,6 +30,9 @@
       themeShortDark: 'Scuro',
       themeShortLight: 'Chiaro',
       installBtn: 'Installa app',
+      menuWhatsapp: 'Condividi su WhatsApp',
+      waShareMsg: 'Sto provando BriskCut (beta): editor video da telefono 100% locale, gratis e senza watermark. Provalo qui: {url}',
+      versionLabel: 'Versione {v}',
       emptyTitle: 'Inizia il montaggio dal telefono',
       emptySub: 'Scegli video dal rullino o registra subito. Tutto resta sul tuo dispositivo.',
       addClipsBtn: 'Aggiungi',
@@ -104,7 +108,16 @@
       installTitle: 'Installa BriskCut sul telefono',
       installSub: 'Aggiungi l\'icona sulla schermata Home per aprirla a schermo intero come un\'app nativa.',
       installNowBtn: 'Installa ora',
-      installAlready: 'BriskCut è già aperto in modalità app installata.',
+      installAlready: 'Stai già aprendo BriskCut in modalità app (o dentro OmniTools Lab). Per creare un\'icona separata Ciak Indigo sulla Home, copia il link qui sotto, aprilo in Chrome e scegli menu ⋮ → "Aggiungi a schermata Home".',
+      installCopyBtn: 'Copia link per Chrome',
+      deleteTitle: 'Rimuovere questa clip dal montaggio?',
+      deleteClipSub: 'Clip selezionata: {name}',
+      deleteSafetyNote: 'Nessun rischio: i video e le foto originali nella galleria del telefono NON vengono mai modificati né cancellati. Potrai comunque annullare subito dopo.',
+      deleteCancel: 'Annulla',
+      deleteConfirm: 'Rimuovi dal progetto',
+      clipRemovedToast: 'Clip rimossa dal montaggio',
+      clipRestoredToast: 'Clip ripristinata nel montaggio',
+      undoBtn: 'Ripristina',
       installIosLead: 'Su iPhone l\'installazione si fa in 2 tocchi direttamente dalla barra di Safari (non da qui):',
       installIosStep1Title: 'Tocca Condividi in basso su Safari',
       installIosStep1Desc: 'È l\'icona del quadrato con la freccia verso l\'alto nella barra in fondo allo schermo.',
@@ -127,6 +140,9 @@
       themeShortDark: 'Dark',
       themeShortLight: 'Light',
       installBtn: 'Install app',
+      menuWhatsapp: 'Share on WhatsApp',
+      waShareMsg: 'Trying BriskCut (beta): a 100% on-device mobile video editor with zero uploads and no watermark. Try it here: {url}',
+      versionLabel: 'Version {v}',
       emptyTitle: 'Start editing from your phone',
       emptySub: 'Pick clips from your camera roll or record right away. Everything stays on your device.',
       addClipsBtn: 'Add video',
@@ -202,7 +218,16 @@
       installTitle: 'Install BriskCut on your phone',
       installSub: 'Add the icon to your Home Screen to launch full-screen like a native app.',
       installNowBtn: 'Install now',
-      installAlready: 'BriskCut is already running as an installed app.',
+      installAlready: 'BriskCut is already open in app mode (or inside OmniTools Lab). To create a separate Indigo Clapper icon on your Home Screen, copy the link below, open it in Chrome and tap ⋮ → "Add to Home screen".',
+      installCopyBtn: 'Copy link for Chrome',
+      deleteTitle: 'Remove this clip from your project?',
+      deleteClipSub: 'Selected clip: {name}',
+      deleteSafetyNote: 'Zero risk: original videos and photos in your phone gallery are NEVER altered or deleted. You can also undo right after.',
+      deleteCancel: 'Cancel',
+      deleteConfirm: 'Remove from project',
+      clipRemovedToast: 'Clip removed from project',
+      clipRestoredToast: 'Clip restored to project',
+      undoBtn: 'Undo',
       installIosLead: 'On iPhone, installation takes 2 taps from Safari\'s bottom bar (not inside this card):',
       installIosStep1Title: 'Tap Share at the bottom of Safari',
       installIosStep1Desc: 'Tap the square-with-up-arrow icon in Safari\'s bottom toolbar.',
@@ -697,7 +722,9 @@
       exportedUrl: '',
       exportedExt: 'mp4',
       demoCount: 0,
-      deferredInstallPrompt: null
+      deferredInstallPrompt: null,
+      pendingDeleteIndex: -1,
+      lastDeleted: null
     };
 
     this.rafId = null;
@@ -705,6 +732,7 @@
     this.audioSourceMap = new WeakMap();
     this.exportRecorder = null;
     this.saveDraftTimer = null;
+    this.undoCleanupTimer = null;
     this.dom = {};
   }
 
@@ -753,6 +781,9 @@
       themeBtn: $('themeBtn'),
       themePill: $('themePill'),
       installBtn: $('installBtn'),
+      waShareBtn: $('waShareBtn'),
+      versionBadge: $('versionBadge'),
+      menuVersionLabel: $('menuVersionLabel'),
       stageWrap: $('stageWrap'),
       canvasShell: $('canvasShell'),
       canvas: $('previewCanvas'),
@@ -800,11 +831,19 @@
       installCloseTop: $('installCloseTop'),
       installCloseBtn: $('installCloseBtn'),
       installAlreadyNote: $('installAlreadyNote'),
+      installCopyLinkBtn: $('installCopyLinkBtn'),
       installPromptWrap: $('installPromptWrap'),
       installNativeBtn: $('installNativeBtn'),
       installStepsIos: $('installStepsIos'),
       installStepsAndroid: $('installStepsAndroid'),
-      toast: $('toast')
+      confirmDeleteModal: $('confirmDeleteModal'),
+      deleteCloseTop: $('deleteCloseTop'),
+      deleteClipName: $('deleteClipName'),
+      deleteCancelBtn: $('deleteCancelBtn'),
+      deleteConfirmBtn: $('deleteConfirmBtn'),
+      toast: $('toast'),
+      toastText: $('toastText'),
+      toastUndoBtn: $('toastUndoBtn')
     };
     this.ctx = this.dom.canvas.getContext('2d');
   };
@@ -956,6 +995,45 @@
       self.dom.installModal.hidden = true;
     });
 
+    this.dom.installCopyLinkBtn.addEventListener('click', function () {
+      const target = self.getShareTargetUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(target.url).then(function () {
+          self.showToast(self.t('qrCopied'));
+        }).catch(function () {});
+      }
+    });
+
+    // WhatsApp share inside Settings menu
+    this.dom.waShareBtn.addEventListener('click', function () {
+      closeSettingsMenu();
+      const target = self.getShareTargetUrl();
+      const text = self.t('waShareMsg', { url: target.url });
+      const waUrl = 'https://wa.me/?text=' + encodeURIComponent(text);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Safe delete confirmation modal + Undo handler
+    const closeDeleteModal = function () {
+      self.state.pendingDeleteIndex = -1;
+      self.dom.confirmDeleteModal.hidden = true;
+    };
+    this.dom.deleteCloseTop.addEventListener('click', closeDeleteModal);
+    this.dom.deleteCancelBtn.addEventListener('click', closeDeleteModal);
+    this.dom.confirmDeleteModal.addEventListener('click', function (ev) {
+      if (ev.target === self.dom.confirmDeleteModal) closeDeleteModal();
+    });
+    this.dom.deleteConfirmBtn.addEventListener('click', function () {
+      const targetIdx = self.state.pendingDeleteIndex;
+      closeDeleteModal();
+      if (targetIdx >= 0 && targetIdx < self.state.clips.length) {
+        self.executeClipRemoveWithUndo(targetIdx);
+      }
+    });
+    this.dom.toastUndoBtn.addEventListener('click', function () {
+      self.restoreLastDeletedClip();
+    });
+
     // File & native camera inputs
     this.dom.emptyAddBtn.addEventListener('click', function () { self.dom.fileInput.click(); });
     this.dom.emptyRecordBtn.addEventListener('click', function () { self.dom.cameraInput.click(); });
@@ -1037,6 +1115,7 @@
         self.dom.helpModal.hidden = true;
         self.dom.qrModal.hidden = true;
         self.dom.installModal.hidden = true;
+        self.dom.confirmDeleteModal.hidden = true;
       }
       if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) return;
       if (ev.code === 'Space' && self.state.clips.length && !self.state.exporting) {
@@ -1127,6 +1206,8 @@
     this.dom.settingsBtn.setAttribute('aria-label', this.t('settingsLabel'));
     this.dom.langPill.textContent = this.state.lang.toUpperCase();
     this.dom.themePill.textContent = this.state.theme === 'dark' ? this.t('themeShortDark') : this.t('themeShortLight');
+    if (this.dom.versionBadge) this.dom.versionBadge.textContent = this.t('betaBadge') + ' ' + APP_VERSION;
+    if (this.dom.menuVersionLabel) this.dom.menuVersionLabel.textContent = 'BriskCut ' + this.t('betaBadge') + ' ' + APP_VERSION;
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       const key = el.getAttribute('data-i18n');
@@ -1134,14 +1215,80 @@
     });
   };
 
-  BriskCutApp.prototype.showToast = function (msg) {
+  BriskCutApp.prototype.showToast = function (msg, options) {
+    const opts = options || {};
     const el = this.dom.toast;
-    el.textContent = msg;
+    this.dom.toastText.textContent = msg;
+    const showUndo = Boolean(opts.undo);
+    this.dom.toastUndoBtn.hidden = !showUndo;
+    el.classList.toggle('has-action', showUndo);
     el.classList.add('is-visible');
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(function () {
       el.classList.remove('is-visible');
-    }, 3200);
+      el.classList.remove('has-action');
+    }, opts.duration || 3200);
+  };
+
+  BriskCutApp.prototype.requestDeleteClip = function (idx) {
+    const clip = this.state.clips[idx];
+    if (!clip) return;
+    this.pause();
+    this.state.pendingDeleteIndex = idx;
+    this.dom.deleteClipName.textContent = this.t('deleteClipSub', { name: '#' + (idx + 1) + ' · ' + clip.name });
+    this.dom.confirmDeleteModal.hidden = false;
+  };
+
+  BriskCutApp.prototype.executeClipRemoveWithUndo = function (idx) {
+    const self = this;
+    this.pause();
+
+    // Release any older undo buffer before storing the new one
+    if (this.state.lastDeleted && this.state.lastDeleted.clip && this.state.lastDeleted.clip.url) {
+      URL.revokeObjectURL(this.state.lastDeleted.clip.url);
+    }
+    clearTimeout(this.undoCleanupTimer);
+
+    const removed = this.state.clips.splice(idx, 1)[0];
+    if (!removed) return;
+
+    this.state.lastDeleted = { clip: removed, index: idx };
+
+    if (this.state.clips.length === 0) {
+      this.state.selectedIndex = -1;
+      this.state.globalTime = 0;
+    } else {
+      this.state.selectedIndex = clamp(idx, 0, this.state.clips.length - 1);
+      this.state.globalTime = 0;
+    }
+
+    this.scheduleDraftSave();
+    this.renderAll();
+    if (this.state.clips.length) this.seekGlobal(0);
+
+    this.showToast(this.t('clipRemovedToast'), { undo: true, duration: 8500 });
+
+    this.undoCleanupTimer = setTimeout(function () {
+      if (self.state.lastDeleted && self.state.lastDeleted.clip === removed) {
+        if (removed.url) URL.revokeObjectURL(removed.url);
+        self.state.lastDeleted = null;
+      }
+    }, 9000);
+  };
+
+  BriskCutApp.prototype.restoreLastDeletedClip = function () {
+    const entry = this.state.lastDeleted;
+    if (!entry || !entry.clip) return;
+    clearTimeout(this.undoCleanupTimer);
+    this.state.lastDeleted = null;
+
+    const insertAt = clamp(entry.index, 0, this.state.clips.length);
+    this.state.clips.splice(insertAt, 0, entry.clip);
+    this.state.selectedIndex = insertAt;
+    this.scheduleDraftSave();
+    this.renderAll();
+    this.seekGlobal(0);
+    this.showToast(this.t('clipRestoredToast'), { undo: false, duration: 2400 });
   };
 
   BriskCutApp.prototype.resizePreviewCanvas = function () {
@@ -1606,19 +1753,7 @@
     });
 
     const delBtn = makeActionBtn(this.t('remove'), function () {
-      self.pause();
-      const removed = self.state.clips.splice(idx, 1)[0];
-      if (removed && removed.url) URL.revokeObjectURL(removed.url);
-      if (self.state.clips.length === 0) {
-        self.state.selectedIndex = -1;
-        self.state.globalTime = 0;
-      } else {
-        self.state.selectedIndex = clamp(idx, 0, self.state.clips.length - 1);
-        self.state.globalTime = 0;
-      }
-      self.scheduleDraftSave();
-      self.renderAll();
-      if (self.state.clips.length) self.seekGlobal(0);
+      self.requestDeleteClip(idx);
     });
     delBtn.classList.add('is-danger');
 
@@ -2062,6 +2197,7 @@
   };
 
   const api = {
+    APP_VERSION: APP_VERSION,
     BriskCutApp: BriskCutApp,
     formatTime: formatTime,
     getClipTrimmedDuration: getClipTrimmedDuration,
