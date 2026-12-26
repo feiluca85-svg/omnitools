@@ -104,10 +104,17 @@
       installTitle: 'Installa BriskCut sul telefono',
       installSub: 'Aggiungi l\'icona sulla schermata Home per aprirla a schermo intero come un\'app nativa.',
       installNowBtn: 'Installa ora',
-      installIosTitle: 'iPhone (Safari)',
-      installIosDesc: 'Tocca l\'icona Condividi in basso e scegli "Aggiungi alla schermata Home".',
-      installAndroidTitle: 'Android (Chrome)',
-      installAndroidDesc: 'Tocca il menu ⋮ in alto a destra e seleziona "Installa app" o "Aggiungi a schermata Home".',
+      installAlready: 'BriskCut è già aperto in modalità app installata.',
+      installIosLead: 'Su iPhone l\'installazione si fa in 2 tocchi direttamente dalla barra di Safari (non da qui):',
+      installIosStep1Title: 'Tocca Condividi in basso su Safari',
+      installIosStep1Desc: 'È l\'icona del quadrato con la freccia verso l\'alto nella barra in fondo allo schermo.',
+      installIosStep2Title: 'Scegli "Aggiungi alla schermata Home"',
+      installIosStep2Desc: 'Scorri il menu, tocca "Aggiungi alla schermata Home" e poi "Aggiungi" in alto a destra.',
+      installAndroidLead: 'Il browser non ha ancora attivato il popup automatico. Installa subito dal menu di Chrome:',
+      installAndroidStep1Title: 'Apri il menu ⋮ di Chrome',
+      installAndroidStep1Desc: 'Tocca i tre puntini in alto a destra nel browser (se sei in un\'app interna, prima scegli "Apri in Chrome").',
+      installAndroidStep2Title: 'Tocca "Installa app" o "Aggiungi a schermata Home"',
+      installAndroidStep2Desc: 'Conferma "Installa": apparirà l\'icona Ciak Indigo sulla Home del telefono.',
       leaveConfirm: 'Hai un montaggio aperto: la bozza è salvata in locale, ma vuoi uscire comunque?'
     },
     en: {
@@ -195,10 +202,17 @@
       installTitle: 'Install BriskCut on your phone',
       installSub: 'Add the icon to your Home Screen to launch full-screen like a native app.',
       installNowBtn: 'Install now',
-      installIosTitle: 'iPhone (Safari)',
-      installIosDesc: 'Tap the Share icon at the bottom and choose "Add to Home Screen".',
-      installAndroidTitle: 'Android (Chrome)',
-      installAndroidDesc: 'Tap the ⋮ menu in the top-right corner and select "Install app" or "Add to Home screen".',
+      installAlready: 'BriskCut is already running as an installed app.',
+      installIosLead: 'On iPhone, installation takes 2 taps from Safari\'s bottom bar (not inside this card):',
+      installIosStep1Title: 'Tap Share at the bottom of Safari',
+      installIosStep1Desc: 'Tap the square-with-up-arrow icon in Safari\'s bottom toolbar.',
+      installIosStep2Title: 'Choose "Add to Home Screen"',
+      installIosStep2Desc: 'Scroll the menu, tap "Add to Home Screen", then tap "Add" in the top right.',
+      installAndroidLead: 'Your browser did not trigger the automatic popup yet. Install right from Chrome\'s menu:',
+      installAndroidStep1Title: 'Open Chrome\'s ⋮ menu',
+      installAndroidStep1Desc: 'Tap the three dots in the top-right corner (if opened inside another app, choose "Open in Chrome" first).',
+      installAndroidStep2Title: 'Tap "Install app" or "Add to Home screen"',
+      installAndroidStep2Desc: 'Confirm "Install" to place the Indigo Clapper icon on your Home Screen.',
       leaveConfirm: 'You have an active edit: your draft is auto-saved locally, still leave?'
     }
   };
@@ -785,8 +799,11 @@
       installModal: $('installModal'),
       installCloseTop: $('installCloseTop'),
       installCloseBtn: $('installCloseBtn'),
+      installAlreadyNote: $('installAlreadyNote'),
       installPromptWrap: $('installPromptWrap'),
       installNativeBtn: $('installNativeBtn'),
+      installStepsIos: $('installStepsIos'),
+      installStepsAndroid: $('installStepsAndroid'),
       toast: $('toast')
     };
     this.ctx = this.dom.canvas.getContext('2d');
@@ -818,10 +835,19 @@
   BriskCutApp.prototype.bindEvents = function () {
     const self = this;
 
-    // PWA native install prompt capture
+    // Pick up early beforeinstallprompt captured in <head> before DOMContentLoaded
+    if (window.__briskcutDeferredPrompt) {
+      this.state.deferredInstallPrompt = window.__briskcutDeferredPrompt;
+    }
+    window.addEventListener('briskcut:installready', function () {
+      if (window.__briskcutDeferredPrompt) {
+        self.state.deferredInstallPrompt = window.__briskcutDeferredPrompt;
+      }
+    });
     window.addEventListener('beforeinstallprompt', function (ev) {
       ev.preventDefault();
       self.state.deferredInstallPrompt = ev;
+      window.__briskcutDeferredPrompt = ev;
     });
 
     // Guard against accidental tab close while editing
@@ -892,10 +918,26 @@
       }
     });
 
-    // Install PWA sheet
-    this.dom.installBtn.addEventListener('click', function () {
+    // Install PWA: trigger native OS install directly if ready, otherwise show single-platform steps
+    this.dom.installBtn.addEventListener('click', async function () {
       closeSettingsMenu();
-      self.dom.installPromptWrap.hidden = !self.state.deferredInstallPrompt;
+      const promptEv = self.state.deferredInstallPrompt || window.__briskcutDeferredPrompt;
+      if (promptEv) {
+        promptEv.prompt();
+        try { await promptEv.userChoice; } catch (e) {}
+        self.state.deferredInstallPrompt = null;
+        window.__briskcutDeferredPrompt = null;
+        return;
+      }
+
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      const ua = navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      self.dom.installAlreadyNote.hidden = !isStandalone;
+      self.dom.installPromptWrap.hidden = true;
+      self.dom.installStepsIos.hidden = isStandalone || !isIos;
+      self.dom.installStepsAndroid.hidden = isStandalone || isIos;
       self.dom.installModal.hidden = false;
     });
     this.dom.installCloseTop.addEventListener('click', function () { self.dom.installModal.hidden = true; });
@@ -904,10 +946,12 @@
       if (ev.target === self.dom.installModal) self.dom.installModal.hidden = true;
     });
     this.dom.installNativeBtn.addEventListener('click', async function () {
-      if (!self.state.deferredInstallPrompt) return;
-      self.state.deferredInstallPrompt.prompt();
-      try { await self.state.deferredInstallPrompt.userChoice; } catch (e) {}
+      const promptEv = self.state.deferredInstallPrompt || window.__briskcutDeferredPrompt;
+      if (!promptEv) return;
+      promptEv.prompt();
+      try { await promptEv.userChoice; } catch (e) {}
       self.state.deferredInstallPrompt = null;
+      window.__briskcutDeferredPrompt = null;
       self.dom.installPromptWrap.hidden = true;
       self.dom.installModal.hidden = true;
     });

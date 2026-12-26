@@ -12,6 +12,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/briskcut-icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/briskcut-icon-192.png">
   <link rel="manifest" href="/briskcut-manifest.json">
+  <script>
+    window.__briskcutDeferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (ev) {
+      ev.preventDefault();
+      window.__briskcutDeferredPrompt = ev;
+      window.dispatchEvent(new CustomEvent('briskcut:installready'));
+    });
+  </script>
   <title>BriskCut Beta — Video Editor Mobile Locale | OmniTools Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1411,25 +1419,61 @@
       </div>
     </div>
 
-    <!-- Install PWA Sheet -->
+    <!-- Install PWA Sheet (auto-detects iOS / Android / Desktop; never shows fake clickable cards) -->
     <div id="installModal" class="sheet-backdrop" hidden>
       <div class="sheet-card" role="dialog" aria-modal="true">
         <div class="sheet-head">
           <h2 class="sheet-title" data-i18n="installTitle">Installa BriskCut sul telefono</h2>
           <button id="installCloseTop" type="button" class="icon-btn" aria-label="Chiudi">✕</button>
         </div>
-        <p class="sheet-sub" data-i18n="installSub">Aggiungi l'icona sulla schermata Home per aprirla a schermo intero come un'app nativa.</p>
+
+        <p id="installAlreadyNote" class="sheet-note" hidden data-i18n="installAlready">BriskCut è già aperto in modalità app installata.</p>
+
         <div id="installPromptWrap" hidden>
+          <p class="sheet-sub" style="margin-bottom:10px;" data-i18n="installSub">Aggiungi l'icona sulla schermata Home per aprirla a schermo intero come un'app nativa.</p>
           <button id="installNativeBtn" type="button" class="btn-primary-stage" style="width: 100%;" data-i18n="installNowBtn">Installa ora</button>
         </div>
-        <div class="sheet-note">
-          <strong style="display:block; margin-bottom:4px; color:var(--text-primary);" data-i18n="installIosTitle">iPhone (Safari)</strong>
-          <span data-i18n="installIosDesc">Tocca l'icona Condividi in basso e scegli "Aggiungi alla schermata Home".</span>
+
+        <div id="installStepsIos" hidden>
+          <p class="sheet-sub" style="margin-bottom:10px;" data-i18n="installIosLead">Su iPhone l'installazione si fa in 2 tocchi direttamente dalla barra di Safari (non da qui):</p>
+          <ol class="guide-list">
+            <li class="guide-item">
+              <span class="guide-num">1</span>
+              <div>
+                <strong data-i18n="installIosStep1Title">Tocca Condividi in basso su Safari</strong>
+                <span data-i18n="installIosStep1Desc">È l'icona del quadrato con la freccia verso l'alto nella barra in fondo allo schermo.</span>
+              </div>
+            </li>
+            <li class="guide-item">
+              <span class="guide-num">2</span>
+              <div>
+                <strong data-i18n="installIosStep2Title">Scegli "Aggiungi alla schermata Home"</strong>
+                <span data-i18n="installIosStep2Desc">Scorri il menu, tocca "Aggiungi alla schermata Home" e poi "Aggiungi" in alto a destra.</span>
+              </div>
+            </li>
+          </ol>
         </div>
-        <div class="sheet-note">
-          <strong style="display:block; margin-bottom:4px; color:var(--text-primary);" data-i18n="installAndroidTitle">Android (Chrome)</strong>
-          <span data-i18n="installAndroidDesc">Tocca il menu ⋮ in alto a destra e seleziona "Installa app" o "Aggiungi a schermata Home".</span>
+
+        <div id="installStepsAndroid" hidden>
+          <p class="sheet-sub" style="margin-bottom:10px;" data-i18n="installAndroidLead">Il browser non ha ancora attivato il popup automatico. Installa subito dal menu di Chrome:</p>
+          <ol class="guide-list">
+            <li class="guide-item">
+              <span class="guide-num">1</span>
+              <div>
+                <strong data-i18n="installAndroidStep1Title">Apri il menu ⋮ di Chrome</strong>
+                <span data-i18n="installAndroidStep1Desc">Tocca i tre puntini in alto a destra nel browser (se sei in un'app interna, prima scegli "Apri in Chrome").</span>
+              </div>
+            </li>
+            <li class="guide-item">
+              <span class="guide-num">2</span>
+              <div>
+                <strong data-i18n="installAndroidStep2Title">Tocca "Installa app" o "Aggiungi a schermata Home"</strong>
+                <span data-i18n="installAndroidStep2Desc">Conferma "Installa": apparirà l'icona Ciak Indigo sulla Home del telefono.</span>
+              </div>
+            </li>
+          </ol>
         </div>
+
         <button id="installCloseBtn" type="button" class="action-chip" data-i18n="closeBtn">Torna all'editor</button>
       </div>
     </div>
@@ -1437,7 +1481,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script src="briskcut-engine.js?v=3"></script>
+  <script src="briskcut-engine.js?v=4"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
